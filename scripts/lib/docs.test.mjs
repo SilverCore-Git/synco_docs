@@ -42,6 +42,8 @@ test('frontmatter : liste en bloc, absence, retrait', () => {
   assert.equal(stripFrontmatter('---\ntitle: X\n---\n\n# X\n'), '# X\n');
   assert.throws(() => splitFrontmatter('---\nn\'importe quoi\n---\n'), /clé: valeur/);
   assert.throws(() => splitFrontmatter('---\ntitle: Chiffrement : config\n---\n'), /entre guillemets/);
+  assert.throws(() => splitFrontmatter('---\nkeywords: [mention, @, here]\n---\n'), /caractère réservé/);
+  assert.deepEqual(splitFrontmatter('---\nkeywords: [mention, "@"]\n---\n').data.keywords, ['mention', '@']);
   assert.equal(splitFrontmatter('---\ntitle: "Chiffrement : config"\n---\n').data.title, 'Chiffrement : config');
 });
 
