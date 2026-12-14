@@ -115,3 +115,8 @@ Chemins relatifs à chaque dépôt (organisation GitHub `SilverCore-Git`). App :
 - `synco_app/docs.lock` fige la version embarquée ; on la monte par PR avec `bun run docs:bump [version]` après chaque
   merge d'un domaine, sur la branche de l'app concernée.
 - Tag `app/vA.B.C` posé ici à chaque release de l'app ; le site stable suit le plus récent.
+
+## Synchronisation avec le code
+
+Après chaque domaine fusionné, la doc se tient à jour avec le prompt [`synchroniser.md`](./synchroniser.md) : il lit
+l'historique git des dépôts depuis le dernier commit répercuté (`sync.json`) et met à jour les chapitres touchés.

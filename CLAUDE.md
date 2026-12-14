@@ -30,3 +30,8 @@ et `docs/_meta/plan.md` (arborescence, état d'avancement, sources à lire par d
   `scripts/release-version.mjs` + `scripts/lib/releaseVersion.mjs`.
 - Tags `app/vA.B.C` posés par `.github/workflows/site.yml` à la réception de `repository_dispatch: app-released`
   envoyé par la CI de `synco_app` ; le site stable (`/`) est construit depuis le tag `app/*` le plus récent.
+
+## Mettre la doc à jour d'après le code
+
+Le prompt `docs/_meta/synchroniser.md` répercute dans la doc les changements des dépôts Synco depuis la dernière
+synchronisation (état dans `docs/_meta/sync.json`). Le lancer dans une session dédiée.
