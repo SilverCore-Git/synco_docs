@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "setup": "git config core.hooksPath .githooks",
-    "check:secrets": "node scripts/check-secrets.mjs --all"
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "test": "node --test \"scripts/**/*.test.mjs\""
   }
 }
