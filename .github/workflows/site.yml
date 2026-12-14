@@ -105,6 +105,8 @@ jobs:
           DOCS_CHANNEL: stable
           DOCS_VERSION: ${{ steps.stable.outputs.docs }}
           DOCS_APP_VERSION: ${{ steps.stable.outputs.app }}
+          # URL publique (sitemap, robots.txt, ai.txt, llms.txt) ; variable de dépôt facultative, défaut https://docs.synco.one.
+          DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL }}
         run: |
           set -eu
           git worktree add --detach ../stable "$STABLE_REF"

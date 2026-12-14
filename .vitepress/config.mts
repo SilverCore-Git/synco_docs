@@ -9,12 +9,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOCKS, blockOf, loadDocs } from '../scripts/lib/docs.mjs';
+import { aiTxt, llmsTxt, robotsTxt, siteUrlOf, withLastmod } from '../scripts/lib/site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 
 const base = normalizeBase(process.env.DOCS_BASE || '/');
 const channel = process.env.DOCS_CHANNEL === 'next' || base === '/next/' ? 'next' : 'stable';
+// URL publique de la doc stable (DOCS_SITE_URL, défaut https://docs.synco.one) : sitemap, robots.txt, ai.txt, llms.txt.
+const siteUrl = siteUrlOf(process.env.DOCS_SITE_URL);
+const description =
+  'Documentation de Synco : messagerie chiffrée de bout en bout, vocal, Synco AI, fichiers, tâches, agenda et administration.';
 
 function normalizeBase(b: string): string {
   const withSlashes = `/${b.replace(/^\/+|\/+$/g, '')}/`;
@@ -112,7 +117,7 @@ export default defineConfig({
   lang: 'fr-FR',
   title: 'Synco',
   titleTemplate: ':title · Documentation Synco',
-  description: 'Documentation de Synco : messagerie chiffrée de bout en bout, vocal, Synco AI, fichiers, tâches, agenda et administration.',
+  description,
   base,
   srcDir: 'docs',
   srcExclude: ['_meta/**'],
@@ -122,6 +127,8 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/webp', href: `${base}favicon.webp` }],
     ['meta', { name: 'theme-color', content: '#1b1b1f' }],
+    // L'aperçu /next/ double la doc stable : hors des moteurs de recherche (robots.txt l'exclut aussi).
+    ...(channel === 'next' ? [['meta', { name: 'robots', content: 'noindex, nofollow' }] as [string, Record<string, string>]] : []),
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
@@ -134,6 +141,19 @@ export default defineConfig({
   ],
   vite: {
     plugins: [reloadSidebarOnPageAddOrDelete()],
+  },
+  // Doc stable seulement. Une entrée par page publiée, `lastmod` = champ `updated` du chapitre.
+  sitemap:
+    channel === 'stable'
+      ? { hostname: `${siteUrl}${base}`, lastmodDateOnly: true, transformItems: (items) => withLastmod(items, loadDocs(DOCS)) }
+      : undefined,
+  // robots.txt, ai.txt et llms.txt à la racine du site : produits par le build stable, régénérés à chaque build.
+  buildEnd(site) {
+    if (channel !== 'stable') return;
+    const chapters = loadDocs(DOCS);
+    writeFileSync(path.join(site.outDir, 'robots.txt'), robotsTxt(siteUrl));
+    writeFileSync(path.join(site.outDir, 'ai.txt'), aiTxt(siteUrl, description));
+    writeFileSync(path.join(site.outDir, 'llms.txt'), llmsTxt(siteUrl, description, chapters));
   },
   markdown: {
     // Pas de HTML brut dans la doc (bun run check) : ce qui ressemble à une balise reste du texte.
