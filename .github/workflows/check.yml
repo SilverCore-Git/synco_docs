@@ -1,0 +1,34 @@
+name: Vérification de la doc
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check, tests et pack (sans publication)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Recherche de secrets
+        run: node scripts/check-secrets.mjs --all
+
+      - name: Tests des scripts
+        run: node --test "scripts/**/*.test.mjs"
+
+      - name: Vérification des chapitres
+        run: node scripts/check.mjs
+
+      - name: Archive (non publiée)
+        run: node scripts/pack.mjs --version "pr-${{ github.sha }}"

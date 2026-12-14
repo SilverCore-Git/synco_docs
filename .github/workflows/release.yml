@@ -1,0 +1,66 @@
+name: Release de la doc
+
+# Chaque push sur main qui touche docs/ publie une release vX.Y.Z : l'archive embarquée par synco_app
+# (synco-docs.tar.gz, avec manifest.json) et son sha256. synco_app ne prend jamais « la dernière » : il fige
+# sa version dans docs.lock (bun run docs:bump).
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Niveau de version (auto : déduit des commits, docs/fix → patch, feat → minor, ! → major)"
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: write
+
+# Deux merges rapprochés calculeraient la même version : les releases passent une par une.
+concurrency:
+  group: release-docs
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version, vérification, archive et release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code (historique complet pour les tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Calcul de la version (dernier tag v* + commits arrivés sur main)
+        id: version
+        env:
+          BUMP: ${{ inputs.bump || 'auto' }}
+        run: node scripts/release-version.mjs next --bump "$BUMP"
+
+      - name: Tests des scripts
+        run: node --test "scripts/**/*.test.mjs"
+
+      - name: Vérification des chapitres
+        run: node scripts/check.mjs
+
+      - name: Archive
+        run: node scripts/pack.mjs --version "${{ steps.version.outputs.tag }}"
+
+      - name: Création de la release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Documentation ${{ steps.version.outputs.tag }}"
+          make_latest: true
+          generate_release_notes: true
+          files: |
+            dist/synco-docs.tar.gz
+            dist/synco-docs.tar.gz.sha256
