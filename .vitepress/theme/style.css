@@ -1,0 +1,415 @@
+/*
+ * Thème de la documentation Synco, sur le thème par défaut de VitePress.
+ * Jetons repris de synco_www/src/index.css : fond #1b1b1f, encre #f2f2f3, accent #22d89a, Stack Sans Notch pour les
+ * titres, JetBrains Mono pour le code. Sombre par défaut, comme le site vitrine ; le thème clair reste disponible.
+ * Règles : pas de dégradé, pas d'ombre au repos, surfaces séparées par un palier de ton plutôt que par un filet.
+ */
+
+:root {
+  --synco-accent: #22d89a;
+  --synco-ink-on-accent: #0f1412;
+  --synco-banner-h: 44px;
+
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --synco-font-display: 'Stack Sans Notch', 'Inter', ui-sans-serif, sans-serif;
+
+  /* Thème clair */
+  --vp-c-bg: #f6f6f4;
+  --vp-c-bg-alt: #ecece8;
+  --vp-c-bg-soft: #e4e4df;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #0f1412;
+  --vp-c-text-2: #3d423f;
+  --vp-c-text-3: #5f6561;
+  --vp-c-divider: transparent;
+  --vp-c-border: #d8d8d2;
+  --vp-c-gutter: #ecece8;
+
+  --vp-c-brand-1: #0b7a54;
+  --vp-c-brand-2: #0a6a49;
+  --vp-c-brand-3: #22d89a;
+  --vp-c-brand-soft: rgba(34, 216, 154, 0.18);
+
+  --vp-c-default-soft: #e4e4df;
+
+  --vp-button-brand-text: var(--synco-ink-on-accent);
+  --vp-button-brand-bg: var(--synco-accent);
+  --vp-button-brand-border: var(--synco-accent);
+  --vp-button-brand-hover-text: var(--synco-ink-on-accent);
+  --vp-button-brand-hover-bg: #4be3ae;
+  --vp-button-brand-hover-border: #4be3ae;
+  --vp-button-brand-active-text: var(--synco-ink-on-accent);
+  --vp-button-brand-active-bg: #1bbf87;
+  --vp-button-brand-active-border: #1bbf87;
+
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-home-hero-name-background: none;
+
+  --vp-shadow-1: none;
+  --vp-shadow-2: none;
+
+  --vp-nav-bg-color: var(--vp-c-bg);
+  --vp-sidebar-bg-color: var(--vp-c-bg-alt);
+  --vp-local-nav-bg-color: var(--vp-c-bg);
+
+  --vp-code-block-bg: #11161a;
+  --vp-code-block-color: #e6e6e8;
+  --vp-code-bg: #e4e4df;
+  --vp-code-color: #0f1412;
+
+  --vp-custom-block-tip-bg: rgba(34, 216, 154, 0.14);
+  --vp-custom-block-tip-border: transparent;
+  --vp-custom-block-warning-border: transparent;
+  --vp-custom-block-danger-border: transparent;
+  --vp-custom-block-info-border: transparent;
+  --vp-custom-block-note-border: transparent;
+
+  --vp-local-search-highlight-bg: var(--synco-accent);
+  --vp-local-search-highlight-text: var(--synco-ink-on-accent);
+
+  --vp-layout-top-height: var(--synco-banner-h);
+}
+
+/* Thème sombre : celui de synco_www */
+.dark {
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-alt: #151518;
+  --vp-c-bg-soft: #26262b;
+  --vp-c-bg-elv: #222227;
+  --vp-c-text-1: #f2f2f3;
+  --vp-c-text-2: #d6d6da;
+  --vp-c-text-3: #a3a3ab;
+  --vp-c-divider: transparent;
+  --vp-c-border: #34343a;
+  --vp-c-gutter: #151518;
+
+  --vp-c-brand-1: #22d89a;
+  --vp-c-brand-2: #4be3ae;
+  --vp-c-brand-3: #22d89a;
+  --vp-c-brand-soft: rgba(34, 216, 154, 0.16);
+
+  --vp-c-default-soft: #26262b;
+
+  --vp-code-block-bg: #121215;
+  --vp-code-bg: #26262b;
+  --vp-code-color: #f2f2f3;
+
+  --vp-custom-block-tip-bg: rgba(34, 216, 154, 0.12);
+}
+
+/* --- Bandeau de version : un aplat plein largeur au-dessus de tout --- */
+
+.synco-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--vp-z-index-layout-top);
+  height: var(--synco-banner-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  padding: 0 16px;
+  background: var(--synco-accent);
+  color: var(--synco-ink-on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.synco-banner.is-next {
+  background: #f2f2f3;
+  color: #0f1412;
+}
+
+.synco-banner__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.synco-banner__link:hover {
+  opacity: 0.72;
+}
+
+.synco-banner__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --synco-banner-h: 64px;
+  }
+  .synco-banner {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* --- Barre du haut et barre latérale : paliers de ton, sans filets --- */
+
+.VPNav,
+.VPNavBar,
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.home.top) .content-body {
+  background: var(--vp-c-bg) !important;
+  backdrop-filter: none !important;
+}
+
+.VPNavBar .divider-line,
+.VPNavBar .divider {
+  display: none;
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--synco-font-display);
+  font-weight: 600;
+  font-size: 18px;
+  gap: 10px;
+  border-bottom: 0 !important;
+}
+
+.VPNavBarTitle .logo {
+  height: 26px;
+}
+
+.VPSidebar {
+  background: var(--vp-sidebar-bg-color) !important;
+}
+
+/* Bloc de premier niveau (Socle, Modules…) : en titre affiché */
+.VPSidebarItem.level-0 > .item .text {
+  font-family: var(--synco-font-display);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebarItem.level-0 {
+  padding-bottom: 20px;
+}
+
+.VPSidebarItem .item .text {
+  font-size: 14.5px;
+}
+
+/* Page active : aplat d'accent, pas une couleur de texte discrète */
+.VPSidebarItem.is-active > .item {
+  background: var(--synco-accent);
+  border-radius: 8px;
+  margin-left: -12px;
+  padding-left: 12px;
+}
+
+.VPSidebarItem.is-active > .item .link > .text,
+.VPSidebarItem.is-active > .item .text {
+  color: var(--synco-ink-on-accent) !important;
+  font-weight: 600;
+  transition: none;
+}
+
+.VPSidebarItem.is-active > .item .indicator {
+  display: none;
+}
+
+.VPSidebarItem .item:hover .text {
+  color: var(--vp-c-brand-1);
+}
+
+.VPSidebarItem .items {
+  border-left: 0 !important;
+}
+
+/* --- Contenu --- */
+
+.vp-doc {
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: var(--synco-font-display);
+  color: var(--vp-c-text-1);
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h1 {
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.02;
+  font-weight: 650;
+  margin-bottom: 28px;
+}
+
+.vp-doc h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 620;
+  margin-top: 64px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-doc h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 40px;
+}
+
+.vp-doc h1 + p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .header-anchor {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+}
+
+.vp-doc strong {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+/* « > **Attention :** … » : un bloc plein, pas un filet à gauche */
+.vp-doc blockquote {
+  border-left: 0;
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+}
+
+/* Tableaux : paliers de ton plutôt que grille */
+.vp-doc table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.vp-doc tr {
+  border-top: 0;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: var(--vp-c-bg-alt);
+}
+
+.vp-doc hr {
+  border: 0;
+  height: 0;
+  margin: 48px 0;
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 12px;
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* Sommaire de droite et pied de page */
+.VPDocAsideOutline .content {
+  border-left: 0 !important;
+}
+
+.VPDocAsideOutline .outline-title {
+  font-family: var(--synco-font-display);
+  font-size: 15px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.VPDocAsideOutline .outline-marker {
+  background: var(--synco-accent);
+  width: 3px;
+}
+
+.VPDocFooter .pager-link {
+  border: 0 !important;
+  background: var(--vp-c-bg-alt);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.VPDocFooter .pager-link:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.VPDocFooter .pager-link .title {
+  font-family: var(--synco-font-display);
+  font-size: 17px;
+}
+
+.VPDocFooter .prev-next {
+  border-top: 0;
+}
+
+/* Recherche */
+.VPNavBarSearch .DocSearch-Button {
+  background: var(--vp-c-bg-soft);
+  border: 0;
+  border-radius: 10px;
+}
+
+.VPLocalSearchBox .shell {
+  box-shadow: none !important;
+  border-radius: 14px;
+}
+
+.VPLocalSearchBox .result.selected {
+  border-color: var(--synco-accent) !important;
+}
+
+/* Focus visible partout */
+:focus-visible {
+  outline: 2px solid var(--synco-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
