@@ -41,6 +41,8 @@ test('frontmatter : liste en bloc, absence, retrait', () => {
   assert.equal(splitFrontmatter('# Titre\n\n---\n').data, null);
   assert.equal(stripFrontmatter('---\ntitle: X\n---\n\n# X\n'), '# X\n');
   assert.throws(() => splitFrontmatter('---\nn\'importe quoi\n---\n'), /clé: valeur/);
+  assert.throws(() => splitFrontmatter('---\ntitle: Chiffrement : config\n---\n'), /entre guillemets/);
+  assert.equal(splitFrontmatter('---\ntitle: "Chiffrement : config"\n---\n').data.title, 'Chiffrement : config');
 });
 
 test('slugify et texte des titres comme VitePress', () => {

@@ -35,10 +35,14 @@ function unquote(s) {
   return s;
 }
 
-function scalar(raw) {
+function scalar(raw, lineNo) {
   const s = raw.trim();
   if (s === '') return null;
   if (/^['"]/.test(s)) return unquote(s);
+  // Le YAML de VitePress (js-yaml) refuse « : » dans une valeur non citée : on refuse aussi, avec la solution.
+  if (/:\s/.test(s) || s.endsWith(':')) {
+    throw new Error(`ligne ${lineNo} : « ${s} » contient « : », mettre la valeur entre guillemets`);
+  }
   if (/^-?\d+$/.test(s)) return Number(s);
   if (s === 'true' || s === 'false') return s === 'true';
   return s;
@@ -64,7 +68,7 @@ function flowList(raw, lineNo) {
     } else {
       let j = i;
       while (j < end && inner[j] !== ',') j++;
-      item = scalar(inner.slice(i, j));
+      item = scalar(inner.slice(i, j), lineNo);
       i = j;
     }
     if (i < end && inner[i] !== ',') throw new Error(`ligne ${lineNo} : virgule attendue dans la liste`);
@@ -83,7 +87,7 @@ export function parseYaml(raw) {
     const clean = stripComment(line).replace(/\s+$/, '');
     if (clean.trim() === '') return;
     const item = /^\s+-\s+(.*)$/.exec(clean) || /^-\s+(.*)$/.exec(clean);
-    if (item && listKey) { data[listKey].push(scalar(item[1])); return; }
+    if (item && listKey) { data[listKey].push(scalar(item[1], lineNo)); return; }
     const kv = /^([A-Za-z_][\w-]*)\s*:(.*)$/.exec(clean);
     if (!kv) throw new Error(`ligne ${lineNo} : « ${line.trim()} » n'est pas de la forme clé: valeur`);
     const [, key, rest] = kv;
@@ -91,7 +95,7 @@ export function parseYaml(raw) {
     const value = rest.trim();
     listKey = null;
     if (value === '') { data[key] = []; listKey = key; return; }
-    data[key] = value.startsWith('[') ? flowList(value, lineNo) : scalar(value);
+    data[key] = value.startsWith('[') ? flowList(value, lineNo) : scalar(value, lineNo);
   });
   return data;
 }
