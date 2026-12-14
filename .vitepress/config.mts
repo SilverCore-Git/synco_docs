@@ -4,6 +4,8 @@
 // Les versions affichées dans le bandeau viennent de l'environnement au build, jamais d'un fichier commité :
 //   DOCS_CHANNEL=stable|next, DOCS_VERSION=vX.Y.Z, DOCS_APP_VERSION=A.B.C
 import { defineConfig, type DefaultTheme } from 'vitepress';
+import type { Plugin } from 'vite';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOCKS, blockOf, loadDocs } from '../scripts/lib/docs.mjs';
@@ -46,10 +48,9 @@ function sidebar(): DefaultTheme.SidebarItem[] {
 
   const root = chapters.filter((c) => blockOf(c.id) === 'racine' && c.id !== 'index');
   const home = chapters.find((c) => c.id === 'index');
-  items.push({
-    text: 'Centre d’aide',
-    items: [...(home ? [{ text: 'Accueil', link: '/' }] : []), ...groupItems(root)],
-  });
+  // Accueil (et glossaire, FAQ… à la racine de docs/) : des liens simples, sans groupe.
+  if (home) items.push({ text: 'Accueil', link: '/' });
+  items.push(...groupItems(root));
 
   for (const block of BLOCKS) {
     const dirs = block.dirs
@@ -86,6 +87,27 @@ function sidebar(): DefaultTheme.SidebarItem[] {
   return items;
 }
 
+/**
+ * Dev seulement : VitePress met à jour ses pages quand un .md est ajouté ou supprimé, mais pas la barre latérale,
+ * calculée ici au démarrage. Réécrire ce fichier à l'identique déclenche son redémarrage, barre latérale comprise.
+ */
+function reloadSidebarOnPageAddOrDelete(): Plugin {
+  const configFile = fileURLToPath(import.meta.url);
+  const isChapter = (file: string) =>
+    file.endsWith('.md') && file.startsWith(DOCS + path.sep) && !file.startsWith(path.join(DOCS, '_meta') + path.sep);
+  return {
+    name: 'synco-reload-sidebar',
+    apply: 'serve',
+    configureServer(server) {
+      const touch = (file: string) => {
+        if (isChapter(file)) writeFileSync(configFile, readFileSync(configFile));
+      };
+      server.watcher.on('add', touch);
+      server.watcher.on('unlink', touch);
+    },
+  };
+}
+
 export default defineConfig({
   lang: 'fr-FR',
   title: 'Synco',
@@ -110,6 +132,9 @@ export default defineConfig({
       },
     ],
   ],
+  vite: {
+    plugins: [reloadSidebarOnPageAddOrDelete()],
+  },
   markdown: {
     // Pas de HTML brut dans la doc (bun run check) : ce qui ressemble à une balise reste du texte.
     html: false,
