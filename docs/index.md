@@ -1,41 +1,50 @@
-# 📚 Centre d'aide Synco
-
-Bienvenue dans la documentation officielle de **Synco**, votre plateforme de collaboration souveraine, sécurisée et de bout en bout chiffrée (E2EE). 
-
-Synco vous offre une alternative sécurisée pour communiquer, gérer vos projets et partager vos fichiers au sein de vos organisations.
-
-## Sommaire
-
-1. [Prise en main](./01-prise-en-main/index.md)
-   * Compte, chiffrement, organisations, interface, notifications et réglages.
-2. [Communication](./02-communication/index.md)
-   * Spaces, salons, messages, messages privés, sessions éphémères.
-3. [Salons vocaux et appels](./02-communication/index.md#parler)
-   * Salons vocaux, appels privés et invités vocaux.
-4. [Fichiers et Stockage](./04-fichiers-et-stockage.md)
-   * Gérer vos documents et organiser votre espace de stockage.
-5. [Gestion des Tâches (Todo)](./05-gestion-des-taches.md)
-   * Organiser votre travail avec les tableaux Kanban.
-6. [Assistant IA et Recherche Sémantique](./06-assistant-ia.md)
-   * Profiter de l'intelligence artificielle locale pour retrouver vos informations.
-7. [Paramètres d'Organisation](./07-parametres-organisation.md)
-   * Administrer votre espace et gérer les membres.
-8. [Webhooks](./08-webhooks.md)
-   * Laisser un outil extérieur poster dans vos salons, en toute sécurité.
-
+---
+title: Centre d'aide Synco
+description: Documentation de Synco - prise en main, messagerie, salons vocaux et appels, et la documentation de sécurité du chiffrement.
+order: 0
+group: Accueil
+audience: [membre, admin-org, admin-instance, developpeur]
+module: socle
+keywords: [aide, documentation, sommaire, accueil, guide, manuel, centre d'aide]
+updated: 2026-12-14
 ---
 
-## 🔐 Documentation de sécurité
+# Centre d'aide Synco
 
-Documentation technique détaillée du chiffrement de Synco — destinée aux
-administrateurs, aux équipes sécurité et à toute personne devant comprendre
-précisément ce qui est protégé, et comment.
+Synco est un espace de travail d'équipe : messagerie, salons vocaux et appels, avec des modules de fichiers, de tâches,
+d'agenda et d'assistant IA. Les messages sont chiffrés de bout en bout. Cette documentation explique comment
+l'utiliser.
 
-* [Synthèse et index](./securite/README.md) — **commencez ici** : tableau
-  récapitulatif de ce qui est chiffré de bout en bout (E2EE) et de ce qui est
-  chiffré uniquement côté base de données.
+## Prise en main
 
-Les chapitres détaillés couvrent les fondations cryptographiques, la messagerie,
-les fichiers, les appels, les sessions éphémères, les tâches et l'agenda,
-l'assistant IA, les webhooks, ainsi que le périmètre et les limites du modèle de
-sécurité.
+Pour commencer : compte et connexion, chiffrement de vos messages, organisations, interface, notifications et réglages
+de votre compte.
+
+- [Présentation de Synco](./01-prise-en-main/presentation.md)
+- [Compte et connexion](./01-prise-en-main/compte-et-connexion.md)
+- [Activer le chiffrement et ouvrir ses messages](./01-prise-en-main/chiffrement-premiere-config.md)
+- [Organisations](./01-prise-en-main/organisations.md)
+- [Tous les chapitres de la prise en main](./01-prise-en-main/index.md)
+
+## Communication
+
+Spaces et salons, messages, messages privés, sessions éphémères, salons vocaux, appels privés et invités vocaux.
+
+- [Spaces et catégories](./02-communication/espaces-et-categories.md)
+- [Messages](./02-communication/messages.md)
+- [Salons vocaux](./02-communication/salons-vocaux.md)
+- [Tous les chapitres de la communication](./02-communication/index.md)
+
+## Sécurité
+
+La documentation technique du chiffrement : ce qui est chiffré de bout en bout, ce qui ne l'est pas, et les limites
+du modèle de menace. Commencez par la [synthèse](./securite/README.md).
+
+## Bientôt
+
+Les chapitres des modules (Fichiers, Tâches, Agenda, Synco AI), des intégrations (webhooks, Synco Extension) et de
+l'administration sont en cours de rédaction.
+
+## Besoin d'aide ?
+
+Si vous ne trouvez pas la réponse ici, ouvrez un ticket : voir [Aide et support](./01-prise-en-main/support.md).

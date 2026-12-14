@@ -210,5 +210,5 @@ Sur la base de l'état du code au 28 septembre 2026 :
 ## Références croisées
 
 - Campagnes d'audit : [`audits/`](https://github.com/SilverCore-Git/synco_api/tree/main/audits/) — 10/09, 11/09 (`C*`/`H*`/`M*`/`L*`), 14/09 (`N*`), 20/09 (`P*`)
-- Documentation utilisateur : [`synco_app/doc/index.md`](../index.md)
+- Documentation utilisateur : [Centre d'aide Synco](../index.md)
 - Tests de non-régression sécurité : [`src/security/pentest-2026-09-20.static.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/security/pentest-2026-09-20.static.test.ts)

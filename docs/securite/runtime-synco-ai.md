@@ -12,7 +12,7 @@
 
 Ce chapitre complète [10 — Assistant IA et recherche sémantique](./10-assistant-ia-et-recherche.md), qui décrit les
 régimes d'avant la refonte (navigateur, passerelle, serveur). Il traite le **mode runtime** et les fonctions
-agentiques ajoutées avec lui. Le vocabulaire est expliqué dans [06 — Assistant IA](../06-assistant-ia.md).
+agentiques ajoutées avec lui. Le vocabulaire sera expliqué dans le chapitre Synco AI de la documentation utilisateur, en cours de réécriture.
 
 ---
 
