@@ -2,13 +2,14 @@
 title: Paramètres d'organisation
 description: Panneau de configuration de l'organisation, dont les réglages de Synco AI (fournisseurs, runtime, politiques de sécurité, fournisseurs privés), les webhooks et le panneau d'administration global.
 order: 7
+group: Guide (ancienne version)
 audience: [admin-org, admin-instance]
 module: socle
 keywords: [paramètres, rôles, permissions, Synco AI, runtime, appairage, politiques, fournisseurs privés, webhooks]
 updated: 2026-12-08
 ---
 
-# 7. Paramètres d'Organisation
+# Paramètres d'organisation
 
 Les gestionnaires et administrateurs d'une organisation ont accès à un panneau de configuration central pour administrer leur espace de travail.
 
@@ -37,7 +38,7 @@ Activez les fournisseurs que les membres peuvent utiliser (local ou auto-héberg
 - Pour chaque fournisseur, vous pouvez indiquer un modèle **économique**, un modèle **habituel** et un modèle **puissant**. Synco choisit parmi eux pour les sous-tâches. Un modèle absent de la liste est refusé.
 - Les clés des fournisseurs ne sont jamais réaffichées après l'enregistrement.
 - La **profondeur de réflexion par défaut** règle combien l'IA réfléchit avant de répondre. Chaque membre peut l'ajuster pour lui-même.
-- Vous pouvez aussi demander ces réglages à Synco AI en conversation. Vous validez toujours le plan avant qu'il s'applique (voir [Assistant IA](./06-assistant-ia.md#régler-lorganisation-en-parlant-à-synco-ai)).
+- Vous pouvez aussi demander ces réglages à Synco AI en conversation. Vous validez toujours le plan avant qu'il s'applique (voir [Assistant IA](./06-assistant-ia.md#regler-l-organisation-en-parlant-a-synco-ai)).
 
 ### Appairer le runtime de l'organisation
 

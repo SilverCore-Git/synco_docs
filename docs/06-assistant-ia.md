@@ -2,13 +2,14 @@
 title: Assistant IA et recherche sémantique
 description: Ce que fait Synco AI, où il tourne (navigateur, serveur ou runtime de l'organisation), comment il agit en votre nom (plan d'action, mode autonome, sous-tâches, mémoire) et ce qui est fermé par défaut.
 order: 6
+group: Guide (ancienne version)
 audience: [membre, admin-org]
 module: ai
 keywords: [Synco AI, assistant, runtime, plan d'action, mode autonome, sous-agents, mémoire, fournisseur, délégation, dock]
 updated: 2026-12-08
 ---
 
-# 6. Assistant IA et recherche sémantique
+# Assistant IA et recherche sémantique
 
 Synco AI est l'assistant de votre organisation. Il répond à vos questions, résume des salons et des fichiers, et prépare des actions dans Synco. Il agit toujours avec **vos** droits, jamais avec plus.
 
@@ -34,7 +35,7 @@ Le runtime est un service installé par votre organisation, sur sa propre machin
 
 Sur le runtime, l'agent continue pendant que vous êtes absent. À votre retour, vous retrouvez la conversation, ses étapes et ses résultats. Sur votre appareil, l'agent s'arrête avec l'application.
 
-Un administrateur **appaire** le runtime une seule fois (voir [Appairer le runtime](./07-parametres-organisation.md#appairer-le-runtime-de-lorganisation)). Une organisation a au plus un runtime.
+Un administrateur **appaire** le runtime une seule fois (voir [Appairer le runtime](./07-parametres-organisation.md#appairer-le-runtime-de-l-organisation)). Une organisation a au plus un runtime.
 
 ### Confier vos clés au runtime (la délégation)
 
