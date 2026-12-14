@@ -1,0 +1,12 @@
+node_modules
+dist
+.vitepress/cache
+.vitepress/dist
+site-dist
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+.idea
