@@ -32,3 +32,14 @@ jobs:
 
       - name: Archive (non publiée)
         run: node scripts/pack.mjs --version "pr-${{ github.sha }}"
+
+      - name: Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build du site et ancres
+        run: |
+          bun install --frozen-lockfile
+          bunx vitepress build
+          node scripts/check-anchors.mjs
