@@ -7,6 +7,13 @@
     "check": "node scripts/check.mjs",
     "pack": "node scripts/pack.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\"",
-    "check:secrets": "node scripts/check-secrets.mjs --all"
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview",
+    "docs:check-anchors": "node scripts/check-anchors.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
   }
 }

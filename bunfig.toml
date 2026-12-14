@@ -1,0 +1,3 @@
+[install]
+# Aucune version publiée depuis moins de 7 jours, dépendances transitives comprises (règle des dépôts Synco).
+minimumReleaseAge = 604800
