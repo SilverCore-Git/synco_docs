@@ -95,7 +95,7 @@ La signature est un **HMAC-SHA256 en hexadécimal**, calculé avec le secret du 
 En ligne de commande :
 
 ```bash
-SECRET="le-secret-du-webhook"
+SECRET="<secret>"   # le secret du webhook
 URL="https://api.synco.fr/api/webhooks/<identifiant>/<jeton>"
 BODY='{"content":"Déploiement terminé"}'
 TS=$(date +%s%3N)
