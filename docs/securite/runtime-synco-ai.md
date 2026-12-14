@@ -5,7 +5,7 @@
 | **Date** | 2026-12-08 |
 | **Public** | Administrateurs d'organisation et personnes chargées de la sécurité |
 | **Sources** | Spécification du runtime (`synco_ai_runtime/docs/plan/`, en particulier 00, 03, 10, 12, 14, 15), `docs/donnees-du-runtime.md`, résumés produit de `synco_api/vibe/features/SYNCOAI_*.md` |
-| **Statut** | Décrit la refonte Synco AI telle que spécifiée et livrée. La recette manuelle ([recette-syncoai-refonte.md](../recette-syncoai-refonte.md)) valide ce qui ne peut être vérifié qu'à la main. |
+| **Statut** | Décrit la refonte Synco AI telle que spécifiée et livrée. La recette manuelle interne (dépôt `synco_docs`, `docs/_meta/dev/recette-syncoai-refonte.md`) valide ce qui ne peut être vérifié qu'à la main. |
 
 > **Fraîcheur.** Ce document décrit un état daté. Avant de l'utiliser comme référence contractuelle, rejouez la
 > vérification sur la spécification du runtime, qui fait foi en cas d'écart.
@@ -174,4 +174,3 @@ Purge, effacement, changement de durée, export et ouverture d'une fiche exigent
 
 - [10 — Assistant IA et recherche sémantique](./10-assistant-ia-et-recherche.md)
 - [12 — Périmètre, limites et modèle de menace](./12-perimetre-limites-modele-de-menace.md)
-- [Recette de la refonte Synco AI](../recette-syncoai-refonte.md)
