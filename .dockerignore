@@ -1,0 +1,5 @@
+# L'image ne copie que docker/ et site-dist/ (assemblé avant docker build) : le reste ne part pas au démon.
+*
+!Dockerfile
+!docker/
+!site-dist/
