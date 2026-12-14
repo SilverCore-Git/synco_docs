@@ -44,6 +44,18 @@ docker build -t synco-docs . && docker run --rm -p 8080:80 synco-docs   # http:/
 En CI, `.github/workflows/site.yml` fait la même chose (stable = tag `app/v*` le plus récent) et pousse
 `ghcr.io/silvercore-git/synco_docs:latest`.
 
+## Robots et IA
+
+Le build stable écrit à la racine du site, depuis la doc elle-même (`scripts/lib/site.mjs`) :
+
+- `sitemap.xml` : une entrée par page publiée, `lastmod` = champ `updated` du chapitre ;
+- `robots.txt` : tout est ouvert sauf `/next/`, et la sitemap y est déclarée ;
+- `ai.txt` : usage autorisé par les IA (lecture, résumé, entraînement), avec citation de la page ;
+- `llms.txt` ([llmstxt.org](https://llmstxt.org)) : index des chapitres et de leur description, par bloc.
+
+L'aperçu `/next/` n'en produit aucun et porte `noindex`. L'URL publique vient de `DOCS_SITE_URL`
+(défaut `https://docs.synco.one`, variable de dépôt du même nom en CI).
+
 ## Versions
 
 - Chaque push sur `main` qui touche `docs/` publie une release `vX.Y.Z` (archive + sha256) : `feat:` → minor,
