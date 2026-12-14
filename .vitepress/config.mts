@@ -211,6 +211,8 @@ export default defineConfig({
       channel,
       docsVersion: process.env.DOCS_VERSION || '',
       appVersion: process.env.DOCS_APP_VERSION || '',
+      // Année du copyright, figée au build (la même au rendu serveur et dans le navigateur).
+      year: new Date().getFullYear(),
     },
-  } as DefaultTheme.Config & { synco: { channel: string; docsVersion: string; appVersion: string } },
+  } as DefaultTheme.Config & { synco: { channel: string; docsVersion: string; appVersion: string; year: number } },
 });

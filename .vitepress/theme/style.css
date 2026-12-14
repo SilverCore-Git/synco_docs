@@ -413,3 +413,30 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Pied de page (SiteFooter.vue) : une ligne discrète sous chaque page. */
+.synco-footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--vp-c-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.synco-footer a {
+  white-space: nowrap;
+  color: var(--vp-c-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--vp-c-border);
+}
+
+.synco-footer a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration-color: currentColor;
+}
