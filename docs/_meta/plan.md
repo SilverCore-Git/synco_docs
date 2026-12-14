@@ -1,114 +1,117 @@
 # Plan de la documentation Synco
 
-Découpage de la documentation par domaine, ordre de rédaction et état d'avancement.
-Ce dossier (`doc/_meta/`) n'est pas servi à Synco AI ni publié sur le site.
+Découpage par domaine, ordre de rédaction, état d'avancement et sources à lire. Ce dossier (`docs/_meta/`) n'est ni
+dans l'archive embarquée par `synco_app`, ni sur le site.
 
-## Ordre de rédaction
+## Phases du chantier
 
-| Étape | Domaine | Dossier | État |
+| Phase | Contenu | Où | État |
 |---|---|---|---|
-| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | à faire |
-| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime) | `03-synco-ai/` | à faire |
-| 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | à faire |
-| 4 | Intégrations : Webhooks, Synco Extension | `07-webhooks/`, `08-extension/` | à faire |
-| 5 | Administration (org, SAV, instance) | `09-administration/` | à faire |
-| 6 | Passe transverse : accueil, glossaire, FAQ, liens croisés, relecture sécurité | `index.md`, `glossaire.md`, `faq.md`, `securite/` | à faire |
+| 1 | Fondations : reprise de `synco_app/doc/` avec son historique, squelette, règles, hook anti-secrets | `synco_docs` | fait |
+| 2 | Paquet et release : `check`, `pack` (archive + `manifest.json` + sha256), workflows `check.yml` et `release.yml` | `synco_docs` | en cours |
+| 3 | Intégration dans l'app : `docs.lock`, `fetch-docs`, `docs:bump`, manifest dans `DocumentationService`, version affichée, `notify-docs` | `synco_app`, `synco_api` | à faire |
+| 4 | Site VitePress : thème Synco, barre latérale depuis le frontmatter, stable `/` + aperçu `/next/`, image nginx | `synco_docs` | à faire |
+| 5 | Rédaction, domaine par domaine (ci-dessous) | `synco_docs` | à faire |
+
+## Rédaction : ordre et état
+
+Une branche par domaine (`docs/socle`, `docs/synco-ai`…), un commit par chapitre, relecture par l'utilisateur avant
+le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace.
+
+| Étape | Domaine | Dossier | Remplace | État |
+|---|---|---|---|---|
+| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | à faire |
+| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `feature/syncoai-refonte` | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | à faire |
+| 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
+| 4 | Intégrations : Webhooks, Synco Extension | `07-webhooks/`, `08-extension/` | `08-webhooks.md` | à faire |
+| 5 | Administration (org, SAV, instance) | `09-administration/` | `07-parametres-organisation.md` | à faire |
+| 6 | Passe transverse : accueil, glossaire, FAQ, liens croisés, relecture de `securite/` | `index.md`, `glossaire.md`, `faq.md`, `securite/` | `index.md` (ancien) | à faire |
 
 ## Arborescence cible
 
-Les identifiants (`chemin/sans/extension`) sont ceux que Synco AI utilise avec `read_documentation`.
-
 ```
-doc/
+docs/
   index.md                          Accueil du centre d'aide
   glossaire.md                      Organisation, espace, catégorie, salon, DM, module, PIN…
-  faq.md                            Questions fréquentes, renvoyant vers les chapitres
+  faq.md
 
-  01-prise-en-main/                 ÉTAPE 1 : socle
+  ── SOCLE (toujours présent : messagerie, vocal et appels ne sont pas désactivables) ──
+  01-prise-en-main/
     index.md
-    presentation.md                 Ce qu'est Synco, concepts, modules activables
-    compte-et-connexion.md          Connexion, connexion desktop, déconnexion, suppression de compte
-    chiffrement-premiere-config.md  PIN, Synco Extension comme coffre, clé de récupération, passage en v4
-    organisations.md                Choisir, créer, rejoindre par invitation, quitter ; Spacebar
-    interface.md                    Barres (Spacebar, salons, membres), barre du haut, onglets, menu contextuel, raccourcis
-    accueil-organisation.md         Cartes de l'accueil : notifications, tâches, prochains événements, espaces actifs
-    notifications.md                Centre de notifications, sourdine, push, réglages
-    profil-et-reglages.md           Fenêtre Réglages : Mon profil, Apparence, Notifications, Rapports
-    appareils-et-securite.md        Réglages › Appareils et Sécurité, alertes de changement de clé
-    mes-donnees.md                  Export et contrôle de ses données (RGPD)
-    applications.md                 Web, bureau (Tauri), mobile (Android/iOS), PWA, mises à jour
-    support.md                      Ouvrir et suivre un ticket SAV (côté membre)
-    depannage.md                    Bannières (connexion, version minimale, limite de débit), bannissement, erreurs
+    presentation.md                 Démarrer — ce qu'est Synco, concepts, modules activables
+    compte-et-connexion.md          Démarrer — connexion (via l'API, aucun écran Keycloak), connexion desktop, déconnexion, suppression de compte
+    chiffrement-premiere-config.md  Démarrer — PIN, Synco Extension comme coffre, clé de récupération, passage en v4
+    organisations.md                Démarrer — choisir, créer, rejoindre par invitation (/invite/:code), quitter ; Spacebar
+    interface.md                    Se repérer — Spacebar, barre des salons, barre des membres, barre du haut, onglets, menu contextuel, raccourcis
+    accueil-organisation.md         Se repérer — cartes : notifications, tâches, prochains événements, espaces actifs, heures à venir
+    notifications.md                Se repérer — centre de notifications, sourdine, push
+    profil-et-reglages.md           Mon compte — fenêtre Réglages : Mon profil, Apparence, Notifications, Rapports
+    appareils-et-securite.md        Mon compte — Réglages › Appareils et Sécurité, alertes de changement de clé
+    mes-donnees.md                  Mon compte — export et contrôle de ses données (RGPD)
+    applications.md                 Aide — web, bureau (Tauri), mobile (Android/iOS), mises à jour
+    support.md                      Aide — ouvrir et suivre un ticket SAV (côté membre)
+    depannage.md                    Aide — bannières (connexion, version minimale, limite de débit), bannissement
 
-  02-communication/                 ÉTAPE 1 : socle (non désactivable)
+  02-communication/
     index.md
-    espaces-et-categories.md        Créer, réglages d'espace (Général, Membres, Permissions), recherche
-    salons.md                       Salons texte et vocaux, création, réglages, sourdine
-    messages.md                     Markdown, mentions, réactions, réponses, transfert, pièces jointes, aperçus de liens
-    messages-prives.md              Conversations privées (DM)
-    salons-vocaux.md                Rejoindre, micro, caméra, partage d'écran, réduction de bruit, badge E2EE
-    appels-prives.md                Appels P2P 1-à-1, appel entrant, empreinte de vérification
-    invites-vocaux.md               Lien d'invitation vocal pour une personne extérieure
-    sessions-ephemeres.md           Conversations sans persistance
+    espaces-et-categories.md        Organiser — créer, réglages d'espace (Général, Membres, Permissions, Webhooks), recherche
+    salons.md                       Organiser — salons texte et vocaux, création, réglages, sourdine
+    messages.md                     Écrire — Markdown, mentions, réactions, réponses, transfert, pièces jointes, aperçus de liens
+    messages-prives.md              Écrire — conversations privées (DM)
+    sessions-ephemeres.md           Écrire — conversations sans persistance
+    salons-vocaux.md                Parler — rejoindre, micro, caméra, partage d'écran, réduction de bruit, badge E2EE
+    appels-prives.md                Parler — appels P2P 1-à-1, appel entrant, empreinte de vérification
+    invites-vocaux.md               Parler — lien vocal pour une personne extérieure (/invite/vocal/:code)
 
-  03-synco-ai/                      ÉTAPE 2
+  ── MODULES (activables par organisation : ai, files, todo, agenda) ──
+  03-synco-ai/
     index.md
-    presentation.md                 Ce que fait Synco AI, où il tourne, ce qu'il voit
-    premiers-pas.md                 Ouvrir l'assistant, première conversation, « Demander à Synco »
-    conversations.md                Historique, titres, régimes de conversation, changement de fournisseur
-    fournisseurs-et-modeles.md      Local (WebGPU), personnalisé, passerelle, OpenAI, Mistral, Gemini ; effort de raisonnement
-    modeles-locaux.md               Modèles dans le navigateur : matériel, téléchargement, préchargement
-    outils.md                       Ce que l'agent peut lire et faire, par module ; recherche partout ; documentation
-    actions-et-validation.md        Actions en attente, validation, auto-acceptation, autonomie, accès web
-    mode-runtime.md                 Basculer une conversation en arrière-plan, plans, artefacts, notifications
-    dock-agent.md                   Fenêtres d'agent, colonne du dock
-    reglages-utilisateur.md         Fenêtre Réglages IA : Agent, Statistiques, Modèles locaux, Débogage
-    recherche-semantique.md         Index local chiffré, vectorisation
-    confidentialite.md              Ce qui part où, selon le fournisseur (résumé, renvoie vers securite/10)
-    administration.md               Paramètres org › IA : activer les fournisseurs, défauts, politiques par fonction, sécurité IA
-    passerelle.md                   Installer et connecter Synco AI Gateway (devant Ollama)
-    runtime.md                      Installer, appairer et superviser Synco AI Runtime
-    depannage.md
+    presentation, premiers-pas, conversations, fournisseurs-et-modeles, modeles-locaux, outils,
+    actions-et-validation, mode-runtime, dock-agent, recherche-semantique, reglages-utilisateur,
+    confidentialite                         Utiliser
+    administration                          Administrer
+    passerelle, runtime                     Auto-héberger
+    depannage                               Aide
+  04-fichiers/   index, parcourir-et-organiser, envoyer-et-telecharger, apercu-et-edition, permissions-et-partage, filigrane, transferts, quotas
+  05-taches/     index, kanban, creer-une-tache, detail-d-une-tache, tags-et-filtres, vue-globale-et-espace, archives, statistiques
+  06-agenda/     index, vues, evenements, calendriers-externes, partage-et-acces
 
-  04-fichiers/                      ÉTAPE 3 (module « files »)
-    index.md, parcourir-et-organiser.md, envoyer-et-telecharger.md, apercu-et-edition.md,
-    permissions-et-partage.md, filigrane.md, transferts.md, quotas.md
+  ── INTÉGRATIONS ──
+  07-webhooks/   index, creer-un-webhook (utilisateur), api (développeur : HMAC, E2EE), librairie-synco-wh, depannage
+  08-extension/  index, installation, coffre-de-cles, actions-de-page (masquées pour l'instant dans l'extension : le dire)
 
-  05-taches/                        ÉTAPE 3 (module « todo »)
-    index.md, kanban.md, creer-une-tache.md, detail-d-une-tache.md, tags-et-filtres.md,
-    vue-globale-et-espace.md, archives.md, statistiques.md
+  ── ADMINISTRATION ──
+  09-administration/
+    general, membres-et-invitations, roles-et-permissions, modules, stockage, statistiques   Organisation
+    sav-moderateurs                                                                           SAV
+    administration-instance                                                                   Instance
 
-  06-agenda/                        ÉTAPE 3 (module « agenda »)
-    index.md, vues.md, evenements.md, calendriers-externes.md, partage-et-acces.md
+  ── SÉCURITÉ (rapport du 28/09/2026, conservé ; relu en étape 6) ──
+  securite/      README + chapitres 01 à 13, runtime-synco-ai
 
-  07-webhooks/                      ÉTAPE 4
-    index.md, creer-un-webhook.md (utilisateur), api.md (développeur, signature HMAC, E2EE),
-    librairie-synco-wh.md, depannage.md
-
-  08-extension/                     ÉTAPE 4
-    index.md, installation.md, coffre-de-cles.md, actions-de-page.md
-
-  09-administration/                ÉTAPE 5
-    index.md, general.md, membres-et-invitations.md, roles-et-permissions.md, modules.md,
-    stockage.md, statistiques.md, sav-moderateurs.md, administration-instance.md
-
-  securite/                         Existant (rapport du 28/09/2026), conservé ; relu en étape 6
+  _meta/         plan.md, conventions.md, dev/ (android-dev.md, recette-syncoai-refonte.md)
 ```
 
-## Ce qui sort de `doc/`
-
-- `android-dev.md` : documentation de développement, déplacée vers `doc/_meta/dev/` (pas pour les utilisateurs ni l'IA).
-- Les anciens chapitres `01-demarrage.md` … `08-webhooks.md` sont remplacés au fil des étapes ; chaque étape supprime ceux qu'elle remplace.
+Le nom après le tiret est la valeur du champ `group`.
 
 ## Sources à recouper par domaine
 
+Chemins relatifs à chaque dépôt (organisation GitHub `SilverCore-Git`). App : `synco_app`, depuis `main` sauf mention.
+
 | Domaine | Code / doc à lire |
 |---|---|
-| Socle | `src/router.ts`, `src/views/OrgsSelection`, `src/views/OrgSpace/components/layouts`, `src/components/{layout,overlay,settings,windows,e2ee,Notifications,profile}`, `src/views/MyData`, `src/views/Support` |
-| Communication | `src/views/OrgSpace/views/{ThreadView,ChatView,VoiceThreadView,PrivateMeetView}.vue`, `components/common`, `components/peer`, `src/views/GuestVoiceView.vue` |
-| Synco AI | `src/views/OrgSpace/views/OrgAI.vue`, `components/ai`, `components/agentDock`, `components/windows/AiSettings.vue`, `src/services/{agent,aiRuntime,ai*}`, `settings/views/AI*.vue`, `synco_ai_runtime/docs`, `Synco_AI_Gateway/readme.md` |
-| Fichiers | `SpaceFiles.vue`, `components/SpaceFiles`, popups fichiers, `services/transfers`, `synco_cdn/docs` |
+| Socle | `src/router.ts`, `src/views/OrgsSelection`, `src/views/OrgSpace/components/layouts`, `src/components/{layout,overlay,settings,windows,e2ee,Notifications,profile}`, `src/views/MyData`, `src/views/Support`, `synco_keyguard` (PIN) |
+| Communication | `src/views/OrgSpace/views/{ThreadView,ChatView,VoiceThreadView,PrivateMeetView}.vue`, `components/common`, `components/peer`, `src/views/GuestVoiceView.vue`, `SpaceSettings.vue` |
+| Synco AI | branche `feature/syncoai-refonte` : `OrgAI.vue`, `components/ai`, `components/agentDock`, `components/windows/AiSettings.vue`, `settings/views/{AISettings,AISecuritySettings,AIRuntimeSettings}.vue`, `src/services/{agent,aiRuntime,ai*}` ; `synco_ai_runtime/README.md` et `docs/**` ; `Synco_AI_Gateway/readme.md` |
+| Fichiers | `SpaceFiles.vue`, `components/SpaceFiles`, popups fichiers, `services/transfers`, `synco_cdn` |
 | Tâches / Agenda | `Tasks*.vue`, `components/SpaceTasks`, `TaskPanel`, `views/Agenda` |
-| Webhooks | `synco_api/doc/webhook/*`, `synco_wh/docs/guide.md`, `doc/08-webhooks.md` |
+| Webhooks | `docs/08-webhooks.md` (ancien), `synco_api/doc/webhook/*`, `synco_wh/docs/guide.md` |
 | Extension | `synco_extension/README.md`, `synco_extension/doc/*` |
 | Administration | `settings/views/*.vue`, `src/views/admin`, `SupportPanel*.vue` |
+
+## Versionnage (rappel)
+
+- Release `vX.Y.Z` de la doc à chaque push sur `main` touchant `docs/` (version initiale `v1.0.0`).
+- `synco_app/docs.lock` fige la version embarquée ; on la monte par PR avec `bun run docs:bump [version]` après chaque
+  merge d'un domaine, sur la branche de l'app concernée.
+- Tag `app/vA.B.C` posé ici à chaque release de l'app ; le site stable suit le plus récent.
