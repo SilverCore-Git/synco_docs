@@ -5,7 +5,7 @@ order: 3
 group: Écrire
 audience: [membre]
 module: socle
-keywords: [message, écrire, envoyer, Markdown, gras, mention, @, everyone, here, tout le monde, référence, emoji, réaction, répondre, réponse, modifier, supprimer, transférer, épingler, messages épinglés, pièce jointe, fichier, lien, aperçu de lien, copier le texte]
+keywords: [message, écrire, envoyer, Markdown, gras, mention, "@", arobase, everyone, here, tout le monde, référence, emoji, réaction, répondre, réponse, modifier, supprimer, transférer, épingler, messages épinglés, pièce jointe, fichier, lien, aperçu de lien, copier le texte]
 updated: 2026-12-14
 ---
 
