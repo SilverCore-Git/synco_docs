@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`src/lib/prisma.ts`](../../../synco_api/src/lib/prisma.ts), [`prisma/schema.prisma`](../../../synco_api/prisma/schema.prisma) |
+| **Fichiers clés** | [`src/lib/prisma.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/lib/prisma.ts), [`prisma/schema.prisma`](https://github.com/SilverCore-Git/synco_api/blob/main/prisma/schema.prisma) |
 | **Bibliothèque** | `prisma-field-encryption` (extension Prisma) |
 | **Clé** | `PRISMA_FIELD_ENCRYPTION_KEY` (variable d'environnement de `synco_api`) |
 | **Statut E2EE** | ❌ **Ce n'est PAS de l'E2EE** — le serveur détient la clé |
@@ -135,7 +135,7 @@ Ces champs contiennent déjà du chiffré RSA-OAEP — la couche base est ici pu
 |---|---|
 | `ExternalCalendarConnection` | `externalAccountEmail`, `icsUrl` |
 
-> `accessTokenEncrypted` / `refreshTokenEncrypted` de ce même modèle ne portent **pas** l'annotation `/// @encrypted` : ils sont chiffrés **en amont** par [`src/utils/googleCalendarCrypto.ts`](../../../synco_api/src/utils/googleCalendarCrypto.ts) avec une **clé maître dédiée** (`SYNCO_GOOGLE_OAUTH_MASTER_KEY`), volontairement distincte de celle des webhooks — un refresh token Google donne accès à un compte tiers, on ne veut pas qu'une compromission de clé entraîne l'autre.
+> `accessTokenEncrypted` / `refreshTokenEncrypted` de ce même modèle ne portent **pas** l'annotation `/// @encrypted` : ils sont chiffrés **en amont** par [`src/utils/googleCalendarCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/googleCalendarCrypto.ts) avec une **clé maître dédiée** (`SYNCO_GOOGLE_OAUTH_MASTER_KEY`), volontairement distincte de celle des webhooks — un refresh token Google donne accès à un compte tiers, on ne veut pas qu'une compromission de clé entraîne l'autre.
 
 ## 4. Champs volontairement **non** chiffrés — et pourquoi
 
@@ -155,7 +155,7 @@ Le schéma documente ses propres exceptions. Ce sont des choix, pas des oublis.
 | `Notification.data`, `metadata` (`Json`) | `prisma-field-encryption` ne chiffre que les champs `String`, pas `Json` |
 | `AiChatSession.pendingToolCall` (`Json`) | Même limitation |
 | `AgendaFeedToken.token` | Sous contrainte `@unique`, recherché par égalité |
-| `Webhook.token`, secrets de signature | Gérés par leur propre chiffrement ECDH ([`src/utils/webhookCrypto.ts`](../../../synco_api/src/utils/webhookCrypto.ts)) |
+| `Webhook.token`, secrets de signature | Gérés par leur propre chiffrement ECDH ([`src/utils/webhookCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/webhookCrypto.ts)) |
 
 ### Limitation structurelle à connaître
 
@@ -186,4 +186,4 @@ Le principe « échouer au démarrage plutôt que dégrader silencieusement » e
 
 Aucun mécanisme de rotation ni de versionnement des clés maîtres serveur n'existe dans le code. Changer `PRISMA_FIELD_ENCRYPTION_KEY` rendrait illisibles toutes les données existantes. `prisma-field-encryption` supporte nativement une clé de déchiffrement héritée (`PRISMA_FIELD_DECRYPTION_KEYS`) — elle n'est pas utilisée ici.
 
-> ⚠️ Point historique important, relevé par l'audit du 10/09/2026 : un nettoyage d'historique Git ne protège que les clones **futurs**. Si le dépôt a été cloné, forké ou consulté avant ce nettoyage, les secrets qui figuraient dans l'historique (mot de passe base, `PRISMA_FIELD_ENCRYPTION_KEY`, `SYNCO_WEBHOOK_MASTER_KEY`, clés LiveKit) doivent être considérés comme potentiellement compromis. Voir [`audits/fix_audit_pentest_full_2026-09-10.md`](../../../synco_api/audits/fix_audit_pentest_full_2026-09-10.md).
+> ⚠️ Point historique important, relevé par l'audit du 10/09/2026 : un nettoyage d'historique Git ne protège que les clones **futurs**. Si le dépôt a été cloné, forké ou consulté avant ce nettoyage, les secrets qui figuraient dans l'historique (mot de passe base, `PRISMA_FIELD_ENCRYPTION_KEY`, `SYNCO_WEBHOOK_MASTER_KEY`, clés LiveKit) doivent être considérés comme potentiellement compromis. Voir [`audits/fix_audit_pentest_full_2026-09-10.md`](https://github.com/SilverCore-Git/synco_api/blob/main/audits/fix_audit_pentest_full_2026-09-10.md).

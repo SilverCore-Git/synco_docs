@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/composables/usePrivatMeet.ts`](../../src/composables/usePrivatMeet.ts), [`synco_app/src/views/OrgSpace/views/PrivateMeetView.vue`](../../src/views/OrgSpace/views/PrivateMeetView.vue) |
+| **Fichiers clés** | [`synco_app/src/composables/usePrivatMeet.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/usePrivatMeet.ts), [`synco_app/src/views/OrgSpace/views/PrivateMeetView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/PrivateMeetView.vue) |
 | **Modèles Prisma** | **aucun** — rien n'est jamais persisté |
 | **Statut** | ✅ **E2EE, zéro persistance** — le mode le plus confidentiel de Synco |
 
@@ -68,7 +68,7 @@ Une seule étape, pas de confirmation en retour, pas d'horodatage anti-rejeu (co
 
 ## 5. Messages texte
 
-Réutilise exactement `encryptForPeer()` / `decryptFromPeer()` de [`crypto.ts`](../../src/assets/utils/crypto.ts) :
+Réutilise exactement `encryptForPeer()` / `decryptFromPeer()` de [`crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts) :
 
 ```
 messageKey      = AES-GCM 256 aléatoire (une par message)

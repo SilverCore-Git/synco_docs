@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 — complété le 2026-10-05 (identité de signature, enveloppes signées — audit FC4 §2) |
-| **Fichiers clés** | [`synco_app/src/assets/utils/crypto.ts`](../../src/assets/utils/crypto.ts), [`synco_app/src/App.vue`](../../src/App.vue), [`synco_app/src/assets/utils/keyTrust.ts`](../../src/assets/utils/keyTrust.ts), [`synco_app/src/assets/utils/keyPinning.ts`](../../src/assets/utils/keyPinning.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](../../src/assets/utils/keyEnvelope.ts), [`src/services/pinSecurityService.ts`](../../../synco_api/src/services/pinSecurityService.ts), [`src/routes/users.ts`](../../../synco_api/src/routes/users.ts) |
+| **Fichiers clés** | [`synco_app/src/assets/utils/crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts), [`synco_app/src/App.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/App.vue), [`synco_app/src/assets/utils/keyTrust.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyTrust.ts), [`synco_app/src/assets/utils/keyPinning.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyPinning.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts), [`src/services/pinSecurityService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/pinSecurityService.ts), [`src/routes/users.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/users.ts) |
 | **Modèles Prisma** | `User` (dont `publicSignKey`/`encryptedSignPrivateKey`/`signKeyIv`), `UserPinSecret`, et les colonnes `creatorId`/`commitment`/`signature` de `ThreadKey`/`WorkspaceKey`/`DMConversationKey`/`AiSessionKey` |
 | **Statut E2EE** | ✅ Fondation E2EE — la clé privée n'est **jamais** disponible en clair côté serveur. Depuis le 05/10, l'**origine** des clés symétriques distribuées est elle-même authentifiable (voir §6), pas seulement leur confidentialité. |
 
@@ -71,7 +71,7 @@ Le compteur PBKDF2 est volontairement plus bas qu'en v2 (210 000 vs 600 000) : l
 
 ### 2.4 Le verrou serveur anti-force-brute
 
-[`src/services/pinSecurityService.ts`](../../../synco_api/src/services/pinSecurityService.ts)
+[`src/services/pinSecurityService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/pinSecurityService.ts)
 
 | Tentatives échouées | Conséquence |
 |---|---|
@@ -97,7 +97,7 @@ Dans le pire cas atteignable, tester les 10 000 PIN à 24 h par tentative dépas
 
 ## 3. L'identité cryptographique de signature (ECDSA P-256) — audit FC4 §2
 
-[`synco_app/src/assets/utils/crypto.ts`](../../src/assets/utils/crypto.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](../../src/assets/utils/keyEnvelope.ts)
+[`synco_app/src/assets/utils/crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts)
 
 ### 3.1 Pourquoi une seconde paire de clés
 
@@ -138,7 +138,7 @@ Contrairement à la migration PIN `legacy → v3` (§2.5, qui refuse un compte d
 
 ## 4. Trust-On-First-Use : ne pas croire le serveur sur parole
 
-[`synco_app/src/assets/utils/keyTrust.ts`](../../src/assets/utils/keyTrust.ts)
+[`synco_app/src/assets/utils/keyTrust.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyTrust.ts)
 
 Le maillon faible théorique de tout E2EE avec annuaire de clés centralisé : le serveur distribue les clés publiques, donc un serveur malveillant peut substituer la sienne et monter une attaque de l'intercepteur.
 
@@ -167,7 +167,7 @@ Dans `ChatView.vue`, un changement de clé **de chiffrement** bloque l'envoi du 
 
 ## 5. Clés symétriques : épinglage par engagement — audit FC4 §1
 
-[`synco_app/src/assets/utils/keyPinning.ts`](../../src/assets/utils/keyPinning.ts)
+[`synco_app/src/assets/utils/keyPinning.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyPinning.ts)
 
 Avant le §6, une clé symétrique (`ThreadKey`, `WorkspaceKey`, `DMConversationKey`, `AiSessionKey`) servie par l'API était simplement acceptée et utilisée — y compris pour redéchiffrer silencieusement tout l'historique si le serveur en substituait une autre à la suite d'un redémarrage de clé. `keyPinning.ts` applique le même principe que le TOFU du §4, mais à la **valeur de la clé elle-même**, par `(contexte, version)` plutôt que par identité d'utilisateur :
 
@@ -182,7 +182,7 @@ keyCommitment(clé, ctx, version) = SHA-256("synco-key-commit-v1|" ‖ ctx ‖ "
 
 ## 6. Enveloppes signées de distribution de clé — audit FC4 §2
 
-[`synco_app/src/assets/utils/keyEnvelope.ts`](../../src/assets/utils/keyEnvelope.ts)
+[`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts)
 
 ### 6.1 Le principe
 

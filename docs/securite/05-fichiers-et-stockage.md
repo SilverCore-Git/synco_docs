@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-10-01 |
-| **Fichiers clés** | [`synco_app/src/services/transfers/`](../../src/services/transfers/) (`chunkedUpload.ts`, `chunkedDownload.ts`, `cdn.ts`), [`synco_app/src/assets/utils/chunkedCryptoCore.ts`](../../src/assets/utils/chunkedCryptoCore.ts), [`synco_app/src/assets/utils/fileKeys.ts`](../../src/assets/utils/fileKeys.ts), [`synco_api/src/cdn/`](../../../synco_api/src/cdn/) (`cdnTransfers.ts`, `cdnTickets.ts`, `cdnInternalServer.ts`), dépôt `synco_cdn` |
+| **Fichiers clés** | [`synco_app/src/services/transfers/`](https://github.com/SilverCore-Git/synco_app/tree/main/src/services/transfers/) (`chunkedUpload.ts`, `chunkedDownload.ts`, `cdn.ts`), [`synco_app/src/assets/utils/chunkedCryptoCore.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/chunkedCryptoCore.ts), [`synco_app/src/assets/utils/fileKeys.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/fileKeys.ts), [`synco_api/src/cdn/`](https://github.com/SilverCore-Git/synco_api/tree/main/src/cdn/) (`cdnTransfers.ts`, `cdnTickets.ts`, `cdnInternalServer.ts`), dépôt `synco_cdn` |
 | **Modèles Prisma** | `StoredFile`, `CdnTransfer`, `WorkspaceKey`, `DMConversationKey`, `ThreadKey`, `Folder`, `FilePermission` |
 | **Statut** | ✅ **Tout fichier est chiffré de bout en bout** |
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/composables/useSecurePeer.ts`](../../src/composables/useSecurePeer.ts), [`synco_app/src/assets/utils/peerConfig.ts`](../../src/assets/utils/peerConfig.ts), [`synco_app/src/components/peer/CallOverlay.vue`](../../src/components/peer/CallOverlay.vue) |
+| **Fichiers clés** | [`synco_app/src/composables/useSecurePeer.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useSecurePeer.ts), [`synco_app/src/assets/utils/peerConfig.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/peerConfig.ts), [`synco_app/src/components/peer/CallOverlay.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/components/peer/CallOverlay.vue) |
 | **Infrastructure** | Serveur de signalisation PeerJS (auto-hébergé), STUN Google |
 | **Statut** | ✅ **E2EE, double couche** — rien n'est stocké, rien ne transite par `synco_api` |
 
@@ -29,7 +29,7 @@ Les **appels vocaux et vidéo 1-à-1** lancés depuis une conversation privée (
 
 ### ⚠️ Pas de TURN — choix explicite
 
-[`peerConfig.ts`](../../src/assets/utils/peerConfig.ts) configure **uniquement du STUN**, sans serveur TURN :
+[`peerConfig.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/peerConfig.ts) configure **uniquement du STUN**, sans serveur TURN :
 
 > « Volontairement STUN-only, sans serveur TURN : PeerJS retombe sinon sur sa config par défaut, qui inclut le serveur TURN public `turn.peerjs.com` — un relais tiers accepterait de faire transiter le trafic si la connexion directe échoue, ce qui contredit la promesse "peer-to-peer" affichée à l'utilisateur. »
 

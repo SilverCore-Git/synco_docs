@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ThreadView.vue`](../../src/views/OrgSpace/views/ThreadView.vue), [`synco_app/src/views/OrgSpace/components/popup/CreateNewThread.vue`](../../src/views/OrgSpace/components/popup/CreateNewThread.vue), [`src/websocket/routes/thread.ts`](../../../synco_api/src/websocket/routes/thread.ts) |
+| **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ThreadView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/ThreadView.vue), [`synco_app/src/views/OrgSpace/components/popup/CreateNewThread.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/components/popup/CreateNewThread.vue), [`src/websocket/routes/thread.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/websocket/routes/thread.ts) |
 | **Modèles Prisma** | `Thread`, `ThreadKey`, `Message`, `MessageReaction`, `ThreadInvite` |
 | **Statut** | ✅ **E2EE** sur le corps des messages — ❌ métadonnées et réactions en clair |
 

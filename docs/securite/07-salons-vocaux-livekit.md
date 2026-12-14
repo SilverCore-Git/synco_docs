@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/composables/useLiveKit.ts`](../../src/composables/useLiveKit.ts), [`src/routes/LiveKit.ts`](../../../synco_api/src/routes/LiveKit.ts) |
+| **Fichiers clés** | [`synco_app/src/composables/useLiveKit.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useLiveKit.ts), [`src/routes/LiveKit.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/LiveKit.ts) |
 | **Infrastructure** | Serveur LiveKit (SFU) auto-hébergé |
 | **Statut** | ✅ **E2EE** (activé et vérifié) quand le salon possède une `ThreadKey` — ⚠️ sinon non chiffré, signalé par un badge |
 

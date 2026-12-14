@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ChatView.vue`](../../src/views/OrgSpace/views/ChatView.vue), [`synco_app/src/assets/utils/dmCrypto.ts`](../../src/assets/utils/dmCrypto.ts), [`src/routes/dmKeys.ts`](../../../synco_api/src/routes/dmKeys.ts), [`src/websocket/routes/dm.ts`](../../../synco_api/src/websocket/routes/dm.ts) |
+| **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ChatView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/ChatView.vue), [`synco_app/src/assets/utils/dmCrypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/dmCrypto.ts), [`src/routes/dmKeys.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/dmKeys.ts), [`src/websocket/routes/dm.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/websocket/routes/dm.ts) |
 | **Modèles Prisma** | `DMMessage`, `DMConversationKey`, `DMMessageReaction` |
 | **Statut** | ✅ **E2EE** sur le corps des messages et les pièces jointes |
 
@@ -22,7 +22,7 @@ Le premier donne une granularité maximale (chaque message a sa propre clé) ; l
 
 ## 2. Corps du message — enveloppe hybride par message
 
-`encryptForPeer()` ([`crypto.ts`](../../src/assets/utils/crypto.ts)) :
+`encryptForPeer()` ([`crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts)) :
 
 ```
 1. messageKey = AES-GCM 256 générée aléatoirement, pour ce message uniquement
@@ -84,7 +84,7 @@ C'est la défense anti-interception la plus visible du produit.
 
 ## 5. Pièces jointes — `DMConversationKey`
 
-[`dmCrypto.ts`](../../src/assets/utils/dmCrypto.ts) reprend la logique de `getWorkspaceKey()` en la réduisant à deux participants.
+[`dmCrypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/dmCrypto.ts) reprend la logique de `getWorkspaceKey()` en la réduisant à deux participants.
 
 ```
 GET /api/dm/:peerId/key

@@ -93,13 +93,13 @@ Ce sont les points où le code **annonce** ou **laisse croire** à un chiffremen
 
 | # | Dégradation | Où | Signalé à l'utilisateur ? | Gravité |
 |---|---|---|---|---|
-| 1 | Salon vocal LiveKit **sans `ThreadKey`** → salle non E2EE | [`useLiveKit.ts`](../../src/composables/useLiveKit.ts) `unwrapRoomKey` | ❌ **Non** | 🔴 Élevée |
-| 2 | ~~Upload de fichier : repli SSE si le chiffrement échoue~~ — **corrigé (01/10/2026)** : sans clé, l'envoi échoue, aucun fichier n'est stocké en clair | [`chunkedUpload.ts`](../../src/services/transfers/chunkedUpload.ts) | — | — |
-| 3 | ~~Fichiers en salon d'accueil d'organisation jamais E2EE~~ — **corrigé (01/10/2026)** : chiffrés avec la `ThreadKey` du salon | [`fileKeys.ts`](../../src/assets/utils/fileKeys.ts) | — | — |
-| 4 | Appels P2P **sans Insertable Streams** (Safari, Firefox) → surchiffrement désactivé | [`useSecurePeer.ts`](../../src/composables/useSecurePeer.ts) `setupMediaEncryption` | ❌ Non (`console.warn` seul) | 🟠 Moyenne |
-| 5 | `DMMessage.isE2EE = false` → contenu affiché en clair | [`ChatView.vue`](../../src/views/OrgSpace/views/ChatView.vue) | ❌ **Non** | 🟠 Moyenne |
+| 1 | Salon vocal LiveKit **sans `ThreadKey`** → salle non E2EE | [`useLiveKit.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useLiveKit.ts) `unwrapRoomKey` | ❌ **Non** | 🔴 Élevée |
+| 2 | ~~Upload de fichier : repli SSE si le chiffrement échoue~~ — **corrigé (01/10/2026)** : sans clé, l'envoi échoue, aucun fichier n'est stocké en clair | [`chunkedUpload.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/transfers/chunkedUpload.ts) | — | — |
+| 3 | ~~Fichiers en salon d'accueil d'organisation jamais E2EE~~ — **corrigé (01/10/2026)** : chiffrés avec la `ThreadKey` du salon | [`fileKeys.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/fileKeys.ts) | — | — |
+| 4 | Appels P2P **sans Insertable Streams** (Safari, Firefox) → surchiffrement désactivé | [`useSecurePeer.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useSecurePeer.ts) `setupMediaEncryption` | ❌ Non (`console.warn` seul) | 🟠 Moyenne |
+| 5 | `DMMessage.isE2EE = false` → contenu affiché en clair | [`ChatView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/ChatView.vue) | ❌ **Non** | 🟠 Moyenne |
 | 6 | ~~OnlyOffice désactive définitivement l'E2EE du fichier~~ — **supprimé (01/10/2026)** avec OnlyOffice | — | — | — |
-| 7 | Session IA `local`/`custom` : `catch` laissant le payload en clair | [`AIService.ts`](../../src/services/AIService.ts) `syncSession` | ❌ Non | 🟡 Faible |
+| 7 | Session IA `local`/`custom` : `catch` laissant le payload en clair | [`AIService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.ts) `syncSession` | ❌ Non | 🟡 Faible |
 | 8 | Webhook actif sur un salon → messages lisibles par le serveur | `Message.isWebhook` | ❌ Non | 🟡 Faible |
 
 ### Recommandation transversale
@@ -209,6 +209,6 @@ Sur la base de l'état du code au 28 septembre 2026 :
 
 ## Références croisées
 
-- Campagnes d'audit : [`audits/`](../../../synco_api/audits/) — 10/09, 11/09 (`C*`/`H*`/`M*`/`L*`), 14/09 (`N*`), 20/09 (`P*`)
+- Campagnes d'audit : [`audits/`](https://github.com/SilverCore-Git/synco_api/tree/main/audits/) — 10/09, 11/09 (`C*`/`H*`/`M*`/`L*`), 14/09 (`N*`), 20/09 (`P*`)
 - Documentation utilisateur : [`synco_app/doc/index.md`](../index.md)
-- Tests de non-régression sécurité : [`src/security/pentest-2026-09-20.static.test.ts`](../../../synco_api/src/security/pentest-2026-09-20.static.test.ts)
+- Tests de non-régression sécurité : [`src/security/pentest-2026-09-20.static.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/security/pentest-2026-09-20.static.test.ts)

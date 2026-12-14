@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`src/utils/webhookCrypto.ts`](../../../synco_api/src/utils/webhookCrypto.ts), [`src/utils/webhookSecurity.ts`](../../../synco_api/src/utils/webhookSecurity.ts), [`src/middleware/webhookValidation.ts`](../../../synco_api/src/middleware/webhookValidation.ts), [`src/services/notificationService.ts`](../../../synco_api/src/services/notificationService.ts), [`src/services/apnsService.ts`](../../../synco_api/src/services/apnsService.ts), [`src/services/presence.ts`](../../../synco_api/src/services/presence.ts) |
+| **Fichiers clés** | [`src/utils/webhookCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/webhookCrypto.ts), [`src/utils/webhookSecurity.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/webhookSecurity.ts), [`src/middleware/webhookValidation.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/middleware/webhookValidation.ts), [`src/services/notificationService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/notificationService.ts), [`src/services/apnsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/apnsService.ts), [`src/services/presence.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/presence.ts) |
 | **Modèles Prisma** | `Webhook`, `WebhookMessage`, `WebhookAuditLog`, `Notification`, `NotificationToken` |
 | **Statut** | ❌ **Pas d'E2EE au sens Synco** — chiffrement serveur et intégrité de transport |
 
@@ -160,6 +160,6 @@ Deux audits ont porté spécifiquement sur des routes qui exposaient du matérie
 | `P1-fuite-e2ee-membres-role-cross-org` (20/09) | Matériel E2EE de membres exposé à travers les organisations |
 | `P2-fuite-e2ee-broadcast-websocket-member-new` (20/09) | Diffusion WebSocket `member:new` incluant le matériel E2EE |
 
-Un utilitaire central, [`src/utils/userSelect.ts`](../../../synco_api/src/utils/userSelect.ts), définit désormais les projections de champs `User` autorisées, pour éviter que ces fuites ne réapparaissent à chaque nouvelle route. ✅ **Bon réflexe architectural** : la protection est structurelle, pas ponctuelle.
+Un utilitaire central, [`src/utils/userSelect.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/userSelect.ts), définit désormais les projections de champs `User` autorisées, pour éviter que ces fuites ne réapparaissent à chaque nouvelle route. ✅ **Bon réflexe architectural** : la protection est structurelle, pas ponctuelle.
 
-Une suite de tests de non-régression existe : [`src/security/pentest-2026-09-20.static.test.ts`](../../../synco_api/src/security/pentest-2026-09-20.static.test.ts).
+Une suite de tests de non-régression existe : [`src/security/pentest-2026-09-20.static.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/security/pentest-2026-09-20.static.test.ts).

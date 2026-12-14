@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 |
-| **Fichiers clés** | [`src/services/tasksService.ts`](../../../synco_api/src/services/tasksService.ts), [`src/services/externalCalendarService.ts`](../../../synco_api/src/services/externalCalendarService.ts), [`src/utils/googleCalendarCrypto.ts`](../../../synco_api/src/utils/googleCalendarCrypto.ts), [`src/services/agenda/feedTokenService.ts`](../../../synco_api/src/services/agenda/feedTokenService.ts), [`src/routes/agendaFeed.ts`](../../../synco_api/src/routes/agendaFeed.ts) |
+| **Fichiers clés** | [`src/services/tasksService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/tasksService.ts), [`src/services/externalCalendarService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/externalCalendarService.ts), [`src/utils/googleCalendarCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/googleCalendarCrypto.ts), [`src/services/agenda/feedTokenService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/agenda/feedTokenService.ts), [`src/routes/agendaFeed.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/agendaFeed.ts) |
 | **Modèles Prisma** | `Task`, `TodoList`, `Tag`, `TaskOrder`, `TaskFileLink`, `CalendarEvent`, `EventAttendee`, `EventReminder`, `CalendarAccessGrant`, `ExternalCalendarConnection`, `AgendaFeedToken` |
 | **Statut** | ❌ **PAS de chiffrement de bout en bout** — chiffrement au repos uniquement |
 
@@ -102,7 +102,7 @@ Un agenda externe implique **par nature** que le contenu quitte le périmètre S
 
 ### Jetons OAuth Google
 
-[`src/utils/googleCalendarCrypto.ts`](../../../synco_api/src/utils/googleCalendarCrypto.ts)
+[`src/utils/googleCalendarCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/googleCalendarCrypto.ts)
 
 | Élément | Détail |
 |---|---|
