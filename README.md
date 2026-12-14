@@ -30,6 +30,20 @@ bun run docs:dev     # site en local
 bun run docs:build   # site statique (DOCS_BASE=/next/ pour l'aperçu)
 ```
 
+## Image du site en local
+
+```bash
+bun install
+DOCS_VERSION=v1.0.0 bunx vitepress build --outDir .vitepress/dist-stable
+DOCS_BASE=/next/ DOCS_CHANNEL=next bunx vitepress build --outDir .vitepress/dist-next
+rm -rf site-dist && mkdir -p site-dist/next
+cp -r .vitepress/dist-stable/. site-dist/ && cp -r .vitepress/dist-next/. site-dist/next/
+docker build -t synco-docs . && docker run --rm -p 8080:80 synco-docs   # http://localhost:8080 et /next/
+```
+
+En CI, `.github/workflows/site.yml` fait la même chose (stable = tag `app/v*` le plus récent) et pousse
+`ghcr.io/silvercore-git/synco_docs:latest`.
+
 ## Versions
 
 - Chaque push sur `main` qui touche `docs/` publie une release `vX.Y.Z` (archive + sha256) : `feat:` → minor,

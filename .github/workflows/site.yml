@@ -1,0 +1,142 @@
+name: Site de la doc
+
+# Construit le site (deux builds VitePress) et publie l'image nginx ghcr.io/silvercore-git/synco_docs.
+#   /        stable : la doc du tag app/v* le plus récent (celle embarquée par la dernière app publiée) ;
+#                     sans tag app/*, la dernière release vX.Y.Z
+#   /next/   aperçu : main, en avance sur l'app
+# À la réception de app-released (envoyé par le job notify-docs de synco_app), pose d'abord le tag app/v<appVersion>
+# sur le commit du tag <docsVersion>. workflow_dispatch permet de simuler cet événement.
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [app-released]
+  workflow_dispatch:
+    inputs:
+      appVersion:
+        description: "Version de l'app publiée (A.B.C), pour simuler app-released ; vide = simple reconstruction"
+        required: false
+        default: ''
+      docsVersion:
+        description: "Version de doc embarquée par cette app (vX.Y.Z)"
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: site-docs
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Tag app/v*, build stable + aperçu, image Docker
+    runs-on: ubuntu-latest
+    env:
+      APP_VERSION: ${{ github.event.client_payload.appVersion || inputs.appVersion }}
+      DOCS_VERSION_IN: ${{ github.event.client_payload.docsVersion || inputs.docsVersion }}
+    steps:
+      - name: Checkout du code (historique complet pour les tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag app/v<version> sur la doc embarquée
+        if: env.APP_VERSION != ''
+        run: |
+          set -eu
+          echo "$APP_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::appVersion invalide : $APP_VERSION"; exit 1; }
+          echo "$DOCS_VERSION_IN" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::docsVersion invalide : $DOCS_VERSION_IN"; exit 1; }
+          target=$(git rev-parse --verify --quiet "refs/tags/$DOCS_VERSION_IN^{commit}") || { echo "::error::tag $DOCS_VERSION_IN absent de synco_docs"; exit 1; }
+          tag="app/v$APP_VERSION"
+          if existing=$(git rev-parse --verify --quiet "refs/tags/$tag^{commit}"); then
+            if [ "$existing" = "$target" ]; then echo "$tag existe déjà sur $DOCS_VERSION_IN"; exit 0; fi
+            echo "::error::$tag existe déjà sur un autre commit ($existing) que $DOCS_VERSION_IN ($target)"; exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" "$target" -m "Synco $APP_VERSION embarque la documentation $DOCS_VERSION_IN"
+          git push origin "refs/tags/$tag"
+          echo "$tag → $DOCS_VERSION_IN ($target)"
+
+      - name: Choix de la version stable
+        id: stable
+        run: |
+          set -eu
+          app_tag=$(git tag -l 'app/v*' --sort=-v:refname | head -n1)
+          latest_docs=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          if [ -n "$app_tag" ]; then
+            ref="$app_tag"
+            app="${app_tag#app/v}"
+            docs=$(git tag --points-at "$app_tag^{commit}" -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          elif [ -n "$latest_docs" ]; then
+            ref="$latest_docs"; app=""; docs="$latest_docs"
+          else
+            ref="${{ github.sha }}"; app=""; docs=""
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+          echo "latest_docs=$latest_docs" >> "$GITHUB_OUTPUT"
+          echo "Stable : $ref (app ${app:-—}, doc ${docs:-—}) ; dernière release de doc : ${latest_docs:-—}"
+
+      - name: Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build de l'aperçu (main, base /next/)
+        env:
+          DOCS_BASE: /next/
+          DOCS_CHANNEL: next
+          DOCS_VERSION: ${{ steps.stable.outputs.latest_docs }}
+        run: |
+          bun install --frozen-lockfile
+          node scripts/check.mjs
+          bunx vitepress build --outDir .vitepress/dist-next
+          node scripts/check-anchors.mjs .vitepress/dist-next
+
+      - name: Build du stable (base /)
+        env:
+          STABLE_REF: ${{ steps.stable.outputs.ref }}
+          DOCS_BASE: /
+          DOCS_CHANNEL: stable
+          DOCS_VERSION: ${{ steps.stable.outputs.docs }}
+          DOCS_APP_VERSION: ${{ steps.stable.outputs.app }}
+        run: |
+          set -eu
+          git worktree add --detach ../stable "$STABLE_REF"
+          cd ../stable
+          bun install --frozen-lockfile
+          bunx vitepress build --outDir "$GITHUB_WORKSPACE/.vitepress/dist-stable"
+
+      - name: Assemblage de site-dist/
+        run: |
+          rm -rf site-dist
+          mkdir -p site-dist/next
+          cp -r .vitepress/dist-stable/. site-dist/
+          cp -r .vitepress/dist-next/. site-dist/next/
+
+      - name: Connexion à GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Owner du repo en minuscule (requis par GHCR)
+        id: meta
+        run: echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - name: Build et push de l'image
+        uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner }}/synco_docs:latest
+            ghcr.io/${{ steps.meta.outputs.owner }}/synco_docs:${{ github.sha }}
