@@ -6,12 +6,12 @@ Synco vous offre une alternative sécurisée pour communiquer, gérer vos projet
 
 ## Sommaire
 
-1. [Bien débuter avec Synco](./01-demarrage.md)
-   * Connexion, invitations et navigation entre vos organisations.
-2. [Espaces, Threads et Messagerie](./02-espaces-et-threads.md)
-   * Utiliser le chat sécurisé de bout en bout (E2EE).
-3. [Appels Vocaux et Vidéo](./03-appels-vocaux-et-visio.md)
-   * Passer des appels privés et rejoindre des salons vocaux en P2P.
+1. [Prise en main](./01-prise-en-main/index.md)
+   * Compte, chiffrement, organisations, interface, notifications et réglages.
+2. [Communication](./02-communication/index.md)
+   * Spaces, salons, messages, messages privés, sessions éphémères.
+3. [Salons vocaux et appels](./02-communication/index.md#parler)
+   * Salons vocaux, appels privés et invités vocaux.
 4. [Fichiers et Stockage](./04-fichiers-et-stockage.md)
    * Gérer vos documents et organiser votre espace de stockage.
 5. [Gestion des Tâches (Todo)](./05-gestion-des-taches.md)
