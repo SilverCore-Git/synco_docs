@@ -20,7 +20,7 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 
 | Étape | Domaine | Dossier | Remplace | État |
 |---|---|---|---|---|
-| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | à faire |
+| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) |
 | 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `feature/syncoai-refonte` | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | à faire |
 | 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
 | 4 | Intégrations : Webhooks, Synco Extension | `07-webhooks/`, `08-extension/` | `08-webhooks.md` | à faire |
