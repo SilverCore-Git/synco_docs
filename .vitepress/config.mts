@@ -145,7 +145,7 @@ export default defineConfig({
     nav: [
       { text: 'Prise en main', link: '/01-prise-en-main/', activeMatch: '^/01-prise-en-main/' },
       { text: 'Sécurité', link: '/securite/README', activeMatch: '^/securite/' },
-      { text: 'synco.one', link: 'https://synco.one' },
+      { text: 'synco.one', link: 'https://www.synco.one' },
     ],
     sidebar: sidebar(),
     outline: { level: [2, 3], label: 'Sur cette page' },
