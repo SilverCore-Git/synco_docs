@@ -27,6 +27,11 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 | 5 | Administration (org, SAV, instance) | `09-administration/` | `07-parametres-organisation.md` | à faire |
 | 6 | Passe transverse : accueil, glossaire, FAQ, liens croisés, relecture de `securite/` | `index.md`, `glossaire.md`, `faq.md`, `securite/` | `index.md` (ancien) | à faire |
 
+Le 2026-12-14, les anciens chapitres non réécrits (`04-fichiers-et-stockage.md`, `05-gestion-des-taches.md`,
+`06-assistant-ia.md`, `07-parametres-organisation.md`, `08-webhooks.md` et l'ancien `index.md`) ont été retirés à la
+demande de l'utilisateur. Leur contenu reste dans l'historique git (`git show af241d2:docs/<fichier>`) : s'en servir
+comme point de départ, à revérifier, lors de la rédaction des domaines 2 à 5.
+
 ## Arborescence cible
 
 ```
