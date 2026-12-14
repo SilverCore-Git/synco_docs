@@ -8,10 +8,10 @@ dans l'archive embarquée par `synco_app`, ni sur le site.
 | Phase | Contenu | Où | État |
 |---|---|---|---|
 | 1 | Fondations : reprise de `synco_app/doc/` avec son historique, squelette, règles, hook anti-secrets | `synco_docs` | fait |
-| 2 | Paquet et release : `check`, `pack` (archive + `manifest.json` + sha256), workflows `check.yml` et `release.yml` | `synco_docs` | en cours |
-| 3 | Intégration dans l'app : `docs.lock`, `fetch-docs`, `docs:bump`, manifest dans `DocumentationService`, version affichée, `notify-docs` | `synco_app`, `synco_api` | à faire |
-| 4 | Site VitePress : thème Synco, barre latérale depuis le frontmatter, stable `/` + aperçu `/next/`, image nginx | `synco_docs` | à faire |
-| 5 | Rédaction, domaine par domaine (ci-dessous) | `synco_docs` | à faire |
+| 2 | Paquet et release : `check`, `pack` (archive + `manifest.json` + sha256), workflows `check.yml` et `release.yml` | `synco_docs` | fait |
+| 3 | Intégration dans l'app : `docs.lock`, `fetch-docs`, `docs:bump`, manifest dans `DocumentationService`, version affichée, `notify-docs` | `synco_app` (`feat/synco-docs`), `synco_api` (`feat/synco-docs-tools`) | fait, en attente de la première release pour `docs:bump` |
+| 4 | Site VitePress : thème Synco, barre latérale depuis le frontmatter, stable `/` + aperçu `/next/`, image nginx | `synco_docs` | fait |
+| 5 | Rédaction, domaine par domaine (ci-dessous) | `synco_docs` | en cours (étape 1) |
 
 ## Rédaction : ordre et état
 
