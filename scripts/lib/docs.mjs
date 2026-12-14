@@ -23,6 +23,8 @@ export function blockOf(id) {
 }
 
 const isMeta = (rel) => rel === '_meta' || rel.startsWith('_meta/');
+// docs/public/ : fichiers statiques du site (logo, favicon), copiés tels quels par VitePress ; pas dans l'archive.
+const isSiteOnly = (rel) => rel === 'public' || rel.startsWith('public/');
 
 /** Fichiers .md de docs/, relatifs, triés, hors _meta/. */
 export function listMarkdown(docsDir) {
@@ -30,7 +32,7 @@ export function listMarkdown(docsDir) {
   const walk = (rel) => {
     for (const name of readdirSync(path.join(docsDir, rel)).sort()) {
       const child = rel ? `${rel}/${name}` : name;
-      if (name.startsWith('.') || isMeta(child)) continue;
+      if (name.startsWith('.') || isMeta(child) || isSiteOnly(child)) continue;
       const st = statSync(path.join(docsDir, child));
       if (st.isDirectory()) walk(child);
       else if (name.endsWith('.md')) out.push(child);
@@ -46,7 +48,7 @@ export function listPublished(docsDir) {
   const walk = (rel) => {
     for (const name of readdirSync(path.join(docsDir, rel)).sort()) {
       const child = rel ? `${rel}/${name}` : name;
-      if (name.startsWith('.') || isMeta(child)) continue;
+      if (name.startsWith('.') || isMeta(child) || isSiteOnly(child)) continue;
       if (statSync(path.join(docsDir, child)).isDirectory()) walk(child);
       else out.push(child);
     }
