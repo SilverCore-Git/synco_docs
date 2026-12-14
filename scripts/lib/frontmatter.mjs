@@ -40,6 +40,10 @@ function scalar(raw, lineNo) {
   if (s === '') return null;
   if (/^['"]/.test(s)) return unquote(s);
   // Le YAML de VitePress (js-yaml) refuse « : » dans une valeur non citée : on refuse aussi, avec la solution.
+  // Caractères réservés du YAML en début de valeur non citée (@, `, !, &, *, %, |, >, {, ?) : refusés par js-yaml.
+  if (/^[@`!&*%|>{?]/.test(s)) {
+    throw new Error(`ligne ${lineNo} : « ${s} » commence par un caractère réservé du YAML, mettre la valeur entre guillemets`);
+  }
   if (/:\s/.test(s) || s.endsWith(':')) {
     throw new Error(`ligne ${lineNo} : « ${s} » contient « : », mettre la valeur entre guillemets`);
   }
