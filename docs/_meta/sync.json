@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repos": {
-    "synco_app": { "ref": "origin/recipe/main", "commit": "9c6ca7346e69404f7d6c4235c96e413268ce0f93", "syncedAt": "2026-12-15" },
-    "synco_api": { "ref": "origin/recipe/main", "commit": "f65dd4edabeff20eaf690f899d8b868628c1948a", "syncedAt": "2026-12-15" }
+    "synco_app": { "ref": "origin/recipe/main", "commit": "1726d920b6c08d5c3698473aaec235b786f6898e", "syncedAt": "2026-12-15" },
+    "synco_api": { "ref": "origin/recipe/main", "commit": "a297bd5d2c61f39d65b701207e6bf492353867d0", "syncedAt": "2026-12-15" }
   }
 }
