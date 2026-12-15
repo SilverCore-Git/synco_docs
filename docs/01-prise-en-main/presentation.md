@@ -1,18 +1,18 @@
 ---
 title: Présentation de Synco
-description: Ce qu'est Synco, ses notions de base (organisation, space, catégorie, thread, message privé, session éphémère), ce que contient toujours une organisation et les modules activables (Fichiers, Tâches, Agenda, Synco AI).
+description: Ce qu'est Synco, ses notions de base (organisation, space, catégorie, thread, message privé, session éphémère), ce que contient toujours une organisation et les modules activables (Fichiers, Tâches, Agenda, Synco AI, Tableau blanc).
 order: 1
 group: Démarrer
 audience: [membre]
 module: socle
-keywords: [Synco, présentation, c'est quoi, fonctionnalités, organisation, space, espace, catégorie, thread, salon, canal, message privé, DM, session éphémère, module, modules activables, chiffrement de bout en bout, E2EE]
-updated: 2026-12-14
+keywords: [Synco, présentation, c'est quoi, fonctionnalités, organisation, space, espace, catégorie, thread, salon, canal, message privé, DM, session éphémère, module, modules activables, tableau blanc, chiffrement de bout en bout, E2EE]
+updated: 2026-12-15
 ---
 
 # Présentation de Synco
 
 Synco est un espace de travail d'équipe : messagerie, salons vocaux et appels, avec des modules de fichiers, de
-tâches, d'agenda et d'assistant IA. Les messages sont chiffrés de bout en bout : seuls les membres concernés peuvent
+tâches, d'agenda, d'assistant IA et de tableau blanc. Les messages sont chiffrés de bout en bout : seuls les membres concernés peuvent
 les lire, pas même Synco. Ce chapitre présente les notions à connaître avant de commencer.
 
 ## Les notions de base
@@ -44,12 +44,16 @@ Ces fonctions font partie du socle de Synco et ne se désactivent pas :
 Les administrateurs de l'organisation activent ou désactivent des modules dans **Paramètres › Paramètres généraux**,
 section **Modules & Fonctionnalités** :
 
-| Module | Ce qu'il apporte | Par défaut |
-|---|---|---|
-| **Fichiers** | Le stockage de fichiers de chaque space, chiffré de bout en bout. | Activé |
-| **Tâches** | Les tâches de chaque space et la vue **Mes Tâches**. | Désactivé |
-| **Agenda** | Le calendrier personnel et collaboratif, avec invités, réponses et rappels. | Désactivé |
-| **Synco AI** | L'assistant IA de l'organisation. | Désactivé |
+| Module | Ce qu'il apporte |
+|---|---|
+| **Fichiers** | Le stockage de fichiers de chaque space, chiffré de bout en bout. |
+| **Tâches** | Les tâches de chaque space et la vue **Mes Tâches**. |
+| **Agenda** | Le calendrier personnel et collaboratif, avec invités, réponses et rappels. |
+| **Synco AI** | L'assistant IA de l'organisation. |
+| **Tableau blanc** | Des tableaux blancs personnels, chiffrés de bout en bout, ouverts depuis l'accueil ou par **Ctrl+Maj+B**. |
+
+À la création d'une organisation, tous ces modules sont inclus et activés ; les administrateurs désactivent ceux dont
+l'organisation n'a pas besoin.
 
 Un module désactivé disparaît de la Spacebar et de l'accueil pour tous les membres. Un module marqué **Non inclus**
 n'est pas disponible pour cette organisation : seul l'administrateur de l'instance Synco peut l'y inclure.
