@@ -1,18 +1,18 @@
 ---
 title: Centre d'aide Synco
-description: Documentation de Synco - prise en main, messagerie, salons vocaux et appels, et la documentation de sécurité du chiffrement.
+description: Documentation de Synco - prise en main, messagerie, salons vocaux et appels, tableau blanc, et la documentation de sécurité du chiffrement.
 order: 0
 group: Accueil
 audience: [membre, admin-org, admin-instance, developpeur]
 module: socle
 keywords: [aide, documentation, sommaire, accueil, guide, manuel, centre d'aide]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Centre d'aide Synco
 
 Synco est un espace de travail d'équipe : messagerie, salons vocaux et appels, avec des modules de fichiers, de tâches,
-d'agenda et d'assistant IA. Les messages sont chiffrés de bout en bout. Cette documentation explique comment
+d'agenda, d'assistant IA et de tableau blanc. Les messages sont chiffrés de bout en bout. Cette documentation explique comment
 l'utiliser.
 
 ## Prise en main
@@ -35,6 +35,15 @@ Spaces et salons, messages, messages privés, sessions éphémères, salons voca
 - [Salons vocaux](./02-communication/salons-vocaux.md)
 - [Tous les chapitres de la communication](./02-communication/index.md)
 
+## Tableau blanc
+
+Tableaux blancs personnels chiffrés de bout en bout, et tableaux partagés dans les fichiers d'un space, à modifier à
+plusieurs en direct.
+
+- [Tableau blanc](./07-tableau-blanc/index.md)
+- [Tableaux personnels](./07-tableau-blanc/tableaux-personnels.md)
+- [Tableaux dans les fichiers](./07-tableau-blanc/tableaux-dans-les-fichiers.md)
+
 ## Sécurité
 
 La documentation technique du chiffrement : ce qui est chiffré de bout en bout, ce qui ne l'est pas, et les limites
@@ -42,7 +51,7 @@ du modèle de menace. Commencez par la [synthèse](./securite/README.md).
 
 ## Bientôt
 
-Les chapitres des modules (Fichiers, Tâches, Agenda, Synco AI), des intégrations (webhooks, Synco Extension) et de
+Les chapitres des autres modules (Fichiers, Tâches, Agenda, Synco AI), des intégrations (webhooks, Synco Extension) et de
 l'administration sont en cours de rédaction.
 
 ## Besoin d'aide ?
