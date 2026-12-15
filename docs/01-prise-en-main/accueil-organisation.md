@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [accueil, tableau de bord, dashboard, général, home, à vous de répondre, notifications, mes tâches, prochain évènement, prochaines heures, espaces actifs, vocal en cours, tout marquer comme lu]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Accueil de l'organisation
@@ -18,11 +18,11 @@ cartes correspondantes n'apparaissent pas.
 ## Le résumé du moment
 
 En haut de la page, Synco affiche la date du jour, vous salue par votre prénom (**Bonjour** de 6 h à 18 h, **Bonsoir**
-ensuite) et résume la situation en une ligne :
+ensuite) et résume la situation en une courte liste, un élément par ligne, dans cet ordre :
 
 - le nombre d'éléments qui attendent votre réponse ;
 - le prochain évènement de votre agenda, s'il commence dans moins de 12 heures ou s'il est en cours ;
-- le nombre de tâches en retard.
+- le nombre de tâches en retard, en rouge.
 
 Quand rien ne vous attend, la ligne indique **Rien ne vous attend pour le moment.**
 
@@ -38,12 +38,11 @@ Sous le résumé, des boutons créent directement un élément, selon les module
 ## Le prochain évènement et les salons vocaux
 
 La grande carte du haut montre votre **Prochain évènement** avec un compte à rebours, ou **En ce moment** s'il a
-commencé, son horaire, son lieu et ses participants. Un clic l'ouvre dans l'agenda. Sans évènement à venir, elle
+commencé, son horaire, son lieu et ses participants. Le bouton **Voir l'évènement** l'ouvre dans l'agenda. Sans évènement à venir, elle
 affiche **Rien de prévu**.
 
 La même carte liste les salons vocaux occupés de l'organisation, avec le nom du thread, du space et des participants.
-**Rejoindre** vous y fait entrer directement. Sans salon occupé, elle affiche **Aucun salon vocal occupé pour
-l'instant**.
+**Rejoindre** vous y fait entrer directement. Sans salon occupé, elle affiche **Aucun salon vocal occupé**.
 
 En bas de la carte, Synco indique combien de membres sont en ligne sur le total. Un clic ouvre la barre des membres.
 
@@ -60,15 +59,28 @@ Quand il n'y a rien, la carte affiche **Vous êtes à jour** : aucun message, me
 
 ## La carte « Mes tâches »
 
-Avec le module Tâches, la carte **Mes tâches** montre les tâches qui vous sont assignées :
+Avec le module Tâches, la carte **Mes tâches** montre les tâches non terminées qui vous sont assignées ou que vous
+avez créées, de la plus urgente à la moins urgente : échéance la plus proche d'abord (les tâches en retard en tête),
+puis les tâches nouvelles ou mises à jour ; les tâches sans échéance viennent en dernier. Le lien **Toutes les
+tâches**, en haut de la carte, ouvre le module Tâches.
 
-- un compteur des tâches **terminées aujourd'hui**, **en cours** et **à faire** ;
-- la tâche à traiter en premier, marquée **Nouveau** si elle vient de vous être assignée ou **Mis à jour** si elle a
-  changé, avec des boutons pour la passer en cours ou la terminer ;
-- la liste **Ensuite**, où un clic fait avancer chaque tâche d'un statut : **À faire** vers **En cours**, puis
-  **En cours** vers terminée.
+La tâche à traiter en premier est mise en avant, en haut de la carte :
 
-Sans tâche en attente, elle affiche **Aucune tâche en attente**. Voir le module Tâches pour le détail.
+- elle est annoncée par **À faire en premier**, ou **En cours** si vous l'avez déjà commencée, et marquée **Nouveau**
+  si elle vient de vous être assignée ou **Mis à jour** si elle a changé ;
+- sous son titre, le space auquel elle appartient, ou **Perso** pour une tâche personnelle ;
+- si elle a une échéance, une jauge verte, orange ou rouge indique le temps restant, avec la date d'échéance ;
+- si elle a des sous-tâches, leur avancement (**2 sur 5 sous-tâches**, par exemple) ;
+- les boutons **En cours** (pour une tâche pas encore commencée), **Terminer** et **Ouvrir**.
+
+En dessous, jusqu'à quatre tâches suivantes sont listées, avec leur space et leur échéance. Le bouton rond devant
+chacune la fait avancer d'un statut : **À faire** vers **En cours**, puis **En cours** vers terminée. Au-delà, un lien
+**Et n autres** ouvre le module Tâches.
+
+Le bouton **Tout lu** retire les marques **Nouveau** et **Mis à jour** des tâches de la carte.
+
+Sans tâche en attente, elle affiche **Aucune tâche en attente**, avec le nombre de tâches terminées aujourd'hui s'il
+y en a. Voir le module Tâches pour le détail.
 
 ## La carte « Les prochaines heures »
 
