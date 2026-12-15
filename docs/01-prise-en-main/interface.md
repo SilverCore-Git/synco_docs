@@ -1,11 +1,11 @@
 ---
 title: Se repérer dans l'interface
-description: Les zones de l'écran d'une organisation (Spacebar, barre latérale, contenu, barre des membres, carte utilisateur), le statut de présence, les onglets de l'application de bureau, les menus du clic droit et les raccourcis clavier.
+description: Les zones de l'écran d'une organisation (Spacebar, barre latérale, contenu, barre des membres, carte utilisateur), le statut de présence, les onglets de l'application de bureau, les menus du clic droit, la barre d'actions rapides et les raccourcis clavier.
 order: 5
 group: Se repérer
 audience: [membre]
 module: socle
-keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres]
+keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres, actions rapides, multi-outil, touche Maj, Ctrl+Maj+B, Ctrl+J]
 updated: 2026-12-15
 ---
 
@@ -114,6 +114,20 @@ Dans l'application de bureau, un clic droit sur un lien interne propose **Ouvrir
 et afficher l'onglet**. Sur l'icône d'un space ou sur un thread de la barre latérale, le clic droit ouvre le menu
 propre à cet élément. La touche Échap referme ces menus.
 
+## La barre d'actions rapides
+
+Dans une organisation ouverte, maintenez la touche **Maj** seule un court instant : une barre d'actions rapides monte
+du bas de l'écran. Elle propose, selon les modules activés :
+
+- **Nouvelle tâche** (module Tâches) ;
+- **Nouvel évènement** (module Agenda) ;
+- **Demander à l'IA** (module Synco AI) ;
+- **Tableau blanc** (module Tableau blanc).
+
+Cliquez sur une icône pendant que vous maintenez **Maj** ; la barre se range dès que vous relâchez la touche. Elle ne
+s'ouvre pas quand vous tapez dans un champ, un éditeur ou un tableau blanc, ni quand une autre touche ou un clic
+accompagne **Maj** (majuscule, sélection étendue, Maj+clic).
+
 ## Les raccourcis clavier
 
 En plus de ceux des onglets :
@@ -124,6 +138,10 @@ En plus de ceux des onglets :
   réglage...**, qui cherche dans toutes les pages de paramètres et pas seulement dans celle qui est ouverte ;
 - **Ctrl+A** dans les fichiers d'un space, quand au moins un élément est déjà sélectionné, sélectionne tous les
   éléments affichés ;
+- **Ctrl+J** (**Cmd+J** sur macOS) affiche ou masque le dock de Synco AI, en ouvrant d'abord une conversation qui
+  attend votre réponse s'il y en a une. Il faut le module Synco AI, et un écran assez large (pas sur téléphone) ;
+- **Ctrl+Maj+B** (**Cmd+Maj+B** sur macOS) ouvre un tableau blanc personnel, si le module Tableau blanc est activé
+  (voir [Tableaux personnels](../07-tableau-blanc/tableaux-personnels.md)) ;
 - **Échap** ferme la fenêtre ou le menu ouvert.
 
 ## Voir aussi
