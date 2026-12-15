@@ -21,10 +21,11 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 | Étape | Domaine | Dossier | Remplace | État |
 |---|---|---|---|---|
 | 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) |
-| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `feature/syncoai-refonte` | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | à faire |
+| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `recipe/main` (décision du 2026-12-15) | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | à faire |
 | 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
-| 4 | Intégrations : Webhooks, Synco Extension | `07-webhooks/`, `08-extension/` | `08-webhooks.md` | à faire |
-| 5 | Administration (org, SAV, instance) | `09-administration/` | `07-parametres-organisation.md` | à faire |
+| 3 bis | Module Tableau blanc (tableaux personnels, fichiers `.excalidraw` collaboratifs) | `07-tableau-blanc/` | — | rédigé le 2026-12-15 (`synco_app` 9c6ca734, `synco_api` f65dd4e) |
+| 4 | Intégrations : Webhooks, Synco Extension | `08-webhooks/`, `09-extension/` | `08-webhooks.md` | à faire |
+| 5 | Administration (org, SAV, instance) | `10-administration/` | `07-parametres-organisation.md` | à faire |
 | 6 | Passe transverse : accueil, glossaire, FAQ, liens croisés, relecture de `securite/` | `index.md`, `glossaire.md`, `faq.md`, `securite/` | `index.md` (ancien) | à faire |
 
 Le 2026-12-14, les anciens chapitres non réécrits (`04-fichiers-et-stockage.md`, `05-gestion-des-taches.md`,
@@ -68,7 +69,7 @@ docs/
     appels-prives.md                Parler — appels P2P 1-à-1, appel entrant, empreinte de vérification
     invites-vocaux.md               Parler — lien vocal pour une personne extérieure (/invite/vocal/:code)
 
-  ── MODULES (activables par organisation : ai, files, todo, agenda) ──
+  ── MODULES (activables par organisation : ai, files, todo, agenda, whiteboard) ──
   03-synco-ai/
     index.md
     presentation, premiers-pas, conversations, fournisseurs-et-modeles, modeles-locaux, outils,
@@ -80,13 +81,14 @@ docs/
   04-fichiers/   index, parcourir-et-organiser, envoyer-et-telecharger, apercu-et-edition, permissions-et-partage, filigrane, transferts, quotas
   05-taches/     index, kanban, creer-une-tache, detail-d-une-tache, tags-et-filtres, vue-globale-et-espace, archives, statistiques
   06-agenda/     index, vues, evenements, calendriers-externes, partage-et-acces
+  07-tableau-blanc/ index, tableaux-personnels, tableaux-dans-les-fichiers           Utiliser
 
   ── INTÉGRATIONS ──
-  07-webhooks/   index, creer-un-webhook (utilisateur), api (développeur : HMAC, E2EE), librairie-synco-wh, depannage
-  08-extension/  index, installation, coffre-de-cles, actions-de-page (masquées pour l'instant dans l'extension : le dire)
+  08-webhooks/   index, creer-un-webhook (utilisateur), api (développeur : HMAC, E2EE), librairie-synco-wh, depannage
+  09-extension/  index, installation, coffre-de-cles, actions-de-page (masquées pour l'instant dans l'extension : le dire)
 
   ── ADMINISTRATION ──
-  09-administration/
+  10-administration/
     general, membres-et-invitations, roles-et-permissions, modules, stockage, statistiques   Organisation
     sav-moderateurs                                                                           SAV
     administration-instance                                                                   Instance
