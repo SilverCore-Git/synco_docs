@@ -29,11 +29,11 @@ sous deux formes.
 Le module **Tableau blanc** s'active par organisation, comme Tâches et Agenda. Réservé aux membres ayant la
 permission **Paramètres généraux**.
 
-1. Ouvrez **Paramètres de l'organisation › Général**.
+1. Ouvrez **Paramètres › Paramètres généraux**.
 2. Dans **Modules & Fonctionnalités**, cliquez sur la carte **Tableau blanc**.
 3. Enregistrez.
 
-Le module est activé d'office dans une nouvelle organisation. Si la carte est grisée avec un cadenas (**Non inclus**),
+Le module est inclus et activé d'office dans une nouvelle organisation. Si la carte est grisée avec un cadenas (**Non inclus**),
 la fonction n'est pas incluse dans votre organisation : seul l'administrateur de l'instance Synco peut l'ajouter.
 
 Quand le module est désactivé :
