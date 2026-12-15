@@ -27,7 +27,7 @@ description: Accepter un lien d'invitation, choisir son organisation et passer d
 order: 4
 group: Démarrer
 audience: [membre]            # membre | admin-org | admin-instance | developpeur
-module: socle                 # socle | ai | files | todo | agenda | webhooks | extension | admin | securite
+module: socle                 # socle | ai | files | todo | agenda | whiteboard | webhooks | extension | admin | securite
 keywords: [invitation, lien, code, rejoindre, changer d'organisation, Spacebar]
 updated: 2026-12-01
 ---
@@ -40,7 +40,7 @@ updated: 2026-12-01
 | `order` | entier ≥ 0 | Ordre dans le dossier. `index.md` prend `0` |
 | `group` | texte | Sous-groupe du menu (« Démarrer », « Se repérer »…). Porté par ce champ, **pas par des sous-dossiers**, pour garder des identifiants courts |
 | `audience` | liste | Parmi `membre`, `admin-org`, `admin-instance`, `developpeur` |
-| `module` | texte | Parmi `socle`, `ai`, `files`, `todo`, `agenda`, `webhooks`, `extension`, `admin`, `securite` |
+| `module` | texte | Parmi `socle`, `ai`, `files`, `todo`, `agenda`, `whiteboard`, `webhooks`, `extension`, `admin`, `securite` |
 | `keywords` | liste | Mots de l'utilisateur absents du texte : synonymes, anciens noms, termes anglais. Ils pèsent dans la recherche de l'IA |
 | `updated` | date `AAAA-MM-JJ` | Dernière vérification du chapitre contre le code |
 

@@ -5,15 +5,15 @@ import { splitFrontmatter } from './frontmatter.mjs';
 import { extractHeadings, extractLinks, findRawHtml } from './markdown.mjs';
 
 export const AUDIENCES = ['membre', 'admin-org', 'admin-instance', 'developpeur'];
-export const MODULES = ['socle', 'ai', 'files', 'todo', 'agenda', 'webhooks', 'extension', 'admin', 'securite'];
+export const MODULES = ['socle', 'ai', 'files', 'todo', 'agenda', 'whiteboard', 'webhooks', 'extension', 'admin', 'securite'];
 export const FIELDS = ['title', 'description', 'order', 'group', 'audience', 'module', 'keywords', 'updated'];
 
 /** Blocs de premier niveau du site, déduits du dossier de premier niveau. */
 export const BLOCKS = [
   { key: 'socle', label: 'Socle', dirs: ['01-prise-en-main', '02-communication'] },
-  { key: 'modules', label: 'Modules', dirs: ['03-synco-ai', '04-fichiers', '05-taches', '06-agenda'] },
-  { key: 'integrations', label: 'Intégrations', dirs: ['07-webhooks', '08-extension'] },
-  { key: 'administration', label: 'Administration', dirs: ['09-administration'] },
+  { key: 'modules', label: 'Modules', dirs: ['03-synco-ai', '04-fichiers', '05-taches', '06-agenda', '07-tableau-blanc'] },
+  { key: 'integrations', label: 'Intégrations', dirs: ['08-webhooks', '09-extension'] },
+  { key: 'administration', label: 'Administration', dirs: ['10-administration'] },
   { key: 'securite', label: 'Sécurité', dirs: ['securite'] },
 ];
 
