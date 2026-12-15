@@ -5,8 +5,8 @@ order: 5
 group: Se repérer
 audience: [membre]
 module: socle
-keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran]
-updated: 2026-12-14
+keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres]
+updated: 2026-12-15
 ---
 
 # Se repérer dans l'interface
@@ -31,7 +31,8 @@ La Spacebar est la colonne d'icônes à gauche. De haut en bas :
 
 - **Revenir aux organisation** : retour à la page de sélection des organisations ;
 - **Paramètres** : les paramètres de l'organisation, visible seulement si vous avez au moins une permission
-  d'administration ;
+  d'administration. En haut de la liste des pages, le champ **Rechercher un réglage...** retrouve un réglage par son
+  nom ou un synonyme et y mène directement ; il ne propose que les réglages des pages auxquelles vous avez accès ;
 - **Général** : l'accueil de l'organisation (voir [Accueil de l'organisation](./accueil-organisation.md)) ;
 - **Messages privées** : vos conversations privées ;
 - **Mes Tâches**, **Agenda** et **Synco AI**, si ces modules sont activés dans l'organisation ;
@@ -119,6 +120,8 @@ En plus de ceux des onglets :
 
 - **Ctrl+F** (**Cmd+F** sur macOS) dans un space ouvre la recherche du space, qui retrouve aussi les messages
   chiffrés que le navigateur ne voit pas ;
+- **Ctrl+F** (**Cmd+F** sur macOS) dans les paramètres de l'organisation place le curseur dans **Rechercher un
+  réglage...**, qui cherche dans toutes les pages de paramètres et pas seulement dans celle qui est ouverte ;
 - **Ctrl+A** dans les fichiers d'un space, quand au moins un élément est déjà sélectionné, sélectionne tous les
   éléments affichés ;
 - **Échap** ferme la fenêtre ou le menu ouvert.
