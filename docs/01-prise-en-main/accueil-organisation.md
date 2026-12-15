@@ -5,7 +5,7 @@ order: 6
 group: Se repérer
 audience: [membre]
 module: socle
-keywords: [accueil, tableau de bord, dashboard, général, home, à vous de répondre, notifications, mes tâches, prochain évènement, prochaines heures, espaces actifs, vocal en cours, tout marquer comme lu]
+keywords: [accueil, tableau de bord, dashboard, général, home, à vous de répondre, notifications, mes tâches, tableau blanc, actions rapides, prochain évènement, prochaines heures, espaces actifs, vocal en cours, tout marquer comme lu]
 updated: 2026-12-15
 ---
 
@@ -33,7 +33,12 @@ Sous le résumé, des boutons créent directement un élément, selon les module
 - **Nouvelle tâche** (module Tâches) ;
 - **Nouvel évènement** (module Agenda) ;
 - **Demander à l'IA** (module Synco AI) : ouvre une nouvelle conversation avec Synco AI dans le dock, en bas à
-  droite, sans quitter l'accueil.
+  droite, sans quitter l'accueil ;
+- **Tableau blanc** (module Tableau blanc) : ouvre votre dernier tableau blanc personnel par-dessus l'accueil (voir
+  [Tableaux personnels](../07-tableau-blanc/tableaux-personnels.md)).
+
+Les mêmes actions sont accessibles partout dans l'organisation : maintenez la touche **Maj** seule un court instant
+pour faire monter la barre d'actions rapides (voir [Se repérer dans l'interface](./interface.md)).
 
 ## Le prochain évènement et les salons vocaux
 
