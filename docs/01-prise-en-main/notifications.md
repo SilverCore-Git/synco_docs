@@ -1,12 +1,12 @@
 ---
 title: Notifications
-description: Où arrivent les notifications de Synco (bulles, pastilles, push, e-mail), régler ce qui vous alerte, mettre un thread ou un space en sourdine et comprendre ce que fait le statut Ne pas déranger.
+description: Où arrivent les notifications de Synco (bulles, pastilles, push, e-mail), retrouver leur historique, régler ce qui vous alerte, mettre un thread ou un space en sourdine et comprendre ce que fait le statut Ne pas déranger.
 order: 7
 group: Se repérer
 audience: [membre]
 module: socle
-keywords: [notifications, alertes, push, e-mail, mail, son, sourdine, muet, désactiver les notifications, mentions, ne pas déranger, pastille, non lu, réglages des notifications]
-updated: 2026-12-14
+keywords: [notifications, alertes, push, e-mail, mail, son, sourdine, muet, désactiver les notifications, mentions, ne pas déranger, pastille, non lu, réglages des notifications, historique, anciennes notifications, journal]
+updated: 2026-12-15
 ---
 
 # Notifications
@@ -32,6 +32,24 @@ vous alerte et comment couper un thread ou un space trop bavard.
 
 Pour recevoir les notifications push dans un navigateur, autorisez les notifications quand votre navigateur vous le
 demande, au chargement de Synco.
+
+## Revoir toutes ses notifications
+
+L'historique liste toutes les notifications que vous avez reçues, de toutes vos organisations, des plus récentes aux
+plus anciennes. On l'ouvre depuis **Paramètres › Notifications**, avec le bouton **Historique** en haut de la page
+(il affiche le nombre de notifications non lues) ou le lien **Revoir tout l'historique**.
+
+- Les notifications sont regroupées par jour : **Aujourd'hui**, **Hier**, puis la date.
+- Les filtres en haut de la liste trient par catégorie : **Tout**, **Messages**, **Mentions**, **Invitations**,
+  **Appels**, **Tâches et agenda**, **Support** et **Synco AI**. **Non lues seulement** masque celles déjà lues.
+- Un clic sur une notification l'ouvre (message, appel, invitation…) et ferme les paramètres. Une notification sans
+  destination reste affichée, sans lien.
+- Le point à droite d'une notification non lue la marque comme lue ; **Tout marquer comme lu** les marque toutes.
+- L'historique affiche 30 notifications à la fois ; **Afficher plus** charge les suivantes.
+
+Les notifications qui arrivent pendant que l'historique est ouvert s'ajoutent en tête de liste. Les notifications
+lues sont supprimées automatiquement au bout de leur durée de conservation, décrite dans **Mes données** : l'historique
+ne remonte donc pas indéfiniment. Le lien **Réglages des notifications** ramène aux réglages.
 
 ## Choisir ce qui vous alerte
 
@@ -101,5 +119,6 @@ Ouvrir un thread ou une conversation marque ses messages comme lus. Pour vider d
 
 - [Accueil de l'organisation](./accueil-organisation.md)
 - [Profil et réglages](./profil-et-reglages.md)
+- [Mes données](./mes-donnees.md)
 - [Se repérer dans l'interface](./interface.md)
 - [Messages](../02-communication/messages.md)
