@@ -6,7 +6,7 @@ group: Mon compte
 audience: [membre]
 module: socle
 keywords: [mes données, RGPD, données personnelles, export, télécharger mes données, archive, demande d'accès, droit d'accès, effacement, conservation, durée de conservation, mémoire Synco AI, vie privée, confidentialité]
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # Mes données
@@ -72,7 +72,7 @@ et son état :
 
 La section **Ma mémoire Synco AI** montre, organisation par organisation, ce que Synco AI a retenu de vous. Vous pouvez
 la télécharger ou cliquer sur **Tout effacer** pour l'effacer dans une organisation. Le fonctionnement de la mémoire
-est décrit dans la documentation de Synco AI.
+est décrit dans [Mémoire de Synco AI](../03-synco-ai/memoire.md).
 
 ## Supprimer mon compte depuis Mes données
 
