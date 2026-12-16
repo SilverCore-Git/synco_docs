@@ -6,7 +6,7 @@ group: Démarrer
 audience: [membre]
 module: socle
 keywords: [Synco, présentation, c'est quoi, fonctionnalités, organisation, space, espace, catégorie, thread, salon, canal, message privé, DM, session éphémère, module, modules activables, tableau blanc, chiffrement de bout en bout, E2EE]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Présentation de Synco
@@ -49,7 +49,7 @@ section **Modules & Fonctionnalités** :
 | **Fichiers** | Le stockage de fichiers de chaque space, chiffré de bout en bout. |
 | **Tâches** | Les tâches de chaque space et la vue **Mes Tâches**. |
 | **Agenda** | Le calendrier personnel et collaboratif, avec invités, réponses et rappels. |
-| **Synco AI** | L'assistant IA de l'organisation. |
+| **Synco AI** | L'assistant IA de l'organisation (voir [Synco AI](../03-synco-ai/index.md)). |
 | **Tableau blanc** | Des tableaux blancs personnels, chiffrés de bout en bout, ouverts depuis l'accueil ou par **Ctrl+Maj+B**. |
 
 À la création d'une organisation, tous ces modules sont inclus et activés ; les administrateurs désactivent ceux dont
