@@ -1,0 +1,72 @@
+---
+title: Le dock Synco AI
+description: L'assistant en bas à droite de l'écran - l'ouvrir avec Ctrl+J ou depuis l'accueil, Demander à Synco AI sur un message, une tâche, un fichier ou un évènement, plusieurs conversations, passer du dock à la page complète.
+order: 4
+group: Utiliser
+audience: [membre]
+module: ai
+keywords: [dock, Ctrl+J, Cmd+J, raccourci, bulle, fenêtre IA, demander à Synco AI, demander à l'IA, contexte, conversation récente, page complète, réduire, agrandir, mobile]
+updated: 2026-12-16
+---
+
+# Le dock Synco AI
+
+Le dock affiche Synco AI en bas à droite de l'écran, par-dessus la page en cours : vous parlez à l'assistant sans
+quitter vos tâches, vos fichiers ou un salon. Il offre les mêmes fonctions que la page Synco AI. Disponible quand le
+module Synco AI est activé dans l'organisation.
+
+## Ouvrir le dock
+
+- **Ctrl+J** (**Cmd+J** sur macOS) affiche ou masque le dock. S'il y a une conversation qui attend votre réponse, il
+  s'ouvre sur elle ; sinon il propose **Nouvelle conversation** ou la liste de vos conversations récentes.
+- **Demander à l'IA**, dans les actions rapides de l'accueil, ouvre le dock sur une nouvelle conversation.
+
+Le dock ne s'ouvre jamais tout seul : seulement sur votre geste.
+
+## Demander à Synco AI sur un élément
+
+L'entrée **Demander à Synco AI** ouvre le dock sur une nouvelle conversation, avec l'élément en contexte (une puce
+au-dessus du champ de saisie). On la trouve dans le menu :
+
+- d'un message, dans un salon ou dans un message privé : son texte entre alors dans la conversation ;
+- d'une tâche (vue **Mes Tâches** et tâches d'un space) ;
+- d'un fichier ou d'un dossier ;
+- d'un évènement de l'agenda.
+
+Pour ajouter cet élément à une conversation déjà commencée, choisissez **Ajouter à une conversation existante** dans le
+dock : la conversation choisie reçoit le contexte avec votre prochain message. L'entrée est indisponible hors ligne.
+
+## Retrouver une conversation
+
+La liste du dock montre vos conversations récentes, 8 à la fois (**Voir plus** pour les suivantes). Au-delà de huit,
+un champ **Rechercher** filtre par titre.
+
+## Plusieurs conversations à la fois
+
+Le dock peut garder plusieurs conversations ouvertes. Chacune réduite devient une barre en bas à droite, avec son titre,
+son avancement et l'endroit où elle tourne (**Appareil** ou **Runtime**). Un clic la déplie ; la croix la ferme ;
+**Tout fermer** les ferme toutes.
+
+Dans une conversation ouverte, la barre du haut propose :
+
+- **Nouvelle conversation** ;
+- **Ouvrir la page complète**, qui ouvre la même conversation dans la page Synco AI ;
+- **Agrandir** et **Taille normale** ;
+- **Réduire** (ou **Échap**) et **Fermer**.
+
+Si la même conversation est ouverte dans la page complète, le dock l'indique (**Synco AI est ouvert dans la page
+complète**) : c'est la page qui décide des actions.
+
+Au rechargement de Synco, les conversations du dock reviennent réduites. Leur contenu n'est pas gardé dans le
+navigateur.
+
+## Sur un téléphone
+
+Sur un petit écran, la conversation du dock s'ouvre en plein écran, sans barres réduites ni mode agrandi. Le raccourci
+**Ctrl+J** n'y est pas disponible.
+
+## Voir aussi
+
+- [Premiers pas](./premiers-pas.md)
+- [Actions et validation](./actions-et-validation.md)
+- [Se repérer dans l'interface](../01-prise-en-main/interface.md)
