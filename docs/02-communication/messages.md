@@ -6,7 +6,7 @@ group: Écrire
 audience: [membre]
 module: socle
 keywords: [message, écrire, envoyer, Markdown, gras, mention, "@", arobase, everyone, here, tout le monde, référence, emoji, réaction, répondre, réponse, modifier, supprimer, transférer, épingler, messages épinglés, pièce jointe, fichier, lien, aperçu de lien, copier le texte]
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # Messages
@@ -72,7 +72,7 @@ Survolez un message pour afficher ses actions (sur téléphone, appuyez longueme
 | **Modifier** | Change le texte ; le message affiche ensuite **(modifié)**. | L'auteur |
 | **Transférer** | Envoie le message vers un autre salon ou une conversation privée. | Tous, sauf pour les messages de webhook |
 | **Épingler** / **Désépingler** | Ajoute ou retire le message des messages épinglés du salon. | Rôles ayant **Épingler des messages** |
-| **Demander à Synco AI** | Ouvre Synco AI avec le message en contexte. | Si le module Synco AI est activé |
+| **Demander à Synco AI** | Ouvre le dock Synco AI avec le message en contexte (voir [Le dock Synco AI](../03-synco-ai/dock-agent.md)). | Si le module Synco AI est activé |
 | **Supprimer** | Efface le message pour tout le monde. | L'auteur |
 
 > **Attention :** dans la version actuelle, le menu des messages ne permet de supprimer que ses propres messages, même
