@@ -21,7 +21,7 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 | Étape | Domaine | Dossier | Remplace | État |
 |---|---|---|---|---|
 | 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) |
-| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `recipe/main` (décision du 2026-12-15) | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | à faire |
+| 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `recipe/main` (décision du 2026-12-15) | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | rédigé le 2026-12-16 (`synco_app` 9c6ca734, `synco_api` f65dd4e, `synco_ai_runtime` a3071cbd, `Synco_AI_Gateway` 38516ad3) |
 | 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
 | 3 bis | Module Tableau blanc (tableaux personnels, fichiers `.excalidraw` collaboratifs) | `07-tableau-blanc/` | — | rédigé le 2026-12-15 (`synco_app` 9c6ca734, `synco_api` f65dd4e) |
 | 4 | Intégrations : Webhooks, Synco Extension | `08-webhooks/`, `09-extension/` | `08-webhooks.md` | à faire |
@@ -71,13 +71,10 @@ docs/
 
   ── MODULES (activables par organisation : ai, files, todo, agenda, whiteboard) ──
   03-synco-ai/
-    index.md
-    presentation, premiers-pas, conversations, fournisseurs-et-modeles, modeles-locaux, outils,
-    actions-et-validation, mode-runtime, dock-agent, recherche-semantique, reglages-utilisateur,
-    confidentialite                         Utiliser
-    administration                          Administrer
-    passerelle, runtime                     Auto-héberger
-    depannage                               Aide
+    index, premiers-pas, conversations, actions-et-validation, dock-agent, mode-runtime, memoire,
+    reglages-utilisateur, confidentialite                    Utiliser
+    fournisseurs-et-modeles, administration                  Administrer
+    runtime (avec la passerelle)                             Auto-héberger
   04-fichiers/   index, parcourir-et-organiser, envoyer-et-telecharger, apercu-et-edition, permissions-et-partage, filigrane, transferts, quotas
   05-taches/     index, kanban, creer-une-tache, detail-d-une-tache, tags-et-filtres, vue-globale-et-espace, archives, statistiques
   06-agenda/     index, vues, evenements, calendriers-externes, partage-et-acces
