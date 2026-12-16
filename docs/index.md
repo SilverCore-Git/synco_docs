@@ -1,12 +1,12 @@
 ---
 title: Centre d'aide Synco
-description: Documentation de Synco - prise en main, messagerie, salons vocaux et appels, tableau blanc, et la documentation de sécurité du chiffrement.
+description: Documentation de Synco - prise en main, messagerie, salons vocaux et appels, Synco AI, tableau blanc, et la documentation de sécurité du chiffrement.
 order: 0
 group: Accueil
 audience: [membre, admin-org, admin-instance, developpeur]
 module: socle
 keywords: [aide, documentation, sommaire, accueil, guide, manuel, centre d'aide]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Centre d'aide Synco
@@ -35,6 +35,16 @@ Spaces et salons, messages, messages privés, sessions éphémères, salons voca
 - [Salons vocaux](./02-communication/salons-vocaux.md)
 - [Tous les chapitres de la communication](./02-communication/index.md)
 
+## Synco AI
+
+L'assistant IA de l'organisation : conversations, actions validées, dock, mode runtime, mémoire, et sa configuration
+par les administrateurs.
+
+- [Synco AI](./03-synco-ai/index.md)
+- [Premiers pas](./03-synco-ai/premiers-pas.md)
+- [Actions et validation](./03-synco-ai/actions-et-validation.md)
+- [Confidentialité](./03-synco-ai/confidentialite.md)
+
 ## Tableau blanc
 
 Tableaux blancs personnels chiffrés de bout en bout, et tableaux partagés dans les fichiers d'un space, à modifier à
@@ -51,7 +61,7 @@ du modèle de menace. Commencez par la [synthèse](./securite/README.md).
 
 ## Bientôt
 
-Les chapitres des autres modules (Fichiers, Tâches, Agenda, Synco AI), des intégrations (webhooks, Synco Extension) et de
+Les chapitres des autres modules (Fichiers, Tâches, Agenda), des intégrations (webhooks, Synco Extension) et de
 l'administration sont en cours de rédaction.
 
 ## Besoin d'aide ?
