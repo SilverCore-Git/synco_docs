@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres, actions rapides, multi-outil, touche Maj, Ctrl+Maj+B, Ctrl+J]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Se repérer dans l'interface
@@ -140,6 +140,7 @@ En plus de ceux des onglets :
   éléments affichés ;
 - **Ctrl+J** (**Cmd+J** sur macOS) affiche ou masque le dock de Synco AI, en ouvrant d'abord une conversation qui
   attend votre réponse s'il y en a une. Il faut le module Synco AI, et un écran assez large (pas sur téléphone) ;
+  voir [Le dock Synco AI](../03-synco-ai/dock-agent.md) ;
 - **Ctrl+Maj+B** (**Cmd+Maj+B** sur macOS) ouvre un tableau blanc personnel, si le module Tableau blanc est activé
   (voir [Tableaux personnels](../07-tableau-blanc/tableaux-personnels.md)) ;
 - **Échap** ferme la fenêtre ou le menu ouvert.
