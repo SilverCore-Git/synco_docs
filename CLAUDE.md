@@ -22,6 +22,7 @@ et `docs/_meta/plan.md` (arborescence, état d'avancement, sources à lire par d
 | `bun run check` | Vérifie frontmatter, `# Titre` = `title`, liens relatifs, unicité des ids, absence de HTML brut |
 | `bun run pack` | `dist/synco-docs.tar.gz` (+ `.sha256`), tout `docs/` sauf `_meta/`, avec `manifest.json` |
 | `bun run test` | Tests des scripts (`node --test`) |
+| `SYNCO_APP_DIR=… bun run captures [module/scène]` | Captures annotées du site (vraies vues de `synco_app`, données fictives), voir `docs/_meta/conventions.md` |
 | `bun run docs:dev` / `docs:build` / `docs:preview` | Site VitePress ; `DOCS_BASE` fixe la base (`/` ou `/next/`) |
 
 ## Versionnage
