@@ -154,7 +154,7 @@ Chaque point ci-dessous est écrit dans la spécification ou dans les décisions
 - Il n'accède à aucune autre organisation.
 - Il ne modifie jamais la configuration de l'organisation.
 - Il ne relance jamais seul un outil qui modifiait quelque chose quand il a planté : le résultat est marqué « inconnu ».
-- La **transcription des appels** n'en fait pas partie. Elle est prévue plus tard, hors de cette refonte.
+- Il ne transcrit pas les appels. La **transcription des appels** existe depuis le 2026-12-16, mais sans le runtime : chaque participant transcrit sa propre voix sur son appareil (voir [fiche 07, §8](./07-salons-vocaux-livekit.md#_8-persistance-aucun-audio-une-transcription-facultative)). La politique réservée `runtime_transcription` reste sans usage.
 
 ## 5 bis. RGPD dans le panel admin de l'app
 
