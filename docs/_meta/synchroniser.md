@@ -77,6 +77,9 @@ frontmatter ne sont pas synchronisés : ils attendent leur réécriture (voir `p
 4. **Mettre à jour** chapitre par chapitre (vérification dans le code, rédaction selon `conventions.md`, check,
    commit). Garder les mêmes conventions : libellés exacts en gras, droits et limites chiffrés, « ce que Synco ne fait
    pas ».
+   **Captures** : si une vue montrée par une scène de `captures/harness/scenes/` a changé, relancer cette scène
+   (`SYNCO_APP_DIR=<worktree de l'app au commit de référence> bun run captures <module/scène>`), regarder les deux
+   images produites, et revoir la liste des repères sous l'image. Commiter les images avec leur chapitre.
 5. **Avancer l'état** : dans `sync.json`, chaque dépôt passe au commit de référence lu à l'étape 1 — seulement si tous
    ses changements visibles sont répercutés ou consignés dans le rapport. Commit à part
    (`chore(meta): synchronisation jusqu'au <date>`).

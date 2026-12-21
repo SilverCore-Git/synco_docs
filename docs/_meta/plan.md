@@ -22,7 +22,7 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 |---|---|---|---|---|
 | 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) ; transcription des appels ajoutée le 2026-12-21 (`synco_app` c29b2fa6, `synco_api` 5650ba98) |
 | 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `recipe/main` (décision du 2026-12-15) | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | rédigé le 2026-12-16 (`synco_app` 9c6ca734, `synco_api` f65dd4e, `synco_ai_runtime` a3071cbd, `Synco_AI_Gateway` 38516ad3) |
-| 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
+| 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | Tâches rédigé le 2026-12-21 avec captures (branche `docs/taches`, `synco_app` c29b2fa6, `synco_api` 5650ba98) ; Fichiers et Agenda à faire |
 | 3 bis | Module Tableau blanc (tableaux personnels, fichiers `.excalidraw` collaboratifs) | `07-tableau-blanc/` | — | rédigé le 2026-12-15 (`synco_app` 9c6ca734, `synco_api` f65dd4e) |
 | 4 | Intégrations : Webhooks, Synco Extension | `08-webhooks/`, `09-extension/` | `08-webhooks.md` | à faire |
 | 5 | Administration (org, SAV, instance) | `10-administration/` | `07-parametres-organisation.md` | à faire |
@@ -77,7 +77,10 @@ docs/
     fournisseurs-et-modeles, administration                  Administrer
     runtime (avec la passerelle)                             Auto-héberger
   04-fichiers/   index, parcourir-et-organiser, envoyer-et-telecharger, apercu-et-edition, permissions-et-partage, filigrane, transferts, quotas
-  05-taches/     index, kanban, creer-une-tache, detail-d-une-tache, tags-et-filtres, vue-globale-et-espace, archives, statistiques
+  05-taches/     index, tableaux-des-taches, creer-une-tache, detail-d-une-tache, tags-filtres-et-recherche,
+                 archives                                                   Utiliser
+                 droits-et-permissions                                      Administrer
+                 (les statistiques de tâches vont dans 10-administration/statistiques)
   06-agenda/     index, vues, evenements, calendriers-externes, partage-et-acces
   07-tableau-blanc/ index, tableaux-personnels, tableaux-dans-les-fichiers           Utiliser
 
@@ -110,10 +113,17 @@ Chemins relatifs à chaque dépôt (organisation GitHub `SilverCore-Git`). App :
 | Transcription des appels | App : `src/composables/useCallTranscription.ts`, `src/components/voice/**`, `src/services/callTranscript/**`, `src/assets/utils/voicePrefs.ts` ; API : `src/routes/callTranscriptions.ts`, `src/services/callTranscripts/**`, `src/routes/LiveKit.ts`, `src/privacy/{catalog,purgeTasks,accountDeletion}.ts` ; conception (carte du code, pas une source) : `vibe/features/CALL_TRANSCRIPTION_*.md` de `synco_app` |
 | Synco AI | branche `feature/syncoai-refonte` : `OrgAI.vue`, `components/ai`, `components/agentDock`, `components/windows/AiSettings.vue`, `settings/views/{AISettings,AISecuritySettings,AIRuntimeSettings}.vue`, `src/services/{agent,aiRuntime,ai*}` ; `synco_ai_runtime/README.md` et `docs/**` ; `Synco_AI_Gateway/readme.md` |
 | Fichiers | `SpaceFiles.vue`, `components/SpaceFiles`, popups fichiers, `services/transfers`, `synco_cdn` |
-| Tâches / Agenda | `Tasks*.vue`, `components/SpaceTasks`, `TaskPanel`, `views/Agenda` |
+| Tâches / Agenda | `Tasks*.vue`, `components/SpaceTasks`, `TaskPanel`, `composables/useTask*.ts`, `assets/utils/task*.ts`, `components/popup/TaskTagPicker.vue`, `config/permissions.config.ts`, `views/Agenda` ; API : `src/routes/tasks.ts`, `src/services/tasksService.ts` |
 | Webhooks | `docs/08-webhooks.md` (ancien), `synco_api/doc/webhook/*`, `synco_wh/docs/guide.md` |
 | Extension | `synco_extension/README.md`, `synco_extension/doc/*` |
 | Administration | `settings/views/*.vue`, `src/views/admin`, `SupportPanel*.vue` |
+
+## Captures d'écran
+
+Site seulement (voir `conventions.md`). Les scènes sont dans `captures/harness/scenes/<module>/`. L'app embarquée
+retire les images de la doc (`docBody()`, PR `synco_app` #91) : **cette PR doit être fusionnée avant le
+`docs:bump` qui embarquera le premier chapitre illustré**, sinon l'aperçu de doc dans l'app afficherait des images
+cassées.
 
 ## Versionnage (rappel)
 
