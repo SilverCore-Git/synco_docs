@@ -39,7 +39,7 @@ async function boot() {
   });
   await router.push({ name: scene.route.name, params: scene.route.params, query: scene.route.query });
 
-  const extras = (scene.extras ?? []).map((load) => defineAsyncComponent(load));
+  const extras = (scene.extras ?? []).map((load) => defineAsyncComponent(() => load().then((m) => m.default)));
   const app = createApp({
     render: () => h('div', { class: 'h-screen w-screen flex overflow-hidden bg-(--bg) text-(--text)' }, [
       h('div', { id: 'capture-view', class: 'flex-1 min-w-0 h-full flex' }, [h(RouterView)]),
