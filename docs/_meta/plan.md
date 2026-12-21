@@ -20,7 +20,7 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 
 | Étape | Domaine | Dossier | Remplace | État |
 |---|---|---|---|---|
-| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) |
+| 1 | Socle de l'app (sans les modules) | `01-prise-en-main/`, `02-communication/` | `01-demarrage.md`, `02-espaces-et-threads.md`, `03-appels-vocaux-et-visio.md` | en relecture (branche `docs/socle`, vérifié sur `synco_app` 68708d259e et `synco_api` e58589310c) ; transcription des appels ajoutée le 2026-12-21 (`synco_app` c29b2fa6, `synco_api` 5650ba98) |
 | 2 | Synco AI (refonte : fournisseurs, passerelle, runtime), d'après `recipe/main` (décision du 2026-12-15) | `03-synco-ai/` | `06-assistant-ia.md` (faux : ne parle que des modèles locaux) | rédigé le 2026-12-16 (`synco_app` 9c6ca734, `synco_api` f65dd4e, `synco_ai_runtime` a3071cbd, `Synco_AI_Gateway` 38516ad3) |
 | 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | à faire |
 | 3 bis | Module Tableau blanc (tableaux personnels, fichiers `.excalidraw` collaboratifs) | `07-tableau-blanc/` | — | rédigé le 2026-12-15 (`synco_app` 9c6ca734, `synco_api` f65dd4e) |
@@ -65,7 +65,8 @@ docs/
     messages.md                     Écrire — Markdown, mentions, réactions, réponses, transfert, pièces jointes, aperçus de liens
     messages-prives.md              Écrire — conversations privées (DM)
     sessions-ephemeres.md           Écrire — conversations sans persistance
-    salons-vocaux.md                Parler — rejoindre, micro, caméra, partage d'écran, réduction de bruit, badge E2EE
+    salons-vocaux.md                Parler — rejoindre, micro, caméra, partage d'écran, menu ⋯, barre de l'appel, badge E2EE
+    transcription-des-appels.md     Parler — transcription locale des appels de salon chiffrés, accord, dossier, droits (2026-12-21)
     appels-prives.md                Parler — appels P2P 1-à-1, appel entrant, empreinte de vérification
     invites-vocaux.md               Parler — lien vocal pour une personne extérieure (/invite/vocal/:code)
 
@@ -106,6 +107,7 @@ Chemins relatifs à chaque dépôt (organisation GitHub `SilverCore-Git`). App :
 |---|---|
 | Socle | `src/router.ts`, `src/views/OrgsSelection`, `src/views/OrgSpace/components/layouts`, `src/components/{layout,overlay,settings,windows,e2ee,Notifications,profile}`, `src/views/MyData`, `src/views/Support`, `synco_keyguard` (PIN) |
 | Communication | `src/views/OrgSpace/views/{ThreadView,ChatView,VoiceThreadView,PrivateMeetView}.vue`, `components/common`, `components/peer`, `src/views/GuestVoiceView.vue`, `SpaceSettings.vue` |
+| Transcription des appels | App : `src/composables/useCallTranscription.ts`, `src/components/voice/**`, `src/services/callTranscript/**`, `src/assets/utils/voicePrefs.ts` ; API : `src/routes/callTranscriptions.ts`, `src/services/callTranscripts/**`, `src/routes/LiveKit.ts`, `src/privacy/{catalog,purgeTasks,accountDeletion}.ts` ; conception (carte du code, pas une source) : `vibe/features/CALL_TRANSCRIPTION_*.md` de `synco_app` |
 | Synco AI | branche `feature/syncoai-refonte` : `OrgAI.vue`, `components/ai`, `components/agentDock`, `components/windows/AiSettings.vue`, `settings/views/{AISettings,AISecuritySettings,AIRuntimeSettings}.vue`, `src/services/{agent,aiRuntime,ai*}` ; `synco_ai_runtime/README.md` et `docs/**` ; `Synco_AI_Gateway/readme.md` |
 | Fichiers | `SpaceFiles.vue`, `components/SpaceFiles`, popups fichiers, `services/transfers`, `synco_cdn` |
 | Tâches / Agenda | `Tasks*.vue`, `components/SpaceTasks`, `TaskPanel`, `views/Agenda` |
