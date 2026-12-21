@@ -1,7 +1,7 @@
 ---
 title: Invités vocaux
 description: Inviter des membres dans un salon vocal, créer un lien d'invitation pour une personne extérieure à l'organisation, régler sa durée, le révoquer, et ce que voit l'invité.
-order: 8
+order: 9
 group: Parler
 audience: [membre, admin-org]
 module: socle

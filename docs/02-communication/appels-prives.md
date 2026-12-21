@@ -1,7 +1,7 @@
 ---
 title: Appels privés
 description: Appeler un membre en direct (appel à deux), répondre à un appel entrant, utiliser micro, caméra et partage d'écran, vérifier le code de sécurité de l'appel et comprendre les connexions directe et relayée.
-order: 7
+order: 8
 group: Parler
 audience: [membre]
 module: socle
