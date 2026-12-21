@@ -1,19 +1,20 @@
 ---
 title: Sécurité et fournisseurs des membres
-description: Choisir qui peut utiliser les fonctions sensibles de Synco AI (mode autonome, mode runtime, Toujours accepter, accès web, sous-agents, mémoire, fournisseurs privés), le journal des politiques, et gérer les fournisseurs ajoutés par les membres.
+description: Choisir qui peut utiliser les fonctions sensibles de Synco AI (mode autonome, mode runtime, Toujours accepter, accès web, sous-agents, mémoire, fournisseurs privés) et la transcription des appels, le journal des politiques, et gérer les fournisseurs ajoutés par les membres.
 order: 11
 group: Administrer
 audience: [admin-org]
 module: ai
-keywords: [sécurité Synco AI, politiques, qui peut, autoriser, interdire, mode autonome, mode runtime, toujours accepter, accès web, sous-agents, mémoire, fournisseurs privés, bloquer, journal, audit, liste de membres]
-updated: 2026-12-16
+keywords: [sécurité Synco AI, politiques, qui peut, autoriser, interdire, mode autonome, mode runtime, toujours accepter, accès web, sous-agents, mémoire, fournisseurs privés, transcription des appels, bloquer, journal, audit, liste de membres]
+updated: 2026-12-21
 ---
 
 # Sécurité et fournisseurs des membres
 
 Certaines fonctions de Synco AI sont pratiques mais moins sûres. Les administrateurs choisissent qui peut les
 utiliser ; chaque personne autorisée les active ensuite elle-même, après un avertissement. Réservé aux membres ayant la
-permission **Synco IA**. La page est dans **Paramètres › Synco AI › Sécurité**.
+permission **Synco IA**. La page est dans **Paramètres › Synco AI › Sécurité**. Elle règle aussi qui peut démarrer la
+transcription des appels vocaux, une fonction du socle qui ne dépend pas de Synco AI.
 
 ## Les politiques
 
@@ -26,6 +27,7 @@ permission **Synco IA**. La page est dans **Paramètres › Synco AI › Sécuri
 | **Sous-agents** | L'agent confie des sous-tâches à d'autres instances de lui-même. | Personne |
 | **Mémoire de l'agent** | L'agent garde des souvenirs chiffrés d'une conversation à l'autre. | Personne |
 | **Fournisseurs IA privés** | Un membre branche sa propre clé ou son propre serveur IA ; ses conversations partent chez ce fournisseur, hors de votre choix. | Personne |
+| **Transcription des appels** | Démarrer la transcription d'un appel dans un salon vocal chiffré. Chacun accepte ou refuse pour sa voix ; la transcription se fait sur son appareil et aucun audio n'est envoyé ni conservé (voir [Transcription des appels](../02-communication/transcription-des-appels.md)). | Tout le monde |
 
 ## Choisir qui peut utiliser une fonction
 
@@ -44,7 +46,9 @@ Avant l'enregistrement, Synco annonce combien de personnes perdent la fonction, 
 - **Accès web** : l'agent ne cherche plus sur internet pour elles, une recherche en cours est coupée ;
 - **Sous-agents** : leurs sous-tâches en cours sont arrêtées ;
 - **Mémoire** : l'agent ne se souvient plus de rien pour elles ;
-- **Fournisseurs IA privés** : leurs fournisseurs privés sont retirés et leurs clés effacées.
+- **Fournisseurs IA privés** : leurs fournisseurs privés sont retirés et leurs clés effacées ;
+- **Transcription des appels** : elles ne peuvent plus démarrer de transcription d'appel ; une transcription en cours
+  continue jusqu'à son arrêt, et les dossiers déjà enregistrés restent accessibles à leurs participants.
 
 Ouvrir l'**Accès web** revient à accepter comme sous-traitant de l'organisation le service qui reçoit les recherches :
 celui relié dans **Recherche sur le web** (voir [Fournisseurs et modèles](./fournisseurs-et-modeles.md)), ou celui du
@@ -72,3 +76,4 @@ Les types qu'un membre peut ajouter se choisissent dans **Fournisseurs** (voir
 - [Fournisseurs et modèles](./fournisseurs-et-modeles.md)
 - [Runtime de l'organisation](./runtime.md)
 - [Mode runtime](./mode-runtime.md)
+- [Transcription des appels](../02-communication/transcription-des-appels.md)
