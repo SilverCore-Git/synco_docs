@@ -1,12 +1,12 @@
 ---
 title: Communication
-description: Spaces, catégories, salons textuels et vocaux, messages, messages privés, sessions éphémères, appels privés et invités vocaux.
+description: Spaces, catégories, salons textuels et vocaux, messages, messages privés, sessions éphémères, transcription des appels, appels privés et invités vocaux.
 order: 0
 group: Organiser
 audience: [membre]
 module: socle
-keywords: [communication, messagerie, chat, discussion, vocal, appel, visio, spaces, salons]
-updated: 2026-12-14
+keywords: [communication, messagerie, chat, discussion, vocal, appel, visio, spaces, salons, transcription]
+updated: 2026-12-21
 ---
 
 # Communication
@@ -29,6 +29,9 @@ chaque chapitre.
 
 ## Parler
 
-- [Salons vocaux](./salons-vocaux.md) : appels de groupe, caméra, partage d'écran, gestion des participants.
+- [Salons vocaux](./salons-vocaux.md) : appels de groupe, caméra, partage d'écran, barre de l'appel, gestion des
+  participants.
+- [Transcription des appels](./transcription-des-appels.md) : mettre un appel par écrit, avec l'accord de chacun, et
+  retrouver le texte dans les fichiers.
 - [Appels privés](./appels-prives.md) : appels à deux, en direct, et vérification anti-interception.
 - [Invités vocaux](./invites-vocaux.md) : inviter des membres ou une personne extérieure dans un salon vocal.

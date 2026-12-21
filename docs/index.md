@@ -6,7 +6,7 @@ group: Accueil
 audience: [membre, admin-org, admin-instance, developpeur]
 module: socle
 keywords: [aide, documentation, sommaire, accueil, guide, manuel, centre d'aide]
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
 # Centre d'aide Synco
@@ -28,11 +28,13 @@ de votre compte.
 
 ## Communication
 
-Spaces et salons, messages, messages privés, sessions éphémères, salons vocaux, appels privés et invités vocaux.
+Spaces et salons, messages, messages privés, sessions éphémères, salons vocaux, transcription des appels, appels privés
+et invités vocaux.
 
 - [Spaces et catégories](./02-communication/espaces-et-categories.md)
 - [Messages](./02-communication/messages.md)
 - [Salons vocaux](./02-communication/salons-vocaux.md)
+- [Transcription des appels](./02-communication/transcription-des-appels.md)
 - [Tous les chapitres de la communication](./02-communication/index.md)
 
 ## Synco AI
