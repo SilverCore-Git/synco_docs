@@ -5,8 +5,8 @@ order: 2
 group: Organiser
 audience: [membre, admin-org]
 module: socle
-keywords: [salon, thread, canal, channel, créer un salon, salon textuel, salon vocal, salon privé, lecture seule, renommer un salon, supprimer un salon, paramètres du salon, sourdine]
-updated: 2026-12-14
+keywords: [salon, thread, canal, channel, créer un salon, salon textuel, salon vocal, salon privé, lecture seule, renommer un salon, supprimer un salon, paramètres du salon, sourdine, évènement, planifier, réunion dans un salon]
+updated: 2026-12-21
 ---
 
 # Salons
@@ -67,7 +67,9 @@ Le type de salon (textuel ou vocal) ne change pas après la création. Cliquez s
 Clic droit sur le salon, puis **Supprimer**, et confirmez. Réservé au créateur du salon et aux rôles ayant
 **Supprimer tous les threads**.
 
-> **Attention :** la suppression d'un salon efface ses messages pour tous ses membres.
+> **Attention :** la suppression d'un salon efface ses messages pour tous ses membres. Pour un salon vocal, elle efface
+> aussi ses dossiers de transcription d'appels, avec tout leur contenu (voir
+> [Transcription des appels](./transcription-des-appels.md)).
 
 ## Le menu d'un salon
 
@@ -79,6 +81,16 @@ Le clic droit sur un salon propose, selon vos droits et l'application :
 - **Copier l'ID**, en mode développeur seulement.
 
 Un salon en sourdine affiche une cloche barrée (**Notifications désactivées**). Un point signale des messages non lus.
+
+## Un évènement d'agenda dans un salon
+
+Avec le module Agenda, l'en-tête d'un salon textuel ou vocal propose **Planifier un évènement dans ce salon** (icône
+calendrier) : la création d'un évènement s'ouvre avec ce salon comme lieu.
+
+Quand un évènement de votre agenda se tient dans ce salon, en cours ou dans les 24 heures, son titre et son horaire
+(**en cours · jusqu'à …**, **dans … min**, **à …** ou **demain à …**) s'affichent dans l'en-tête, sauf sur un petit
+écran. Un clic ouvre l'évènement. Seuls vos évènements apparaissent, ceux que vous avez créés ou auxquels vous êtes
+invité : lier un évènement à un salon ne le montre pas à tous ses membres.
 
 ## Les salons vocaux dans la barre latérale
 
