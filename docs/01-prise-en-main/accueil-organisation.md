@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [accueil, tableau de bord, dashboard, général, home, à vous de répondre, notifications, mes tâches, tableau blanc, actions rapides, prochain évènement, prochaines heures, espaces actifs, vocal en cours, tout marquer comme lu]
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
 # Accueil de l'organisation
@@ -45,6 +45,11 @@ pour faire monter la barre d'actions rapides (voir [Se repérer dans l'interface
 La grande carte du haut montre votre **Prochain évènement** avec un compte à rebours, ou **En ce moment** s'il a
 commencé, son horaire, son lieu et ses participants. Le bouton **Voir l'évènement** l'ouvre dans l'agenda. Sans évènement à venir, elle
 affiche **Rien de prévu**.
+
+Si l'évènement se tient dans un salon, son nom s'affiche à côté de l'horaire (**Salon privé**, avec un cadenas, si vous
+n'y avez pas accès). Pour un salon vocal et un évènement à heure fixe, **Rejoindre** vous fait entrer dans l'appel,
+de 15 minutes avant le début jusqu'à la fin de l'évènement. Avant, ou pour un salon textuel, **Ouvrir le salon**
+l'affiche sans rejoindre d'appel.
 
 La même carte liste les salons vocaux occupés de l'organisation, avec le nom du thread, du space et des participants.
 **Rejoindre** vous y fait entrer directement. Sans salon occupé, elle affiche **Aucun salon vocal occupé**.
