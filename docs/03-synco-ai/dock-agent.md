@@ -1,12 +1,12 @@
 ---
 title: Le dock Synco AI
-description: L'assistant en bas à droite de l'écran - l'ouvrir avec Ctrl+J ou depuis l'accueil, Demander à Synco AI sur un message, une tâche, un fichier ou un évènement, plusieurs conversations, passer du dock à la page complète.
+description: L'assistant en bas à droite de l'écran - l'ouvrir avec Ctrl+J ou depuis l'accueil, Demander à Synco AI sur un message, une tâche, un fichier ou un évènement, plusieurs conversations, passer du dock à la page complète, Synco AI pendant un appel.
 order: 4
 group: Utiliser
 audience: [membre]
 module: ai
-keywords: [dock, Ctrl+J, Cmd+J, raccourci, bulle, fenêtre IA, demander à Synco AI, demander à l'IA, contexte, conversation récente, page complète, réduire, agrandir, mobile]
-updated: 2026-12-16
+keywords: [dock, Ctrl+J, Cmd+J, raccourci, bulle, fenêtre IA, demander à Synco AI, demander à l'IA, contexte, conversation récente, page complète, réduire, agrandir, mobile, appel, salon vocal, réunion]
+updated: 2026-12-21
 ---
 
 # Le dock Synco AI
@@ -60,6 +60,16 @@ complète**) : c'est la page qui décide des actions.
 Au rechargement de Synco, les conversations du dock reviennent réduites. Leur contenu n'est pas gardé dans le
 navigateur.
 
+## Synco AI pendant un appel
+
+Dans un salon vocal, l'onglet **Synco AI** de la barre de l'appel ouvre une conversation propre à cet appel, gardée tant
+que l'application reste ouverte. À chaque question, elle reçoit la liste des participants et, s'il y en a une, la
+transcription de l'appel (voir [Transcription des appels](../02-communication/transcription-des-appels.md)).
+
+Une seule conversation s'affiche à la fois dans l'application : ouvrir l'onglet replie les conversations du dock. Si
+vous dépliez ensuite une conversation du dock, l'onglet affiche **Une conversation Synco AI est ouverte dans le dock.**
+et propose **Reprendre ici**.
+
 ## Sur un téléphone
 
 Sur un petit écran, la conversation du dock s'ouvre en plein écran, sans barres réduites ni mode agrandi. Le raccourci
@@ -70,3 +80,4 @@ Sur un petit écran, la conversation du dock s'ouvre en plein écran, sans barre
 - [Premiers pas](./premiers-pas.md)
 - [Actions et validation](./actions-et-validation.md)
 - [Se repérer dans l'interface](../01-prise-en-main/interface.md)
+- [Salons vocaux](../02-communication/salons-vocaux.md)
