@@ -5,8 +5,8 @@ order: 10
 group: Mon compte
 audience: [membre]
 module: socle
-keywords: [mes données, RGPD, données personnelles, export, télécharger mes données, archive, demande d'accès, droit d'accès, effacement, conservation, durée de conservation, mémoire Synco AI, vie privée, confidentialité]
-updated: 2026-12-16
+keywords: [mes données, RGPD, données personnelles, export, télécharger mes données, archive, demande d'accès, droit d'accès, effacement, conservation, durée de conservation, mémoire Synco AI, transcription des appels, vie privée, confidentialité]
+updated: 2026-12-21
 ---
 
 # Mes données
@@ -67,6 +67,17 @@ et son état :
 | **Bloquée** | Le traitement est suspendu. |
 | **Faite** | La demande est traitée. |
 | **Refusée** | La demande a été refusée. |
+
+## Mes transcriptions d'appels
+
+Les transcriptions d'appels auxquelles vous avez participé figurent dans **Ce que Synco garde sur vous**. Pour elles,
+l'export ne contient que des informations : dates, état de la transcription, votre réponse à la demande d'accord. Le
+texte n'y est pas : il est dans le dossier de l'appel, dans les fichiers du space, réservé à ses participants.
+
+À la suppression de votre compte, votre participation (présence, réponse à la demande d'accord) et vos phrases encore
+en attente d'enregistrement sont effacées. Les dossiers déjà enregistrés restent dans les fichiers du space pour les
+autres participants. Le fonctionnement est décrit dans
+[Transcription des appels](../02-communication/transcription-des-appels.md).
 
 ## Ma mémoire Synco AI
 
