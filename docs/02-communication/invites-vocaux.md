@@ -6,7 +6,7 @@ group: Parler
 audience: [membre, admin-org]
 module: socle
 keywords: [invité, invité vocal, invitation vocale, lien d'invitation, lien vocal, personne extérieure, externe, client, partenaire, appel vocal privé, révoquer un lien, inviter un membre dans un vocal]
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 
 # Invités vocaux
@@ -22,14 +22,15 @@ fonctionnent que sur les salons non chiffrés.
 2. Dans **Inviter dans « … »**, cherchez les membres (**Rechercher un membre...**) et cochez-les.
 3. Cliquez sur **Envoyer**.
 
-Les membres choisis reçoivent une invitation à rejoindre l'appel. Pendant un appel, le bouton **Inviter un membre** de
-la barre de commandes ouvre la même fenêtre.
+Les membres choisis reçoivent une invitation à rejoindre l'appel. Pendant un appel, le menu **⋯** de l'en-tête du salon,
+entrée **Inviter des personnes**, ouvre la même fenêtre.
 
 ## Créer un lien pour une personne extérieure
 
 Réservé au créateur du salon, au propriétaire de l'organisation et aux rôles ayant **Inviter dans un thread**.
 
-1. Faites un clic droit sur le salon vocal et choisissez **Gérer les liens d'invitation**.
+1. Faites un clic droit sur le salon vocal et choisissez **Gérer les liens d'invitation**. Pendant un appel, la même
+   entrée est dans le menu **⋯** de l'en-tête du salon.
 2. Choisissez la durée du lien : **Expire dans 1 heure**, **Expire dans 24 heures**, **Expire dans 7 jours** ou
    **N'expire jamais**.
 3. Cliquez sur **Générer un nouveau lien**, puis **Copier le lien**.
