@@ -5,6 +5,11 @@ import type { Annotation, Target } from './scene';
 const RED = '#ef4444';
 
 export function findTarget(t: Target): HTMLElement {
+  if (typeof t === 'function') {
+    const el = t();
+    if (!el) throw new Error(`annotation : la fonction cible ne trouve rien (${t.toString().slice(0, 80)})`);
+    return el;
+  }
   if (typeof t === 'string') {
     const el = document.querySelector<HTMLElement>(t);
     if (!el) throw new Error(`annotation : sélecteur introuvable « ${t} »`);
