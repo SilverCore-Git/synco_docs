@@ -120,9 +120,24 @@ Une route d'expulsion existe côté `synco_api`. Un mute forcé côté serveur n
 
 ⚠️ **Expulser un participant ne fait pas tourner la `ThreadKey`.** Il conserve la clé et pourrait déchiffrer un flux capté par un autre moyen. Voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
 
-## 8. Aucune persistance
+## 8. Persistance : aucun audio, une transcription facultative
 
-Pas d'enregistrement d'appel, pas de transcription, pas de modèle Prisma d'historique. Seules subsistent les métadonnées de présence transitant par le socket.
+Pas d'enregistrement audio ou vidéo, pas de modèle Prisma d'historique d'appel. Hors transcription, seules subsistent les métadonnées de présence transitant par le socket.
+
+Depuis le 2026-12-16 (`synco_app` et `synco_api`, branche `recipe/main`), un appel de salon **chiffré** peut être transcrit (guide utilisateur : [Transcription des appels](../02-communication/transcription-des-appels.md)). Le modèle de sécurité :
+
+- **Aucun audio ne quitte l'appareil.** Chaque participant transcrit sa propre piste micro, localement (Whisper via `@huggingface/transformers` dans un Web Worker, WebGPU sinon WASM, détection de parole Silero). Pas de bot serveur, pas de repli vers un service en ligne.
+- **Accord par appareil.** Le moteur ne démarre que sur le clic « Accepter » local ; l'état renvoyé par le serveur ne peut que refermer la porte (refus, retrait), jamais l'ouvrir. L'API refuse en plus un segment d'un orateur qui n'a pas accepté (`403 consent_required`) et impose `speakerUserId` = appelant.
+- **Clé dédiée.** `TrK_v = HKDF-SHA-256(ThreadKey_v, sel 0x00³², info "synco-call-transcript-v1:<threadId>:<transcriptId>")`, distincte de la clé média et de la clé des messages. Chaque message (brouillon ou phrase définitive) est chiffré en AES-256-GCM, IV aléatoire de 12 octets, format `gcm1:`, avec l'AAD `synco-call-transcript-v1:<orgId>:<threadId>:<transcriptId>:<kind>:<seq>:<speakerUserId>:<keyVersion>` ; clair plafonné à 4 Kio.
+- **Canal de données.** Brouillons et phrases passent par `sendText` (sujet `synco-transcript`), chiffrés par Synco sous `TrK` : l'option LiveKit `e2ee` utilisée ici ne chiffre pas les messages de données, d'où ce chiffrement applicatif. Le récepteur ignore un message dont l'orateur (dans l'AAD) n'est pas l'identité LiveKit de l'émetteur.
+- **Segments temporaires.** Les phrases définitives sont aussi déposées chiffrées dans l'API (`CallTranscriptSegment`, 6 Kio au plus, 20 000 par transcription, lecture réservée aux participants) pour les arrivants et l'écriture du dossier. Elles sont supprimées à la finalisation, ou par la purge RGPD après 30 jours. Les brouillons ne sont jamais stockés.
+- **Rotation.** Démarrer, déposer un segment, créer le dossier et finaliser sont des écritures gardées comme un message (`guardThreadWriteTx`, `409 key_rotation_required` / `key_rotated`). Après une rotation connue, plus rien ne part sous l'ancienne `TrK`, canal direct compris ; une phrase bloquée plus de 5 minutes devient un marqueur « trou ».
+- **Participants.** Seule la présence confirmée par LiveKit inscrit un participant (`403 not_in_call` sinon) ; 200 au plus par transcription. Un membre retiré du salon n'est plus destinataire des évènements `voc:transcription`.
+- **Dossier final.** Un appareil participant (bail de 5 minutes, renouvelable, repris par un autre à expiration) relit les segments et écrit trois sortes de fichiers Markdown dans `Transcriptions d'appels/<salon>/<dossier de l'appel>`, dans les fichiers du space du salon. Les fichiers sont chiffrés comme tout fichier (DEK par fichier), DEK emballée par la **`ThreadKey` du salon** et non par la clé du space : le fichier porte `threadId`, qui l'emporte sur `workspaceId` pour la résolution de la clé. L'API crée elle-même le dossier de l'appel et y pose les droits dès sa création : `ALLOW` (lecture, écriture, dépôt, suppression) pour chaque participant qui détient la `ThreadKey`, `DENY` pour chaque rôle de l'org. Un contrôle supplémentaire masque le dossier à tout non-participant, **propriétaire de l'org compris**, et réserve sa suppression aux participants.
+- **Ce que Synco voit.** Le nom du dossier (salon, date, horaires) est un champ chiffré au repos, lisible par le serveur ; l'existence d'une transcription, ses participants, leurs réponses (accord, refus, appareil incapable) et les métadonnées des segments (orateur, numéro, version de clé, date) sont en clair côté serveur. Le texte ne l'est jamais.
+- **Fin de vie.** Le dossier n'expire pas ; il disparaît quand un participant le supprime, ou avec le salon (tout l'arbre du dossier, fichiers ordinaires compris). Un membre retiré du salon, de son space ou de l'org perd ses droits sur le dossier.
+- **Modèles téléchargés.** Les modèles Whisper sont téléchargés depuis Hugging Face, à un commit épinglé du dépôt, au premier accord sur l'appareil : Hugging Face voit l'adresse IP de l'appareil à ce moment. ONNX Runtime et la détection de parole sont servis par l'origine de l'app.
+- **Hors périmètre.** Salons sans `ThreadKey`, invités, appels privés P2P (fiche [06](./06-appels-prives-p2p.md)) et réunions privées ne sont pas transcrits. Le runtime Synco AI n'y participe pas.
 
 ## 9. Comparatif P2P vs LiveKit
 
