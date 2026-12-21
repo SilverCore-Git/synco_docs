@@ -71,6 +71,30 @@ par un avertissement, sans échec, jusqu'à leur remplacement.
 - Avertissements en `> **Attention :** …`, rendu partout sans plugin.
 - Pas de HTML brut (ni balises, ni commentaires) : il n'est pas rendu pareil dans l'app et sur le site.
 
+## Captures d'écran (site seulement)
+
+Une capture aide là où le texte peine à situer un élément : un tableau, un panneau, un menu. Une ou deux par
+chapitre au plus, jamais pour un simple bouton.
+
+- **Site seulement.** Les images ne sont pas dans l'archive embarquée par `synco_app` et Synco AI ne les voit pas :
+  la page doit rester complète sans elles.
+- **Produites, jamais retouchées à la main.** Chaque capture est une scène de `captures/harness/scenes/<module>/` :
+  la vraie vue de `synco_app` montée avec les données fictives d'« Ondine Énergie » (jamais de données réelles).
+  `SYNCO_APP_DIR=<checkout de synco_app> bun run captures [module/scène]` écrit
+  `docs/<dossier>/captures/<scène>-light.webp` et `-dark.webp`. L'app doit être au commit que décrit la doc.
+- **Deux thèmes.** Les deux fichiers s'écrivent l'un sous l'autre ; le site n'affiche que celui de son thème :
+
+  ```md
+  ![Le tableau Mes Tâches, avec cinq repères numérotés](./captures/mes-taches-light.webp)
+  ![Le tableau Mes Tâches, avec cinq repères numérotés](./captures/mes-taches-dark.webp)
+  ```
+
+- **Repères numérotés.** Les ronds rouges de la scène (`annotations`) renvoient à une liste numérotée juste sous
+  l'image, dans le même ordre. Chaque ligne se lit sans l'image : libellé exact en gras, puis ce qu'il fait.
+- **À refaire quand l'écran change.** La synchronisation (`synchroniser.md`) relance les scènes des vues touchées
+  et revoit leurs légendes.
+- Texte alternatif : ce que montre l'écran, en une phrase.
+
 ## Liens et ancres
 
 - Liens relatifs, avec l'extension : `[Organisations](../01-prise-en-main/organisations.md)`. `bun run check` vérifie

@@ -5,6 +5,7 @@
   "scripts": {
     "setup": "git config core.hooksPath .githooks",
     "check": "node scripts/check.mjs",
+    "captures": "node scripts/captures.mjs",
     "pack": "node scripts/pack.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\"",
     "check:secrets": "node scripts/check-secrets.mjs --all",
