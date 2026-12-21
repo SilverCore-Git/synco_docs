@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres, actions rapides, multi-outil, touche Maj, Ctrl+Maj+B, Ctrl+J]
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
 # Se repérer dans l'interface
@@ -23,6 +23,7 @@ raccourcis clavier.
 | Barre latérale | À droite de la Spacebar | Contenu de la section ouverte : threads et catégories d'un space, conversations privées, historique de Synco AI, menu des paramètres |
 | Contenu | Au centre | Le thread, la conversation ou la page ouverte |
 | Barre des membres | À droite, masquable | Membres présents dans le space ou le thread ouvert |
+| Barre de l'appel | À gauche de la barre des membres, pendant un appel, dans son salon vocal | Participants, transcription et Synco AI de l'appel (voir [Salons vocaux](../02-communication/salons-vocaux.md#la-barre-de-l-appel)) |
 | Carte utilisateur | En bas à gauche | Votre nom, vos rôles, votre statut et, pendant un appel, les commandes du vocal |
 
 ## La Spacebar
