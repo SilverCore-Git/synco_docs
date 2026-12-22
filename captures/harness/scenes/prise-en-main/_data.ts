@@ -1,5 +1,5 @@
 // Éléments communs aux scènes de 01-prise-en-main : la fenêtre Paramètres du compte, montée ouverte sur un onglet.
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, type Component } from 'vue';
 import type { Scene } from '../../scene';
 import { ORG_ID } from '../../fixtures';
 import { openedOrg } from '@/assets/var';
@@ -54,3 +54,32 @@ export function setupThreads() {
     })),
   }));
 }
+
+/** Toutes les routes nommées de l'app, pour que les liens des barres se résolvent. */
+export const APP_ROUTES = 'AgendaGlobal DeleteMyAccount OrgAI OrgChat OrgHome OrgSelection OrgSettings OrgSettingsAI OrgSettingsAIMembers OrgSettingsAIRuntime OrgSettingsAISecurity OrgSettingsGeneral OrgSettingsLinks OrgSettingsMembers OrgSettingsRoles OrgSettingsStats OrgSettingsStorage OrgSettingsWebhooks OrgThreadChat OrgThreadHome SharedWithMe SpaceFiles SpaceThreadView SpaceView SupportPanel TasksGlobal TasksGlobalArchived TasksSpace TasksSpaceArchived'.split(' ');
+
+/**
+ * L'écran d'une organisation recomposé autour d'une vue : Spacebar, barre latérale, contenu, barre des membres
+ * (si `members`), carte utilisateur. OrgLayout embarque chiffrement, pair à pair et appels ; on reprend ses zones à
+ * l'identique (mêmes composants, mêmes classes).
+ */
+export const orgLayout = (content: () => Promise<{ default: Component }>, opts: { members?: boolean } = { members: true }) => () =>
+  import('@/router') // router.ts importe des vues en dur qui y remontent : le charger d'abord, comme l'app.
+    .then(() => Promise.all([
+      import('@/views/OrgSpace/components/layouts/SpaceBar.vue'),
+      import('@/views/OrgSpace/components/layouts/ThreadsBar.vue'),
+      content(),
+      import('@/views/OrgSpace/components/layouts/UsersBar.vue'),
+      import('@/views/OrgSpace/components/layouts/UserCard.vue'),
+    ]))
+    .then(([SpaceBar, ThreadsBar, View, UsersBar, UserCard]) => ({
+      default: defineComponent({
+        render: () => h('div', { class: 'org-layout-page h-full w-full flex flex-row relative bg-(--bg) overflow-hidden' }, [
+          h(SpaceBar.default, { class: 'h-full relative z-1' }),
+          h(ThreadsBar.default, { class: 'h-full w-60 max-w-60 min-w-60' }),
+          h('div', { class: 'overflow-hidden bg-(--bg3) relative flex-1 h-full min-w-0' }, [h(View.default)]),
+          ...(opts.members ? [h(UsersBar.default, { isLittleScreen: false, class: 'w-60 max-w-60 min-w-60 relative' })] : []),
+          h(UserCard.default, { isLittleScreen: false }),
+        ]),
+      }),
+    }));

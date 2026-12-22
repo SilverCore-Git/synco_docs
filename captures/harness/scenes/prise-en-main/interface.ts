@@ -1,7 +1,6 @@
 // L'écran d'une organisation, zone par zone : chapitre 01-prise-en-main/interface.md.
 // OrgLayout embarque le chiffrement, le pair à pair et les appels : on recompose ses zones à l'identique
 // (mêmes composants, mêmes classes), autour du tableau des tâches du space Chantiers.
-import { defineComponent, h } from 'vue';
 import type { Scene } from '../../scene';
 import { ref } from 'vue';
 import { openedOrg } from '@/assets/var';
@@ -9,7 +8,7 @@ import { usePermissions } from '@/composables/usePermissions';
 import { PERMISSION_KEYS } from '@/config/permissions.config';
 import { ORG_ID } from '../../fixtures';
 import { myTasks, tagList } from '../taches/_data';
-import { setupThreads, sleep, waitFor } from './_data';
+import { APP_ROUTES, orgLayout, setupThreads, sleep, waitFor } from './_data';
 
 const S = 's-chantiers';
 // Rôles affichés dans la barre des membres (administration/_data.ts vise le commit de la refonte des paramètres).
@@ -19,27 +18,8 @@ const roles = [
 ];
 const ROLE: Record<string, string> = { 'u-karim': 'r-owner', 'u-camille': 'r-admin', 'u-sophie': 'r-admin', 'u-hugo': 'r-chef', 'u-julien': 'r-chef' };
 const STATUS: Record<string, string> = { 'u-camille': 'online', 'u-hugo': 'online', 'u-julien': 'idle', 'u-karim': 'dnd', 'u-sophie': 'online', 'u-thomas': 'offline' };
-const ROUTES = 'AgendaGlobal DeleteMyAccount OrgAI OrgChat OrgHome OrgSelection OrgSettings OrgSettingsAI OrgSettingsAIMembers OrgSettingsAIRuntime OrgSettingsAISecurity OrgSettingsGeneral OrgSettingsLinks OrgSettingsMembers OrgSettingsRoles OrgSettingsStats OrgSettingsStorage OrgSettingsWebhooks OrgThreadChat OrgThreadHome SharedWithMe SpaceFiles SpaceThreadView SpaceView SupportPanel TasksGlobal TasksGlobalArchived TasksSpaceArchived'.split(' ');
 
-const layout = () => Promise.all([
-  import('@/router'), // router.ts importe des vues en dur qui y remontent : le charger d'abord, comme l'app.
-]).then(() => Promise.all([
-  import('@/views/OrgSpace/components/layouts/SpaceBar.vue'),
-  import('@/views/OrgSpace/components/layouts/ThreadsBar.vue'),
-  import('@/views/OrgSpace/views/TasksSpace.vue'),
-  import('@/views/OrgSpace/components/layouts/UsersBar.vue'),
-  import('@/views/OrgSpace/components/layouts/UserCard.vue'),
-])).then(([SpaceBar, ThreadsBar, TasksSpace, UsersBar, UserCard]) => ({
-  default: defineComponent({
-    render: () => h('div', { class: 'org-layout-page h-full w-full flex flex-row relative bg-(--bg) overflow-hidden' }, [
-      h(SpaceBar.default, { class: 'h-full relative z-1' }),
-      h(ThreadsBar.default, { class: 'h-full w-60 max-w-60 min-w-60' }),
-      h('div', { class: 'overflow-hidden bg-(--bg3) relative flex-1 h-full min-w-0' }, [h(TasksSpace.default)]),
-      h(UsersBar.default, { isLittleScreen: false, class: 'w-60 max-w-60 min-w-60 relative' }),
-      h(UserCard.default, { isLittleScreen: false }),
-    ]),
-  }),
-}));
+const layout = orgLayout(() => import('@/views/OrgSpace/views/TasksSpace.vue'));
 
 /** Le contenu visible d'une zone (n-ième enfant du cadre) au-dessus de la carte utilisateur, qui la recouvre en bas. */
 const card = () => [...document.querySelectorAll<HTMLElement>('.org-layout-page *')].find((e) => e.textContent?.trim().startsWith('Camille Roche') && e.querySelector('img') && e.getBoundingClientRect().bottom > innerHeight - 120 && e.getBoundingClientRect().width < 360) ?? null;
@@ -56,7 +36,7 @@ const scene: Scene = {
   id: 'interface',
   dir: '01-prise-en-main',
   route: { name: 'TasksSpace', path: '/:orgId/:spaceId/tasks', params: { orgId: ORG_ID, spaceId: S }, component: layout },
-  extraRoutes: ROUTES,
+  extraRoutes: APP_ROUTES,
   viewport: { width: 1440, height: 860 },
   setup() {
     setupThreads();
