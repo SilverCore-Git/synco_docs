@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [notifications, alertes, push, e-mail, mail, son, sourdine, muet, désactiver les notifications, mentions, ne pas déranger, pastille, non lu, réglages des notifications, historique, anciennes notifications, journal]
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # Notifications
@@ -38,6 +38,18 @@ demande, au chargement de Synco.
 L'historique liste toutes les notifications que vous avez reçues, de toutes vos organisations, des plus récentes aux
 plus anciennes. On l'ouvre depuis **Paramètres › Notifications**, avec le bouton **Historique** en haut de la page
 (il affiche le nombre de notifications non lues) ou le lien **Revoir tout l'historique**.
+
+![L'historique des notifications dans les paramètres du compte, avec cinq repères numérotés](./captures/historique-des-notifications-light.webp)
+![L'historique des notifications dans les paramètres du compte, avec cinq repères numérotés](./captures/historique-des-notifications-dark.webp)
+
+Repères de l'historique :
+
+1. **Réglages des notifications** revient aux réglages, dans le même onglet.
+2. Les catégories, de **Tout** à **Synco AI**.
+3. **Non lues seulement** masque les notifications déjà lues.
+4. Une notification non lue : titre en gras et point vert à droite. Un clic sur le point la marque comme lue.
+5. **Tout marquer comme lu** marque toutes les notifications comme lues. Le bouton disparaît quand il n'en reste
+   aucune non lue.
 
 - Les notifications sont regroupées par jour : **Aujourd'hui**, **Hier**, puis la date.
 - Les filtres en haut de la liste trient par catégorie : **Tout**, **Messages**, **Mentions**, **Invitations**,
