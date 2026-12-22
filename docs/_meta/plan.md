@@ -25,7 +25,7 @@ le domaine suivant. Chaque domaine supprime les anciens chapitres qu'il remplace
 | 3 | Modules : Fichiers, Tâches, Agenda | `04-fichiers/`, `05-taches/`, `06-agenda/` | `04-fichiers-et-stockage.md`, `05-gestion-des-taches.md` | Tâches et Fichiers rédigés le 2026-12-21 avec captures (branches `docs/taches` et `docs/fichiers`, `synco_app` c29b2fa6, `synco_api` 5650ba98) ; Agenda à faire |
 | 3 bis | Module Tableau blanc (tableaux personnels, fichiers `.excalidraw` collaboratifs) | `07-tableau-blanc/` | — | rédigé le 2026-12-15 (`synco_app` 9c6ca734, `synco_api` f65dd4e) |
 | 4 | Intégrations : Webhooks, Synco Extension | `08-webhooks/`, `09-extension/` | `08-webhooks.md` | à faire |
-| 5 | Administration (org, SAV, instance) | `10-administration/` | `07-parametres-organisation.md` | à faire |
+| 5 | Administration (org, SAV, instance) | `10-administration/` | `07-parametres-organisation.md` | paramètres de l'organisation rédigés le 2026-12-22 avec captures, d'après **`feat/settings-redesign`** (`synco_app` 28897bf4, `synco_api` f9aa468 local), branche `docs/administration` ; pages Synco AI, SAV et instance à faire |
 | 6 | Passe transverse : accueil, glossaire, FAQ, liens croisés, relecture de `securite/` | `index.md`, `glossaire.md`, `faq.md`, `securite/` | `index.md` (ancien) | à faire |
 
 Le 2026-12-14, les anciens chapitres non réécrits (`04-fichiers-et-stockage.md`, `05-gestion-des-taches.md`,
@@ -93,9 +93,14 @@ docs/
 
   ── ADMINISTRATION ──
   10-administration/
-    general, membres-et-invitations, roles-et-permissions, modules, stockage, statistiques   Organisation
-    sav-moderateurs                                                                           SAV
-    administration-instance                                                                   Instance
+    index, configuration, profil, modules                                     Organisation
+    membres, invitations, roles-et-permissions                                Personnes
+    (pages Synco AI : à écrire, en reprenant 03-synco-ai/administration)      Synco AI
+    stockage, liens-de-partage                                                Fichiers
+    webhooks                                                                  Intégrations
+    statistiques                                                              Statistiques
+    sav-moderateurs                                                           SAV
+    administration-instance                                                   Instance
 
   ── SÉCURITÉ (rapport du 28/09/2026, conservé ; relu en étape 6) ──
   securite/      README + chapitres 01 à 13, runtime-synco-ai
@@ -119,7 +124,25 @@ Chemins relatifs à chaque dépôt (organisation GitHub `SilverCore-Git`). App :
 | Tâches / Agenda | `Tasks*.vue`, `components/SpaceTasks`, `TaskPanel`, `composables/useTask*.ts`, `assets/utils/task*.ts`, `components/popup/TaskTagPicker.vue`, `config/permissions.config.ts`, `views/Agenda` ; API : `src/routes/tasks.ts`, `src/services/tasksService.ts` |
 | Webhooks | `docs/08-webhooks.md` (ancien), `synco_api/doc/webhook/*`, `synco_wh/docs/guide.md` |
 | Extension | `synco_extension/README.md`, `synco_extension/doc/*` |
-| Administration | `settings/views/*.vue`, `src/views/admin`, `SupportPanel*.vue` |
+| Administration | `views/settings/settings.ts` (registre des pages), `settings/views/**`, `settings/setup/**`, `settings/orgModules.ts`, `settings/roleRank.ts`, `components/CanalBar/SettingsSearch.vue`, `config/permissions.config.ts`, `src/views/admin`, `SupportPanel*.vue` ; API : `roleService.ts`, `orgInvites.ts`, `membershipRevocation.ts`, `itemAccessService.ts`, `webhookService.ts`, `shareLinks/**`, `stats*` |
+
+## Refonte des paramètres (`feat/settings-redesign`)
+
+La section Administration décrit la refonte des paramètres, pas encore fusionnée dans `recipe/main`. Quand elle le
+sera, reprendre dans les autres chapitres :
+
+- les chemins **Paramètres › Paramètres généraux › Modules & Fonctionnalités** → **Paramètres › Modules**
+  (`05-taches/index`, `04-fichiers/index`, `07-tableau-blanc/index`) ;
+- **Paramètres › Rôles & Permissions** → **Paramètres › Rôles et permissions** (`05-taches/droits-et-permissions`,
+  `04-fichiers/droits-et-acces`) ;
+- les rôles système OWNER, ADMIN, MEMBER, GUEST → **Propriétaire**, **Administrateur**, **Membre**, **Invité** ;
+- « seul l'administrateur de l'instance peut ajouter un module » → **Modules › À ajouter** (encore « bientôt
+  disponible ») ;
+- `04-fichiers/stockage-et-liens` → renvoyer vers `10-administration/stockage` et `liens-de-partage` (pages
+  refaites : **Prolonger**, onglets, **Changer de forfait**) ;
+- les pages Synco AI des paramètres (5 pages) → `03-synco-ai/administration` et `fournisseurs-et-modeles`.
+
+Ne pas publier cette section avant la fusion de la refonte dans `synco_app`.
 
 ## Captures d'écran
 

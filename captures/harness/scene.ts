@@ -26,11 +26,15 @@ export interface Scene {
   dir: string;
   /** Vue montée par le routeur, avec le nom et les paramètres de sa vraie route (src/router.ts). */
   route: { name: string; path: string; params: Record<string, string>; query?: Record<string, string>; component: () => Promise<{ default: Component }> };
+  /** Autres routes nommées que la vue peut viser par un lien : enregistrées vides, pour que les liens se résolvent. */
+  extraRoutes?: string[];
   /** Composants montés à côté de la vue (dock des tâches…). */
   extras?: Array<() => Promise<{ default: Component }>>;
   api?: ApiRoute[];
   /** Taille de la fenêtre, en px CSS (capturée en ×2). */
   viewport?: { width: number; height: number };
+  /** Avant le montage : compléter l'organisation fictive (rôles des membres, réglages…). */
+  setup?: () => void;
   /** Action avant la capture : ouvrir un menu, un panneau… */
   prepare?: () => Promise<void>;
   /** Sélecteur de la zone à capturer ; toute la fenêtre sinon. */
