@@ -151,6 +151,20 @@ retire les images de la doc (`docBody()`, PR `synco_app` #91) : **cette PR doit 
 `docs:bump` qui embarquera le premier chapitre illustré**, sinon l'aperçu de doc dans l'app afficherait des images
 cassées.
 
+Chapitres illustrés hors Administration (2026-12-22, `recipe/main` c29b2fa6) : `01/accueil-organisation`,
+`interface`, `profil-et-reglages`, `appareils-et-securite`, `notifications` ; `02/espaces-et-categories`
+(permissions d'un space), `messages` (liste de messages seule), `salons-vocaux` ; `03/premiers-pas`, `dock-agent`,
+`reglages-utilisateur` ; `04/apercu-et-edition` ; `05/tags-filtres-et-recherche` ; `07/tableaux-personnels`.
+Volontairement sans capture : chapitres de concepts ou de procédure courte, et les pages Synco AI des paramètres
+(`03/administration`, `fournisseurs-et-modeles`), à réécrire d'après la refonte avant toute capture.
+
+Simulations du banc (`captures/harness/mocks/`) : `sfetch`, `keycloak`, la socket (`fireSocket` pour un évènement
+reçu, `answerSocket` pour un accusé), et des simulations **partielles** qui réexportent le vrai module et n'en
+remplacent qu'une fonction : `aiRuntimeUi`, `downloadFile`, `e2eeV4/session`, `e2eeV4/runtime`,
+`deviceVault/localDevice`, `whiteboard/boardController`. Les appels n'ont pas besoin de simulation : l'état de
+`useLiveKit` se remplit depuis la scène. Une scène importe `../../mocks/…`, jamais `@/…` d'un module simulé (le
+remplacement ne s'applique pas aux imports du banc).
+
 ## Versionnage (rappel)
 
 - Release `vX.Y.Z` de la doc à chaque push sur `main` touchant `docs/` (version initiale `v1.0.0`).
