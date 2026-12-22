@@ -6,7 +6,7 @@ group: Mon compte
 audience: [membre]
 module: socle
 keywords: [paramètres, réglages, profil, photo, avatar, nom, poste, spécialités, langues, à propos, apparence, thème, sombre, clair, animations, mode confidentialité, Discord, mode développeur, rapports, rapport d'activité, e-mail récapitulatif]
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # Profil et réglages
@@ -30,6 +30,18 @@ L'onglet **Mon profil** décrit qui vous êtes pour vos collègues.
 
 Dès qu'une modification est en cours, une barre **Modifications non enregistrées** apparaît en bas de la fenêtre :
 enregistrez ou cliquez sur **Annuler** pour revenir en arrière.
+
+![La fenêtre Paramètres ouverte sur l'onglet Mon profil, avec cinq repères numérotés](./captures/profil-light.webp)
+![La fenêtre Paramètres ouverte sur l'onglet Mon profil, avec cinq repères numérotés](./captures/profil-dark.webp)
+
+Repères de l'onglet **Mon profil** :
+
+1. Les onglets de la fenêtre **Paramètres**, de **Mon profil** à **Rapports**.
+2. **Identité** : **Prénom**, **Nom** et **Adresse Email**.
+3. L'indicateur de visibilité d'une section (**Qui peut voir cette section**) : ici **Toutes mes organisations**.
+4. **Monter**, **Descendre** et la corbeille, qui changent l'ordre des sections ou en retirent une.
+5. L'**Aperçu** : votre fiche telle que la voient les membres de l'organisation choisie dans **Vu par les membres
+   de**. Cliquez sur l'avatar pour changer de photo.
 
 ## Composer son profil professionnel
 
