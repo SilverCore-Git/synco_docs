@@ -41,10 +41,16 @@ export const THREADS: Record<string, Array<[string, string, 'text' | 'vocal']>> 
 /** Ajoute les salons ci-dessus aux spaces de l'organisation ouverte. */
 export function setupThreads() {
   const org = openedOrg.value as any;
+  // La barre latérale n'affiche un salon que rangé dans une catégorie : « Salons » pour le texte, « Vocal » pour la voix.
   org.spaces = org.spaces.map((sp: any) => ({
     ...sp,
+    categories: [
+      { id: `${sp.id}-cat-text`, index: 0, name: 'Salons', ownerId: sp.ownerId, membersId: sp.membersId },
+      { id: `${sp.id}-cat-voice`, index: 1, name: 'Vocal', ownerId: sp.ownerId, membersId: sp.membersId },
+    ],
     threads: (THREADS[sp.id] ?? []).map(([id, name, type], i) => ({
-      id, name, type, spaceId: sp.id, orgId: sp.orgId, categoryId: null, position: i, isPrivate: false, isReadOnly: false,
+      id, name, type, spaceId: sp.id, orgId: sp.orgId, categoryId: `${sp.id}-cat-${type === 'vocal' ? 'voice' : 'text'}`,
+      position: i, isPrivate: false, isReadOnly: false,
     })),
   }));
 }

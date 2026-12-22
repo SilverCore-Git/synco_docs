@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [interface, Spacebar, barre latérale, barre des membres, carte utilisateur, statut, en ligne, absent, ne pas déranger, invisible, onglets, raccourcis, clic droit, menu contextuel, mobile, petit écran, rechercher un réglage, recherche des paramètres, actions rapides, multi-outil, touche Maj, Ctrl+Maj+B, Ctrl+J]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Se repérer dans l'interface
@@ -16,6 +16,16 @@ décrit, puis présente le statut de présence, les onglets de l'application de 
 raccourcis clavier.
 
 ## Les zones de l'écran
+
+![L'écran d'une organisation sur le tableau des tâches d'un space, avec ses cinq zones numérotées](./captures/interface-light.webp)
+![L'écran d'une organisation sur le tableau des tâches d'un space, avec ses cinq zones numérotées](./captures/interface-dark.webp)
+
+1. La **Spacebar** : retour aux organisations, **Paramètres**, **Général**, messages privés, modules, puis les spaces.
+2. La **barre latérale** du space ouvert : **Rechercher**, **Fichiers**, **Tâches**, puis les salons rangés par
+   catégorie.
+3. Le **contenu** : ici le tableau des tâches du space.
+4. La **barre des membres** du space, répartis entre **En ligne** et **Hors ligne**, avec leur rôle.
+5. La **carte utilisateur** : votre nom, votre rôle, votre statut et le bouton des paramètres de votre compte.
 
 | Zone | Emplacement | Rôle |
 |---|---|---|
