@@ -124,7 +124,7 @@ try {
       let error = await render(scene, theme, { width: 1280, height: 800 });
       const known = (await ev('JSON.stringify(window.__scene ?? null)')).value;
       // Taille propre à la scène : on refait le rendu à cette taille.
-      const size = known && JSON.parse(known).viewport;
+      const size = known ? JSON.parse(known)?.viewport : null;
       if (size) error = await render(scene, theme, size);
       if (error) {
         failed++;
