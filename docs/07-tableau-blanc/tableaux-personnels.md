@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: whiteboard
 keywords: [tableau blanc personnel, mes tableaux, Ctrl+Maj+B, raccourci, fenêtre flottante, détacher, fenêtre séparée, réduire, renommer, supprimer, enregistrement, hors ligne, Excalidraw, Excalibro]
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # Tableaux personnels
@@ -39,6 +39,15 @@ Le panneau **Mes tableaux**, à gauche du tableau, liste vos tableaux de l'organ
   son nom.
 - **Supprimer** (icône corbeille) demande une confirmation. La suppression est définitive.
 - Au-delà de huit tableaux, un champ **Rechercher** filtre la liste par nom.
+
+![Un tableau blanc personnel dans sa fenêtre flottante, au-dessus de l'accueil, avec cinq repères numérotés](./captures/tableau-personnel-light.webp)
+![Un tableau blanc personnel dans sa fenêtre flottante, au-dessus de l'accueil, avec cinq repères numérotés](./captures/tableau-personnel-dark.webp)
+
+1. **Mes tableaux** / **Masquer la liste** : affiche ou masque le panneau de vos tableaux.
+2. **Nouveau tableau** crée un tableau vierge.
+3. Vos tableaux **Récents** ; le tableau ouvert est en surbrillance.
+4. **Ouvrir dans une fenêtre séparée**, **Réduire en bas à droite**, **Agrandir** et **Fermer**.
+5. La barre d'outils du tableau : formes, flèches, texte, crayon, image, gomme.
 
 ## La fenêtre du tableau
 
