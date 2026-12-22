@@ -26,7 +26,11 @@ async function boot() {
   const theme = q.get('theme') === 'light' ? 'light' : 'dark';
   document.body.className = theme;
   document.documentElement.style.colorScheme = theme;
-  try { localStorage.clear(); } catch { /* sans stockage : filtres par défaut */ }
+  try {
+    localStorage.clear();
+    // Posé par keycloak.ts à la connexion : certaines vues y lisent l'utilisateur courant (TaskTagPicker…).
+    localStorage.setItem('userId', me.id);
+  } catch { /* sans stockage : filtres par défaut */ }
 
   user.value = me as any;
   openedOrg.value = org as any;
