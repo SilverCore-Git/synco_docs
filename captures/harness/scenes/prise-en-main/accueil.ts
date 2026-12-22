@@ -34,8 +34,6 @@ const occurrences = [
   occ('ev-point', 'Point d\'équipe chantiers', 2 * DAY, 60, { thread: { id: 'th-brief', accessible: true, name: 'Brief du matin', type: 'vocal', spaceId: 's-chantiers' } }),
 ];
 
-const homeQuick = (label: string) => [...document.querySelectorAll<HTMLElement>('.home-quick')].find((b) => b.textContent?.includes(label)) ?? null;
-
 const scene: Scene = {
   id: 'accueil',
   dir: '01-prise-en-main',
@@ -69,7 +67,7 @@ const scene: Scene = {
   },
   annotations: [
     { n: 1, target: () => document.querySelector<HTMLElement>('.home-finding'), pad: 6, corner: 'tl' },
-    { n: 2, target: () => homeQuick('Tableau blanc')?.parentElement ?? null, pad: 4, corner: 'bl' },
+    { n: 2, target: () => [...document.querySelectorAll<HTMLElement>('.home-quick')], pad: 4, corner: 'bl' },
     { n: 3, target: () => document.querySelector<HTMLElement>('.next-card'), pad: 2, corner: 'tr' },
     { n: 4, target: () => document.querySelector<HTMLElement>('.notifications-card'), pad: 2, corner: 'tl' },
     { n: 5, target: () => [...document.querySelectorAll<HTMLElement>('section.dash-card')].find((c) => c.querySelector('h3')?.textContent?.includes('Les prochaines heures')) ?? null, pad: 2, corner: 'tr' },
