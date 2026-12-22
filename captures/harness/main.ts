@@ -32,10 +32,15 @@ async function boot() {
   openedOrg.value = org as any;
   organizations.value = [org];
   isLoaded.value = true;
+  scene.setup?.();
 
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: scene.route.path, name: scene.route.name, component: scene.route.component }],
+    routes: [
+      { path: scene.route.path, name: scene.route.name, component: scene.route.component },
+      ...(scene.extraRoutes ?? []).filter((n) => n !== scene.route.name)
+        .map((name) => ({ path: `/__route/${name}`, name, component: { render: () => null } })),
+    ],
   });
   await router.push({ name: scene.route.name, params: scene.route.params, query: scene.route.query });
 
