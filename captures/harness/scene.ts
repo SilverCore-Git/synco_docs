@@ -1,8 +1,9 @@
 // Contrat d'une scène de capture : une vue réelle de synco_app, ses données fictives et ses annotations.
 import type { Component } from 'vue';
 
-/** Élément à entourer : sélecteur CSS, texte visible (le plus petit élément qui le contient), ou fonction. */
-export type Target = string | { text: string; within?: string; tag?: string } | (() => HTMLElement | null);
+/** Élément à entourer : sélecteur CSS, texte visible (le plus petit élément qui le contient), ou fonction. Une fonction
+ *  peut renvoyer plusieurs éléments : le contour entoure alors leur ensemble (une rangée de boutons, des onglets). */
+export type Target = string | { text: string; within?: string; tag?: string } | (() => HTMLElement | HTMLElement[] | null);
 
 export interface Annotation {
   /** Numéro affiché dans le rond rouge, repris dans la légende du chapitre. */

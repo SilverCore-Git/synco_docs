@@ -4,10 +4,10 @@ import type { Annotation, Target } from './scene';
 
 const RED = '#ef4444';
 
-export function findTarget(t: Target): HTMLElement {
+export function findTarget(t: Target): HTMLElement | HTMLElement[] {
   if (typeof t === 'function') {
     const el = t();
-    if (!el) throw new Error(`annotation : la fonction cible ne trouve rien (${t.toString().slice(0, 80)})`);
+    if (!el || (Array.isArray(el) && el.length === 0)) throw new Error(`annotation : la fonction cible ne trouve rien (${t.toString().slice(0, 80)})`);
     return el;
   }
   if (typeof t === 'string') {
@@ -30,7 +30,11 @@ export function drawAnnotations(list: Annotation[]): void {
   layer.id = 'capture-annotations';
   Object.assign(layer.style, { position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '2147483647' });
   for (const a of list) {
-    const r = findTarget(a.target).getBoundingClientRect();
+    const found = findTarget(a.target);
+    // Plusieurs éléments : le rectangle qui les contient tous.
+    const r = (Array.isArray(found) ? found : [found]).map((e) => e.getBoundingClientRect()).reduce((u, b) => ({
+      left: Math.min(u.left, b.left), top: Math.min(u.top, b.top), right: Math.max(u.right, b.right), bottom: Math.max(u.bottom, b.bottom),
+    }));
     const pad = a.pad ?? 6;
     // Le contour reste dans la fenêtre : un élément collé au bord n'est pas coupé.
     const edge = 4;
