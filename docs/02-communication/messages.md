@@ -6,7 +6,7 @@ group: Écrire
 audience: [membre]
 module: socle
 keywords: [message, écrire, envoyer, Markdown, gras, mention, "@", arobase, everyone, here, tout le monde, référence, emoji, réaction, répondre, réponse, modifier, supprimer, transférer, épingler, messages épinglés, pièce jointe, fichier, lien, aperçu de lien, copier le texte]
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 # Messages
@@ -62,7 +62,20 @@ bout en bout, comme les messages. Les images et vidéos s'affichent dans le mess
 
 ## Agir sur un message
 
-Survolez un message pour afficher ses actions (sur téléphone, appuyez longuement) :
+Survolez un message pour afficher ses actions (sur téléphone, appuyez longuement).
+
+![Des messages d'un salon, la barre d'actions d'un message affichée, avec cinq repères numérotés](./captures/actions-d-un-message-light.webp)
+![Des messages d'un salon, la barre d'actions d'un message affichée, avec cinq repères numérotés](./captures/actions-d-un-message-dark.webp)
+
+1. La barre d'actions du message survolé, de gauche à droite : **Copier le texte**, **Modifier**, **Répondre**,
+   **Demander à Synco AI**, **Transférer**, **Réagir**, **Désépingler** (ici, le message est épinglé) et
+   **Supprimer**. Chaque icône affiche son nom au survol.
+2. Une réaction sous un message, avec le nombre de personnes qui l'ont ajoutée.
+3. Le message cité par une réponse ; un clic dessus ramène au message d'origine.
+4. L'épingle d'un message épinglé.
+5. Un message de webhook : badge **BOT** et **Non chiffré**.
+
+Les actions :
 
 | Action | Ce qu'elle fait | Qui peut |
 |---|---|---|
