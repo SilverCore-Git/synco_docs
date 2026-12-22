@@ -6,7 +6,7 @@ group: Se repérer
 audience: [membre]
 module: socle
 keywords: [accueil, tableau de bord, dashboard, général, home, à vous de répondre, notifications, mes tâches, tableau blanc, actions rapides, prochain évènement, prochaines heures, espaces actifs, vocal en cours, tout marquer comme lu]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Accueil de l'organisation
@@ -14,6 +14,17 @@ updated: 2026-12-21
 L'accueil est la première page d'une organisation : il résume ce qui vous attend. On l'ouvre avec l'icône **Général**
 de la Spacebar. Son contenu dépend des modules activés dans l'organisation : sans le module Tâches ou Agenda, les
 cartes correspondantes n'apparaissent pas.
+
+![L'accueil d'une organisation, avec cinq repères numérotés](./captures/accueil-light.webp)
+![L'accueil d'une organisation, avec cinq repères numérotés](./captures/accueil-dark.webp)
+
+Repères de l'accueil :
+
+1. Le résumé du moment : ce qui attend votre réponse, le prochain évènement, les tâches en retard.
+2. Les actions rapides : **Nouvelle tâche**, **Nouvel évènement**, **Demander à l'IA**, **Tableau blanc**.
+3. La carte **Prochain évènement**, avec les salons vocaux occupés (**Rejoindre**) et le nombre de membres en ligne.
+4. La carte **À vous de répondre** et ses filtres (**Tout**, **Messages**, **Salons**, **Appels**, **Invitations**).
+5. La carte **Les prochaines heures** : vos évènements des 8 prochaines heures sur une frise, puis ceux du lendemain.
 
 ## Le résumé du moment
 
@@ -63,7 +74,7 @@ manqués, invitations et évènements. Des filtres en haut de la carte les trien
 **Appels** et **Invitations**, avec le nombre d'éléments de chaque type.
 
 - Cliquez sur un élément pour l'ouvrir.
-- Le bouton **Tout marquer comme lu** vide la carte.
+- Le bouton **Tout lu**, en haut de la carte, la vide.
 
 Quand il n'y a rien, la carte affiche **Vous êtes à jour** : aucun message, mention ou appel manqué en attente.
 
@@ -111,7 +122,7 @@ Si vous n'êtes membre d'aucun space, la carte affiche **Vous n'êtes membre d'a
 
 ## Tout marquer comme lu
 
-Le bouton **Tout marquer comme lu**, en haut de la page, à côté du titre **Accueil**, marque d'un coup comme lus les
+L'icône à double coche **Tout marquer comme lu**, en haut à droite de la page, marque d'un coup comme lus les
 éléments de la carte **À vous de répondre** et les tâches signalées dans **Mes tâches**.
 
 ## Voir aussi

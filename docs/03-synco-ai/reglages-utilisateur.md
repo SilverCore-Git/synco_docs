@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: ai
 keywords: [réglages IA, paramètres Synco AI, mes fournisseurs, ma clé, clé personnelle, fournisseur privé, statistiques, consommation, tokens, modèles locaux, GPU, accès web, confirmations, notifications, débogage, rapport]
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 # Réglages personnels de Synco AI
@@ -24,9 +24,22 @@ La fenêtre a six onglets : **Agent**, **Statistiques**, **Mes fournisseurs**, *
 
 ## Onglet Agent
 
+![La fenêtre des réglages de Synco AI ouverte sur l'onglet Agent, avec cinq repères numérotés](./captures/reglages-agent-light.webp)
+![La fenêtre des réglages de Synco AI ouverte sur l'onglet Agent, avec cinq repères numérotés](./captures/reglages-agent-dark.webp)
+
+Repères de l'onglet **Agent** :
+
+1. Les six onglets de la fenêtre, de **Agent** à **Débogage**.
+2. **Où tourne l'agent** : **Sur cet appareil** ou **Sur le runtime de l'organisation**, avec l'état du runtime
+   (**En ligne**) et l'empreinte de sa clé.
+3. **Mode autonome** : grisé tant que l'agent tourne sur cet appareil.
+4. **Accès web** : activé ici, avec le service qui reçoit les recherches.
+5. **Confirmations** : les actions toujours acceptées ; la croix d'une action la retire.
+
 - **Où tourne l'agent** : **Sur cet appareil** ou **Sur le runtime de l'organisation**, avec l'état de votre
   délégation (voir [Mode runtime](./mode-runtime.md)).
-- **Mode autonome** : **Laisser Synco AI créer des salons sans me demander**, si l'organisation vous y autorise.
+- **Mode autonome** : **Laisser Synco AI créer des salons sans me demander**, si l'organisation vous y autorise et
+  seulement quand l'agent tourne sur le runtime de l'organisation.
 - **Accès web** : **Laisser Synco AI chercher sur internet**, si l'organisation l'a ouvert. Un avertissement nomme le
   service qui recevra vos recherches ; cochez **J'ai compris**, puis **Activer**. Ce qui semble venir de Synco vous est
   montré avant l'envoi (voir [Actions et validation](./actions-et-validation.md#recherches-sur-le-web)).

@@ -6,7 +6,7 @@ group: Mon compte
 audience: [membre]
 module: socle
 keywords: [appareils, sécurité, déconnecter un appareil, ajouter un appareil, verrou, passkey, Synco Extension, code PIN local, clé de récupération, code PIN de récupération, renouveler mes clés, appareil perdu, vol, empreinte, clé de sécurité modifiée, vérifier une clé]
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # Appareils et sécurité
@@ -18,12 +18,25 @@ entier que lorsque vos messages sont ouverts sur l'appareil.
 ## Voir ses appareils connectés
 
 **Paramètres › Appareils** liste vos **Appareils connectés**. Pour chacun : son nom, sa plateforme, sa date d'ajout et
-sa dernière activité. L'appareil sur lequel vous êtes est marqué **Cet appareil**. Avec beaucoup d'appareils, utilisez
-le champ **Rechercher un appareil**.
+sa dernière activité. L'appareil sur lequel vous êtes est marqué **Cet appareil**. Au-delà de six appareils, le champ
+**Rechercher un appareil…** filtre la liste.
 
-- **Renommer** change le nom affiché d'un appareil.
-- Un appareil marqué **Non signé par votre identité** ne reçoit aucune clé : il sera retiré au prochain renouvellement
-  des clés.
+- **Renommer** (le crayon à côté du nom) change le nom affiché d'un appareil.
+- Un appareil marqué **Non certifié** n'est pas signé par votre identité : il ne reçoit aucune clé et sera retiré au
+  prochain renouvellement des clés.
+
+En haut de l'onglet, la carte **Chiffrement de bout en bout** indique si vos messages sont ouverts sur cet appareil
+(**Actif**). **Verrouiller** referme la session : vos clés sont retirées de la mémoire, et il faut déverrouiller
+l'appareil pour relire vos messages.
+
+![L'onglet Appareils des paramètres du compte, avec cinq repères numérotés](./captures/appareils-light.webp)
+![L'onglet Appareils des paramètres du compte, avec cinq repères numérotés](./captures/appareils-dark.webp)
+
+1. **Verrouiller** referme la session de chiffrement sur cet appareil.
+2. **Ajouter un appareil** autorise un nouvel appareil.
+3. **Cet appareil**, en tête de liste, avec son verrou (**Se déverrouille avec**).
+4. Un appareil **Non certifié**, qui ne reçoit aucune clé.
+5. **Déconnecter** retire un appareil de votre compte.
 
 Chaque ajout ou retrait d'appareil vous est signalé par e-mail. Un compte peut avoir au plus 20 appareils.
 

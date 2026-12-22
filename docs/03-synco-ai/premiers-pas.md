@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: ai
 keywords: [ouvrir Synco AI, nouveau chat, nouvelle conversation, historique, choisir le modèle, changer de modèle, fournisseur, profondeur de réflexion, effort, raisonnement, WebGPU, modèle local, téléchargement, supprimer une conversation]
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # Premiers pas avec Synco AI
@@ -21,6 +21,19 @@ l'organisation et qu'au moins un fournisseur est activé par un administrateur.
   et propose **Nouveau chat**.
 - **Le dock** : **Ctrl+J** (**Cmd+J** sur macOS), ou **Demander à l'IA** dans les actions rapides de l'accueil, ouvre
   l'assistant en bas à droite sans quitter la page en cours (voir [Le dock Synco AI](./dock-agent.md)).
+
+![La page Synco AI sur une nouvelle conversation, avec cinq repères numérotés](./captures/page-synco-ai-light.webp)
+![La page Synco AI sur une nouvelle conversation, avec cinq repères numérotés](./captures/page-synco-ai-dark.webp)
+
+1. **Nouveau chat** démarre une conversation.
+2. **Historique** : vos conversations de l'organisation ; un clic en rouvre une.
+3. Le champ **Demandez-moi n'importe quoi…**.
+4. **Fournisseur et modèle** : ici Anthropic (Claude) et son modèle par défaut.
+5. **Profondeur de réflexion** : **Bas**, **Moyen** ou **Haut**.
+
+Avec un fournisseur qui passe par le serveur de Synco (OpenAI, Google Gemini, Mistral AI, Anthropic (Claude)), un
+bandeau rappelle en haut que la conversation n'est pas chiffrée de bout en bout (voir
+[Confidentialité](./confidentialite.md#l-historique-des-conversations)).
 
 ## Démarrer une conversation
 

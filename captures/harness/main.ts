@@ -26,7 +26,11 @@ async function boot() {
   const theme = q.get('theme') === 'light' ? 'light' : 'dark';
   document.body.className = theme;
   document.documentElement.style.colorScheme = theme;
-  try { localStorage.clear(); } catch { /* sans stockage : filtres par défaut */ }
+  try {
+    localStorage.clear();
+    // Posé par keycloak.ts à la connexion : certaines vues y lisent l'utilisateur courant (TaskTagPicker…).
+    localStorage.setItem('userId', me.id);
+  } catch { /* sans stockage : filtres par défaut */ }
 
   user.value = me as any;
   openedOrg.value = org as any;
@@ -58,6 +62,10 @@ async function boot() {
 
   await router.isReady();
   await sleep(1200); // requêtes simulées, transitions d'entrée
+  // Le réglage « theme » de l'app (useTheme : Excalidraw, aperçus…) suit le thème de la capture. Posé après le
+  // chargement des réglages, qui l'aurait remplacé.
+  const { default: useSettingsItem } = await import('@/composables/useSettingsItem');
+  useSettingsItem('theme', 'dark').Item.value = theme;
   await document.fonts.ready;
   if (scene.prepare) await scene.prepare();
   await nextTick();

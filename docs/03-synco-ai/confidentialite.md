@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre, admin-org]
 module: ai
 keywords: [confidentialité, vie privée, données, RGPD, chiffrement, E2EE, qui voit mes conversations, fournisseur cloud, OpenAI voit, local, privé, sous-traitant, données personnelles, non chiffrée]
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 # Confidentialité de Synco AI
@@ -28,8 +28,13 @@ Le fournisseur de la conversation s'affiche dans le bouton **Fournisseur et mod�
 
 ## L'historique des conversations
 
-Vos conversations sont enregistrées chiffrées. Une ancienne conversation enregistrée en clair est signalée par
-**Conversation non chiffrée de bout en bout : le serveur peut en lire le contenu.**
+Le bandeau **Conversation non chiffrée de bout en bout : le serveur peut en lire le contenu.** s'affiche en haut de
+la conversation quand le serveur de Synco peut la lire :
+
+- avec un fournisseur qui passe par lui : **OpenAI**, **Google Gemini**, **Mistral AI**, **Anthropic (Claude)** ;
+- pour une ancienne conversation enregistrée en clair.
+
+Avec les autres fournisseurs, la conversation est enregistrée chiffrée et le bandeau n'apparaît pas.
 
 Chaque membre ne voit que ses propres conversations ; les administrateurs n'y ont pas accès.
 

@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: ai
 keywords: [dock, Ctrl+J, Cmd+J, raccourci, bulle, fenêtre IA, demander à Synco AI, demander à l'IA, contexte, conversation récente, page complète, réduire, agrandir, mobile, appel, salon vocal, réunion]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Le dock Synco AI
@@ -50,9 +50,19 @@ son avancement et l'endroit où elle tourne (**Appareil** ou **Runtime**). Un cl
 Dans une conversation ouverte, la barre du haut propose :
 
 - **Nouvelle conversation** ;
-- **Ouvrir la page complète**, qui ouvre la même conversation dans la page Synco AI ;
-- **Agrandir** et **Taille normale** ;
+- **Agrandir**, qui élargit le dock sur place ; agrandi, il propose **Taille normale** et **Ouvrir la page
+  complète**, qui ouvre la même conversation dans la page Synco AI ;
 - **Réduire** (ou **Échap**) et **Fermer**.
+
+![Le dock Synco AI ouvert sur l'accueil, avec une conversation réduite et cinq repères numérotés](./captures/dock-light.webp)
+![Le dock Synco AI ouvert sur l'accueil, avec une conversation réduite et cinq repères numérotés](./captures/dock-dark.webp)
+
+1. Une conversation réduite : son titre, son état (**Prête**), l'endroit où elle tourne (ici l'appareil) et sa
+   croix.
+2. **Tout fermer**, dès que deux conversations sont ouvertes.
+3. La barre du dock : **Nouvelle conversation**, **Agrandir**, **Réduire** et **Fermer**.
+4. **Nouvelle conversation**, dans le sélecteur.
+5. Vos conversations **Récentes** ; un clic en rouvre une.
 
 Si la même conversation est ouverte dans la page complète, le dock l'indique (**Synco AI est ouvert dans la page
 complète**) : c'est la page qui décide des actions.

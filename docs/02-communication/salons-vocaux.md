@@ -6,7 +6,7 @@ group: Parler
 audience: [membre]
 module: socle
 keywords: [salon vocal, vocal, appel de groupe, réunion, visio, visioconférence, rejoindre l'appel, micro, caméra, webcam, partage d'écran, enceinte, haut-parleur, suppression de bruit, réduction de bruit, couper le son, raccrocher, expulser, volume, couper le son pour moi, masquer la vidéo, qualité de connexion, latence, ping, barre de l'appel, participants, transcription, chiffré, non chiffré, LiveKit]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Salons vocaux
@@ -58,7 +58,21 @@ Le menu **⋯** de l'en-tête du salon vocal regroupe les actions ponctuelles :
 
 Pendant un appel, le bouton **Afficher la barre de l'appel**, dans l'en-tête du salon, ouvre une barre à droite de
 l'appel (une feuille qui monte du bas sur un petit écran). Son en-tête indique **Appel en cours**, le nombre de
-participants et l'état d'une transcription. Elle a trois onglets :
+participants et l'état d'une transcription.
+
+![Un appel dans un salon vocal, barre de l'appel ouverte, avec cinq repères numérotés](./captures/barre-de-l-appel-light.webp)
+![Un appel dans un salon vocal, barre de l'appel ouverte, avec cinq repères numérotés](./captures/barre-de-l-appel-dark.webp)
+
+1. Le badge de chiffrement : ici **Chiffré**.
+2. La barre de commandes : partage d'écran, caméra, micro, son, **Raccrocher** ; la flèche à côté d'une commande
+   ouvre son menu.
+3. Le menu **⋯** du salon et **Masquer la barre de l'appel**, passés dans l'en-tête de la barre quand elle est
+   ouverte.
+4. Les onglets de la barre : **Participants**, **Transcription**, **Synco AI**. Sous **Participants**, celui qui
+   parle a un anneau vert, et un micro barré signale un micro coupé.
+5. La carte utilisateur pendant l'appel : le salon (**En vocal**), les commandes essentielles et **Raccrocher**.
+
+La barre a trois onglets :
 
 - **Participants** : la liste des personnes connectées, vous en premier, puis par ordre alphabétique. Chaque ligne
   montre qui parle, le micro, la caméra, le partage d'écran, la qualité de connexion et, pendant une transcription, si

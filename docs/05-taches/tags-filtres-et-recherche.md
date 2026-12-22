@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: todo
 keywords: [tag, étiquette, label, catégorie, couleur, filtrer, filtre, trier, chercher, rechercher, recherche, expression régulière, regex, membre, assigné, Personnel, Tous mes espaces, Réinitialiser les filtres]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Tags, filtres et recherche
@@ -46,15 +46,17 @@ Deux filtres, au-dessus du tableau **Mes Tâches** :
 
 - **Tous mes espaces** : choisissez **Personnel** pour ne voir que vos tâches perso, ou un space. La liste ne
   propose que les spaces où vous avez des tâches.
-- **Tags** : cochez un ou plusieurs tags. Une tâche s'affiche si elle porte au moins l'un d'eux.
-  **Tout désélectionner** retire les tags choisis.
+- **Tags** : cochez un ou plusieurs tags ; le bouton affiche alors leur nombre (**1 tag**, **2 tags**). Une tâche
+  s'affiche si elle porte au moins l'un d'eux. **Rechercher un tag...** filtre la liste, **Tout désélectionner**
+  retire les tags choisis.
 
 **Réinitialiser les filtres** efface les filtres et la recherche d'un coup. La jauge de progression suit les
 filtres.
 
 ## Filtrer le tableau d'un space
 
-Dans le tableau d'un space, le premier filtre porte sur les assignés :
+Dans le tableau d'un space, le premier filtre porte sur les assignés. Fermé, il affiche **Toutes** tant
+qu'aucun membre n'est choisi. Ses choix :
 
 - **Toutes les tâches** : aucune restriction ;
 - **Mes tâches** : les tâches qui vous sont assignées ;
@@ -62,6 +64,19 @@ Dans le tableau d'un space, le premier filtre porte sur les assignés :
   assignées.
 
 Le filtre **Tags** et **Réinitialiser les filtres** fonctionnent comme dans **Mes Tâches**.
+
+![Le tableau d'un space filtré sur le tag Sécurité, liste des tags ouverte, avec cinq repères numérotés](./captures/filtres-et-tags-light.webp)
+![Le tableau d'un space filtré sur le tag Sécurité, liste des tags ouverte, avec cinq repères numérotés](./captures/filtres-et-tags-dark.webp)
+
+Repères du tableau d'un space :
+
+1. **Rechercher une tâche…** cherche dans le tableau ; le bouton **.\*** à droite passe en expression régulière.
+2. **Toutes** : le filtre des assignés (**Toutes les tâches**, **Mes tâches** ou un membre).
+3. La liste du filtre **Tags** : cochez un tag pour filtrer, cherchez-en un dans **Rechercher un tag...**, créez-en
+   un avec **Nouveau tag**. **Tout désélectionner** retire les tags cochés.
+4. **Renommer** (crayon) et **Supprimer** (corbeille), seulement à côté des tags que vous avez créés.
+5. **Réinitialiser les filtres** efface les filtres et la recherche. Le bouton n'apparaît que si un filtre ou une
+   recherche est actif.
 
 ## Les filtres sont-ils mémorisés ?
 

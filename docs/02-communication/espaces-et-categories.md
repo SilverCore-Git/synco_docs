@@ -6,7 +6,7 @@ group: Organiser
 audience: [membre, admin-org]
 module: socle
 keywords: [space, espace, espace de travail, workspace, créer un espace, membres d'un espace, quitter un espace, supprimer un espace, catégorie, créer une catégorie, réordonner, glisser, permissions du space, recherche, rechercher dans un espace, Ctrl+F]
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # Spaces et catégories
@@ -57,8 +57,19 @@ permission prend une valeur :
 - **Autoriser** ;
 - **Refuser**.
 
-La **Valeur du rôle** est rappelée sous chaque permission. **Tout hériter** remet toutes les permissions d'un rôle sur
-**Hériter**. Le champ **Rechercher une permission...** filtre la liste.
+La **Valeur du rôle** est rappelée sous chaque permission laissée sur **Hériter**. **Tout hériter** remet toutes les
+permissions d'un rôle sur **Hériter** ; le bouton n'apparaît que si le rôle a des permissions redéfinies dans ce
+space. Leur nombre s'affiche à côté du rôle, dans la liste. Le champ **Rechercher une permission...** filtre la liste.
+
+![L'onglet Permissions de la fenêtre de réglage d'un space, avec cinq repères numérotés](./captures/permissions-d-un-space-light.webp)
+![L'onglet Permissions de la fenêtre de réglage d'un space, avec cinq repères numérotés](./captures/permissions-d-un-space-dark.webp)
+
+1. Les onglets de la fenêtre : **Général**, **Membres**, **Permissions**, **Webhooks**.
+2. Les rôles de l'organisation. Un cadenas marque un rôle égal ou supérieur au vôtre ; le nombre à droite d'un rôle
+   compte ses permissions redéfinies dans ce space.
+3. **Rechercher une permission...** filtre les permissions du rôle choisi.
+4. **Tout hériter** remet toutes les permissions du rôle sur **Hériter**.
+5. Une permission redéfinie : **Autoriser** est actif à la place d'**Hériter**.
 
 Limites :
 
