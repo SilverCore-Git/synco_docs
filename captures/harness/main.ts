@@ -62,6 +62,10 @@ async function boot() {
 
   await router.isReady();
   await sleep(1200); // requêtes simulées, transitions d'entrée
+  // Le réglage « theme » de l'app (useTheme : Excalidraw, aperçus…) suit le thème de la capture. Posé après le
+  // chargement des réglages, qui l'aurait remplacé.
+  const { default: useSettingsItem } = await import('@/composables/useSettingsItem');
+  useSettingsItem('theme', 'dark').Item.value = theme;
   await document.fonts.ready;
   if (scene.prepare) await scene.prepare();
   await nextTick();
