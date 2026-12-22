@@ -6,7 +6,7 @@ group: Utiliser
 audience: [membre]
 module: files
 keywords: [ouvrir, aperçu, prévisualiser, visionneuse, lire un PDF, image, vidéo, audio, texte, Markdown, code, éditeur, modifier, éditer, enregistrer, Ctrl+S, nouveau fichier, créer un fichier, txt, md, csv, json, Word, Excel, PowerPoint, lecture seule]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Ouvrir et modifier un fichier
@@ -27,7 +27,8 @@ consultent ou se téléchargent.
 | Tableaux blancs (`.excalidraw`) | Le tableau, modifiable à plusieurs en direct (voir [Tableaux dans les fichiers](../07-tableau-blanc/tableaux-dans-les-fichiers.md)) |
 | Autres (Word, Excel, PowerPoint, archives…) | « L'aperçu n'est pas disponible pour ce type de fichier. » |
 
-En haut de la visionneuse : **Ouvrir le dossier parent**, **Télécharger** et **Supprimer**.
+En haut de la visionneuse : **Ouvrir le dossier parent**, **Télécharger** et **Supprimer**. En bas : le type du
+fichier et sa taille.
 
 > **Attention :** **Supprimer**, dans la visionneuse, supprime le fichier lui-même, après confirmation. Ouvert depuis
 > une tâche, un fichier lié disparaît donc aussi du space.
@@ -52,6 +53,15 @@ macOS) enregistre aussi. Synco confirme par « Fichier enregistré avec succès 
 
 Le fichier est chiffré de nouveau sur votre appareil, puis envoyé ; il garde son nom, sa place et ses liens. Pour un
 fichier Markdown, passez sur **Édition** pour le modifier, puis sur **Aperçu** pour voir le rendu.
+
+![La visionneuse sur un fichier Markdown en cours de modification, avec cinq repères numérotés](./captures/modifier-un-fichier-texte-light.webp)
+![La visionneuse sur un fichier Markdown en cours de modification, avec cinq repères numérotés](./captures/modifier-un-fichier-texte-dark.webp)
+
+1. Le nom du fichier ouvert.
+2. **Aperçu** et **Édition**, pour un fichier Markdown seulement.
+3. **Enregistrer**, qui apparaît dès la première modification.
+4. **Télécharger** et **Supprimer**.
+5. L'éditeur, avec la coloration du langage.
 
 Si vous fermez la visionneuse avec des modifications non enregistrées, Synco demande confirmation
 (**Modifications non enregistrées**) : **Annuler** pour revenir au fichier, **Fermer sans enregistrer** pour
