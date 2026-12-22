@@ -2,6 +2,7 @@
 import { defineComponent, h } from 'vue';
 import type { Scene } from '../../scene';
 import { ORG_ID } from '../../fixtures';
+import { openedOrg } from '@/assets/var';
 
 /** Une route vide derrière une fenêtre plein écran : rien d'autre à simuler. */
 export const blankRoute: Scene['route'] = {
@@ -27,4 +28,23 @@ export async function waitFor<T>(find: () => T | null | undefined, ms = 8000): P
     await sleep(100);
   }
   return null;
+}
+
+/** Salons texte et vocaux des spaces d'Ondine Énergie (les fixtures communes n'en ont pas). */
+export const THREADS: Record<string, Array<[string, string, 'text' | 'vocal']>> = {
+  's-chantiers': [['th-breval', 'chantier-breval', 'text'], ['th-planning', 'planning-poses', 'text'], ['th-securite', 'securite', 'text'], ['th-brief', 'Brief du matin', 'vocal']],
+  's-commercial': [['th-devis', 'devis-en-cours', 'text'], ['th-clients', 'relances-clients', 'text'], ['th-point-co', 'Point commercial', 'vocal']],
+  's-etudes': [['th-calepinage', 'calepinage', 'text'], ['th-raccordement', 'raccordements', 'text'], ['th-revue', 'Revue technique', 'vocal']],
+  's-marketing': [['th-salon', 'salon-energie-2027', 'text'], ['th-site', 'site-web', 'text']],
+};
+
+/** Ajoute les salons ci-dessus aux spaces de l'organisation ouverte. */
+export function setupThreads() {
+  const org = openedOrg.value as any;
+  org.spaces = org.spaces.map((sp: any) => ({
+    ...sp,
+    threads: (THREADS[sp.id] ?? []).map(([id, name, type], i) => ({
+      id, name, type, spaceId: sp.id, orgId: sp.orgId, categoryId: null, position: i, isPrivate: false, isReadOnly: false,
+    })),
+  }));
 }
