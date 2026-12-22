@@ -20,6 +20,7 @@ const MOCKS: Record<string, string> = {
   [path.join(app, 'src/assets/e2eeV4/session.ts')]: path.join(here, 'mocks/e2eeSession.ts'),
   [path.join(app, 'src/assets/e2eeV4/runtime.ts')]: path.join(here, 'mocks/e2eeRuntime.ts'),
   [path.join(app, 'src/assets/deviceVault/localDevice.ts')]: path.join(here, 'mocks/localDevice.ts'),
+  [path.join(app, 'src/services/whiteboard/boardController.ts')]: path.join(here, 'mocks/boardController.ts'),
 };
 
 const mockPlugin: Plugin = {
