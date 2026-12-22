@@ -16,6 +16,7 @@ const MOCKS: Record<string, string> = {
   [path.join(app, 'src/assets/utils/sfetch.ts')]: path.join(here, 'mocks/sfetch.ts'),
   [path.join(app, 'src/composables/useWSocket.ts')]: path.join(here, 'mocks/useWSocket.ts'),
   [path.join(app, 'src/services/aiRuntimeUi.ts')]: path.join(here, 'mocks/aiRuntimeUi.ts'),
+  [path.join(app, 'src/assets/utils/downloadFile.ts')]: path.join(here, 'mocks/downloadFile.ts'),
 };
 
 const mockPlugin: Plugin = {
