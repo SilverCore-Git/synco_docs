@@ -38,20 +38,13 @@ jobs:
         with:
           bun-version: latest
 
+      # Même script que site.yml. Le checkout n'a pas les tags : la doc de la branche sert de stable et d'aperçu.
       - name: Build du site et ancres
-        run: |
-          bun install --frozen-lockfile
-          bunx vitepress build
-          node scripts/check-anchors.mjs
+        run: node scripts/build-site.mjs
 
-      # Même image que site.yml (sans push) : la doc de la branche sert de stable et d'aperçu.
       - name: Image Docker (build et essai, sans push)
         run: |
           set -eu
-          DOCS_BASE=/next/ DOCS_CHANNEL=next bunx vitepress build --outDir .vitepress/dist-next
-          rm -rf site-dist && mkdir -p site-dist/next
-          cp -r .vitepress/dist/. site-dist/
-          cp -r .vitepress/dist-next/. site-dist/next/
           docker build -t synco-docs:pr .
           docker run -d --name synco-docs -p 8080:80 synco-docs:pr
           trap 'docker rm -f synco-docs >/dev/null' EXIT
