@@ -1,5 +1,5 @@
 // Site de documentation Synco (VitePress). Deux sorties construites depuis ce même dépôt (site.yml) :
-//   - stable  : DOCS_BASE=/       , doc du tag app/v* le plus récent (celle embarquée par la dernière app publiée)
+//   - stable  : DOCS_BASE=/       , doc embarquée par la dernière app publiée (stable.json)
 //   - aperçu  : DOCS_BASE=/next/  , doc de main, en avance sur l'app
 // Les versions affichées dans le bandeau viennent de l'environnement au build, jamais d'un fichier commité :
 //   DOCS_CHANNEL=stable|next, DOCS_VERSION=vX.Y.Z, DOCS_APP_VERSION=A.B.C
