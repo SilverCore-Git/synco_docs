@@ -33,7 +33,7 @@ bun run docs:build   # site statique (DOCS_BASE=/next/ pour l'aperçu)
 ## Image du site en local
 
 ```bash
-node scripts/build-site.mjs   # site-dist/ : / = stable (tag app/v* le plus récent), /next/ = commit courant
+node scripts/build-site.mjs   # site-dist/ : / = stable (stable.json), /next/ = commit courant
 docker build -t synco-docs . && docker run --rm -p 8080:80 synco-docs   # http://localhost:8080 et /next/
 ```
 
@@ -57,8 +57,8 @@ L'aperçu `/next/` n'en produit aucun et porte `noindex`. L'URL publique vient d
 - Chaque push sur `main` qui touche `docs/` publie une release `vX.Y.Z` (archive + sha256) : `feat:` → minor,
   `fix:` / `docs:` → patch, `!` ou `BREAKING CHANGE` → major.
 - `synco_app` choisit la version qu'il embarque dans `docs.lock` (`bun run docs:bump [version]`), jamais « la dernière ».
-- À chaque release de l'app, le tag `app/vA.B.C` est posé ici sur le commit de la doc embarquée. Le site stable suit
-  ce tag.
+- À chaque release de l'app, `site.yml` commite ici `stable.json` (version de l'app et de sa doc). Le site stable suit ce
+  fichier.
 
 Rédaction : voir [`docs/_meta/conventions.md`](docs/_meta/conventions.md) et [`docs/_meta/plan.md`](docs/_meta/plan.md).
 

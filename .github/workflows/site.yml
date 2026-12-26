@@ -2,8 +2,9 @@ name: Site de la doc
 
 # Construit le site (deux builds VitePress) et publie l'image nginx ghcr.io/silvercore-git/synco_docs.
 # / = stable, /next/ = aperçu de main : le choix des versions et les builds sont dans scripts/build-site.mjs.
-# À la réception de app-released (envoyé par le job notify-docs de synco_app), pose d'abord le tag app/v<appVersion>
-# sur le commit du tag <docsVersion>. workflow_dispatch permet de simuler cet événement.
+# À la réception de app-released (envoyé par le job notify-docs de synco_app), écrit d'abord dans stable.json la version
+# de l'app et celle de sa doc. Un fichier et pas un tag app/v* : GITHUB_TOKEN ne peut pas pousser un tag vers un commit
+# dont les workflows diffèrent. workflow_dispatch permet de simuler cet événement.
 on:
   push:
     branches: [main]
@@ -30,7 +31,7 @@ concurrency:
 
 jobs:
   site:
-    name: Tag app/v*, build stable + aperçu, image Docker
+    name: Version stable, build stable + aperçu, image Docker
     runs-on: ubuntu-latest
     env:
       APP_VERSION: ${{ github.event.client_payload.appVersion || inputs.appVersion }}
@@ -41,23 +42,25 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Tag app/v<version> sur la doc embarquée
+      - name: Version stable (stable.json)
         if: env.APP_VERSION != ''
         run: |
           set -eu
           echo "$APP_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::appVersion invalide : $APP_VERSION"; exit 1; }
           echo "$DOCS_VERSION_IN" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::docsVersion invalide : $DOCS_VERSION_IN"; exit 1; }
-          target=$(git rev-parse --verify --quiet "refs/tags/$DOCS_VERSION_IN^{commit}") || { echo "::error::tag $DOCS_VERSION_IN absent de synco_docs"; exit 1; }
-          tag="app/v$APP_VERSION"
-          if existing=$(git rev-parse --verify --quiet "refs/tags/$tag^{commit}"); then
-            if [ "$existing" = "$target" ]; then echo "$tag existe déjà sur $DOCS_VERSION_IN"; exit 0; fi
-            echo "::error::$tag existe déjà sur un autre commit ($existing) que $DOCS_VERSION_IN ($target)"; exit 1
+          git rev-parse --verify --quiet "refs/tags/$DOCS_VERSION_IN^{commit}" >/dev/null || { echo "::error::tag $DOCS_VERSION_IN absent de synco_docs"; exit 1; }
+          current=$(jq -r .app stable.json 2>/dev/null || echo 0.0.0)
+          if [ "$(printf '%s\n' "$current" "$APP_VERSION" | sort -V | tail -n1)" != "$APP_VERSION" ]; then
+            echo "App $APP_VERSION plus ancienne que $current : stable.json inchangé"; exit 0
           fi
+          jq -n --arg app "$APP_VERSION" --arg docs "$DOCS_VERSION_IN" '{app: $app, docs: $docs}' > stable.json
+          git add stable.json
+          if git diff --cached --quiet; then echo "stable.json déjà à jour"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$tag" "$target" -m "Synco $APP_VERSION embarque la documentation $DOCS_VERSION_IN"
-          git push origin "refs/tags/$tag"
-          echo "$tag → $DOCS_VERSION_IN ($target)"
+          git commit -m "chore(stable): Synco $APP_VERSION embarque la documentation $DOCS_VERSION_IN"
+          git pull --rebase
+          git push
 
       - name: Bun
         uses: oven-sh/setup-bun@v2

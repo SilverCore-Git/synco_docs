@@ -29,8 +29,8 @@ et `docs/_meta/plan.md` (arborescence, état d'avancement, sources à lire par d
 
 - Tags `vX.Y.Z` posés par `.github/workflows/release.yml` (push `main` sur `docs/**`), calcul dans
   `scripts/release-version.mjs` + `scripts/lib/releaseVersion.mjs`.
-- Tags `app/vA.B.C` posés par `.github/workflows/site.yml` à la réception de `repository_dispatch: app-released`
-  envoyé par la CI de `synco_app` ; le site stable (`/`) est construit depuis le tag `app/*` le plus récent.
+- `stable.json` commité par `.github/workflows/site.yml` à la réception de `repository_dispatch: app-released`
+  envoyé par la CI de `synco_app` ; le site stable (`/`) est construit depuis la version de doc qu'il indique.
 
 ## Mettre la doc à jour d'après le code
 
