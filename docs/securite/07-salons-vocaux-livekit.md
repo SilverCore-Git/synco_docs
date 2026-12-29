@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (E2EE v5) |
 | **Fichiers clés** | [`synco_app/src/composables/useLiveKit.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useLiveKit.ts), [`src/routes/LiveKit.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/LiveKit.ts) |
 | **Infrastructure** | Serveur LiveKit (SFU) auto-hébergé |
 | **Statut** | ✅ **E2EE** (activé et vérifié) quand le salon possède une `ThreadKey` — ⚠️ sinon non chiffré, signalé par un badge |
@@ -33,7 +33,7 @@ La réponse porte aussi `e2eeRequired: true` dès qu'au moins un membre détient
 Côté client (`useLiveKit.ts`, correctif de l'audit FC3 du 01/10) :
 
 ```ts
-const threadKey = await decryptThreadKeyWithRsa(encryptedThreadKey, privateKey.value);
+const threadKey = /* scellé pq1 ou RSA ouvert avec la clé privée du compte */;
 // Clé média dédiée, liée au salon : la clé de messages n'est pas réutilisée telle quelle.
 const mediaKey  = HKDF-SHA256(threadKey, info = "synco-livekit-media-v1:" + threadId);
 await keyProvider.setKey(mediaKey);
@@ -46,7 +46,7 @@ if (!room.isE2EEEnabled) { /* on coupe : échec fermé */ }
 
 Avant ce correctif, `setE2EEEnabled(true)` n'était jamais appelé : l'option `e2ee` du constructeur installe le worker mais laisse `encryptionType = NONE`, si bien que **le média partait en clair vers le SFU** pour tous les salons.
 
-Le champ `e2eeKey` renvoyé par l'API est du **ciphertext RSA-OAEP**, inexploitable sans la clé privée du destinataire. **`synco_api` ne manipule jamais la clé AES en clair**, et le serveur LiveKit ne la reçoit jamais du tout.
+Le champ `e2eeKey` renvoyé par l'API est un **scellé**, en ML-KEM (`pq1`) pour un compte v5 et en RSA-OAEP sinon, inexploitable sans la clé privée du destinataire. **`synco_api` ne manipule jamais la clé AES en clair**, et le serveur LiveKit ne la reçoit jamais du tout.
 
 Le chiffrement/déchiffrement média s'exécute dans un **Web Worker dédié** (`livekit-client.e2ee.worker.js`), isolé du thread principal.
 
@@ -55,7 +55,7 @@ Le chiffrement/déchiffrement média s'exécute dans un **Web Worker dédié** (
 | Situation | Comportement |
 |---|---|
 | Membre du salon avec une `ThreadKey` | ✅ E2EE activé et vérifié après connexion ; badge vert « Chiffré de bout en bout » |
-| Clé présente mais indéchiffrable (PIN verrouillé, échec RSA) | ⛔ L'appel n'est **pas** rejoint (message d'erreur) |
+| Clé présente mais indéchiffrable (compte verrouillé, scellé qui ne s'ouvre pas) | ⛔ L'appel n'est **pas** rejoint (message d'erreur) |
 | Salon chiffré (`e2eeRequired`) mais copie de clé manquante | ⛔ L'appel n'est **pas** rejoint |
 | Salon sans aucune `ThreadKey` (ancien salon) | ⚠️ Rejoint directement, sans action de l'utilisateur ; badge jaune « Non chiffré » |
 | Invité par lien d'invitation, salon chiffré | ⛔ Refusé par l'API (409) : il ne pourrait ni entendre ni être entendu |
@@ -118,7 +118,9 @@ Le simulcast est compatible avec l'E2EE LiveKit : chaque couche est chiffrée in
 
 Une route d'expulsion existe côté `synco_api`. Un mute forcé côté serveur ne déclenche que `TrackMuted` (pas `LocalTrackPublished/Unpublished`), d'où le `syncLocalState()` explicite côté client pour ne pas afficher un micro « actif » après un mute distant.
 
-⚠️ **Expulser un participant ne fait pas tourner la `ThreadKey`.** Il conserve la clé et pourrait déchiffrer un flux capté par un autre moyen. Voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
+⚠️ **Expulser quelqu'un d'un appel ne renouvelle pas la `ThreadKey`** : il reste membre du salon et garde la clé. Le
+**retirer du salon**, de l'espace ou de l'organisation l'évince aussi de l'appel et, si le serveur a activé la rotation
+(`E2EE_KEY_ROTATION=on`), demande une nouvelle clé. Voir fiche [03](./03-messages-de-salons-threads.md) §10.
 
 ## 8. Persistance : aucun audio, une transcription facultative
 
@@ -145,9 +147,9 @@ Depuis le 2026-12-16 (`synco_app` et `synco_api`, branche `recipe/main`), un app
 |---|---|---|
 | Topologie | Direct, pair-à-pair | SFU centralisé |
 | Participants | 2 | N |
-| Clé E2EE | ECDH éphémère par appel | `ThreadKey` (long terme, partagée) |
+| Clé E2EE | ML-KEM-1024 éphémère par appel | Dérivée de la `ThreadKey` (partagée, renouvelée au départ d'un membre si activé) |
 | Forward secrecy | ✅ **Oui** | ❌ **Non** |
 | Empreinte vérifiable (SAS) | ✅ Oui | ❌ Non |
-| Dégradation possible | Navigateur sans Insertable Streams | Absence de `ThreadKey` |
-| Statut affiché à l'utilisateur | ✅ Oui (icône + empreinte) | ❌ **Non** |
-| Relais tiers | ❌ Jamais (pas de TURN) | ✅ Toujours (le SFU) |
+| Dégradation possible | Navigateur sans surchiffrement ; app ancienne en face | Absence de `ThreadKey` |
+| Statut affiché à l'utilisateur | ✅ Oui (icône et code) | ✅ Oui (badge « Chiffré » ou « Non chiffré ») |
+| Relais | ❌ Jamais (pas de TURN) | ✅ Toujours (le SFU, auto-hébergé) |
