@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (signatures, rotation, E2EE v5) |
 | **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ThreadView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/ThreadView.vue), [`synco_app/src/views/OrgSpace/components/popup/CreateNewThread.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/components/popup/CreateNewThread.vue), [`src/websocket/routes/thread.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/websocket/routes/thread.ts) |
 | **Modèles Prisma** | `Thread`, `ThreadKey`, `Message`, `MessageReaction`, `ThreadInvite` |
 | **Statut** | ✅ **E2EE** sur le corps des messages — ❌ métadonnées et réactions en clair |
@@ -17,13 +17,13 @@ Un **Thread** (salon textuel ou vocal) possède **une clé AES-256-GCM unique**,
 // CreateNewThread.vue
 const newThreadKey = await generateThreadKey();          // AES-GCM 256, extractable
 for (const member of members) {
-    const encryptedKey = await encryptThreadKeyForMember(newThreadKey, member.publicKey);
-    // → RSA-OAEP-SHA256 avec la clé publique du membre
+    // scellé pq1 (ML-KEM-1024) si le membre est en v5, RSA-OAEP sinon
+    const encryptedKey = await sceller(newThreadKey, member);
 }
 // POST { keys: encryptedKeysPayload }
 ```
 
-Chaque membre reçoit **sa propre copie de la même clé AES**, scellée avec sa clé publique RSA. Le serveur ne stocke que ces enveloppes (`ThreadKey.encryptedKey`, elle-même re-chiffrée par la couche base). **La clé AES en clair n'existe jamais côté serveur.**
+Chaque membre reçoit **sa propre copie de la même clé AES**, scellée avec sa clé publique : ML-KEM-1024 (`pq1`) pour un compte v5, RSA-OAEP pour un compte qui n'a pas migré. La clé est accompagnée d'une **enveloppe signée** par son créateur, que les autres membres vérifient. Le serveur ne stocke que ces scellés (`ThreadKey.encryptedKey`, elle-même re-chiffrée par la couche base). **La clé AES en clair n'existe jamais côté serveur.**
 
 Un membre sans `publicKey` (compte n'ayant jamais déverrouillé son E2EE) est simplement ignoré à la distribution.
 
@@ -36,7 +36,7 @@ client ──"get-thread-access" {threadId}──▶ synco_api
                                               │ vérifie la permission d'espace (getPermission)
                                               │ cherche ThreadKey(threadId, userId)
         ◀──{ encryptedKey }───────────────────┘
-client : decryptThreadKeyWithRsa(encryptedKey, maClePrivee) → CryptoKey AES-GCM
+client : vérifie l'enveloppe signée, ouvre le scellé avec sa clé privée → CryptoKey AES-GCM
 ```
 
 Trois issues possibles :
@@ -56,30 +56,34 @@ Deux événements WebSocket coopèrent :
 1. **`request-thread-keys`** — le nouveau membre diffuse sa demande et sa clé publique à la salle (`space:<id>` ou `org:<id>`).
 2. **`distribute-thread-keys`** — un membre déjà en possession de la clé la rescelle pour le demandeur et l'envoie.
 
-Le serveur vérifie **trois conditions** avant d'accepter l'écriture (durcissement issu de l'audit `C7-bola-ecrasement-cles-e2ee-thread`) :
+Le serveur vérifie notamment **trois conditions** avant d'accepter l'écriture (durcissement issu de l'audit `C7-bola-ecrasement-cles-e2ee-thread`) :
 
 - le distributeur est bien membre (ou propriétaire) du salon ;
 - le distributeur possède **lui-même** une `ThreadKey` pour ce salon (preuve d'un accès E2EE légitime) ;
 - la cible est elle aussi membre du salon.
 
-Le serveur ne peut donc pas fabriquer de clé, et un membre extérieur ne peut pas écraser celle d'un autre.
+Une copie existante n'est jamais écrasée. La copie partagée doit être celle de la version courante de la clé. Passé l'échéance de la migration v5, un compte non migré ne reçoit plus de copie.
 
 > ⚠️ **La distribution dépend d'un pair en ligne.** Si personne ne possédant la clé n'est connecté, le nouveau membre reste bloqué sur « clé introuvable » jusqu'à ce qu'un membre ouvre le salon.
 
 ## 4. Envoi d'un message
 
-```ts
-const { ciphertext, iv } = await encryptMessageWithContentKey(newMessage.value, currentThreadKey.value);
-socket.emit("send-message", {
-    threadId, content: ciphertext, iv,
-    nonce: "n_" + Date.now(),
-    replyToId, context, references
-});
-```
+Le client chiffre le texte avec la `ThreadKey`, signe le tout, puis émet `send-message`.
 
-- `content` : `base64( AES-GCM(ThreadKey, texte) )` — inclut le tag d'authentification 128 bits.
-- `iv` : IV 96 bits aléatoire, en base64. **C'est le vrai vecteur d'initialisation.**
-- `nonce` : ⚠️ **champ résiduel non cryptographique** pour les messages de salon — il ne contient qu'un horodatage (`"n_1727..."`). Il conserve un rôle cryptographique réel uniquement pour les DM (voir fiche [04](./04-messages-prives-dm.md)). Source de confusion à l'audit ; sans impact sur la sécurité, l'IV réel étant bien en `iv`.
+- `content` : ciphertext AES-256-GCM en base64, tag de 128 bits inclus.
+- `iv` : IV de 96 bits aléatoire. **C'est le vrai vecteur d'initialisation.**
+- `nonce` : ⚠️ **champ résiduel non cryptographique** pour les messages de salon.
+- Signature de l'expéditeur, sur le salon, l'auteur et le contenu chiffré.
+
+| Format | Auteur | Signature |
+|---|---|---|
+| `m2` | Compte v4 ou antérieur | ECDSA P-256, clé du compte |
+| `m3` | Synco AI | Voir la fiche [Runtime](./runtime-synco-ai.md) |
+| `m4` | Compte v5 | ML-DSA-44, clé de l'appareil certifiée par le compte |
+| `m5` | Texte de l'IA envoyé par un compte v5 | ML-DSA-44, clé de l'appareil |
+
+En v5, l'identifiant et la révision du message sont signés aussi, et ces données sont authentifiées par le chiffrement.
+Détail : fiche [15](./15-e2ee-v5-post-quantique.md).
 
 ## 5. Réception et déchiffrement
 
@@ -91,13 +95,19 @@ En cas d'échec (clé absente, IV manquant, message d'une ancienne génération 
 [⚠️ Impossible de déchiffrer ce message.]
 ```
 
+Si le message se déchiffre mais que sa **signature est fausse**, son texte n'est pas montré :
+
+```
+[⚠️ Expéditeur non vérifié — ce message n'est pas affiché.]
+```
+
 C'est un choix délibéré : un seul message illisible ne doit pas casser l'affichage du fil entier.
 
 Le déchiffrement se fait **par lots de 10** (`BATCH_SIZE`) pour ne pas bloquer le thread principal sur un long historique.
 
 ## 6. Édition de message
 
-L'édition suit exactement le même chemin : le nouveau contenu est rechiffré côté client avec la `ThreadKey` avant émission. Le serveur ne voit jamais le texte modifié.
+L'édition suit exactement le même chemin : le nouveau contenu est rechiffré et signé côté client avant émission. Le serveur ne voit jamais le texte modifié.
 
 ## 7. Ce qui **n'est pas** E2EE dans un salon
 
@@ -127,7 +137,7 @@ Quand un message contient `<@:userId>` ou `<#:threadId>`, ces jetons sont **extr
 
 ## 8. Messages postés par webhook
 
-`Message.isWebhook = true` avec `webhookId`, `webhookName`, `webhookAvatar` et `embeds` (`Json`, donc **en clair en base**). Un message de webhook ne suit pas le chemin E2EE client — voir fiche [11](./11-webhooks-notifications-presence.md).
+`Message.isWebhook = true` avec `webhookId`, `webhookName`, `webhookAvatar` et `embeds` (`Json`, donc **en clair en base**). Un message de webhook ne suit pas le chemin E2EE client, et l'app l'affiche avec la mention « Non chiffré » — voir fiche [11](./11-webhooks-notifications-presence.md).
 
 ## 9. Invitations de salon (`ThreadInvite`)
 
@@ -141,14 +151,27 @@ Quand un message contient `<@:userId>` ou `<#:threadId>`, ces jetons sont **extr
 
 ⚠️ **Un invité rejoignant par lien n'a pas de `ThreadKey`.** Il ne peut donc ni lire l'historique chiffré ni participer à un appel vocal E2EE de ce salon — voir fiche [07](./07-salons-vocaux-livekit.md).
 
-## 10. Absence de rotation de clé
+## 10. Rotation de clé
 
-**Il n'existe aucune rotation de `ThreadKey`** dans le code à cette date :
+> **Réglage du serveur.** La rotation n'a lieu que si `E2EE_KEY_ROTATION=on`. Sinon, un retrait reste une révocation
+> **applicative** : le serveur ne sert plus les messages, mais la clé ne change pas.
 
-- quand un membre quitte ou est exclu d'un salon, la `ThreadKey` **n'est pas régénérée** ;
-- sa copie de la clé n'est pas systématiquement supprimée (`ws.ts` documente explicitement que « la copie d'un membre exclu n'est pas garantie nettoyée », cf. audit `L4-rooms-websocket-basees-sur-orgkey`) ;
-- un ancien membre ayant conservé une copie locale de la clé AES **peut déchiffrer tout message futur** du salon s'il parvient à en récupérer le ciphertext.
+Quand un membre quitte ou est retiré du salon, de l'espace ou de l'organisation, ou que son compte est supprimé :
 
-Conséquence concrète : **l'exclusion d'un salon est une révocation d'accès applicative, pas une révocation cryptographique.** Voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
+1. ses copies de clé sont supprimées et ses appareils déconnectés du salon ;
+2. le serveur demande une rotation et **suspend l'écriture** dans le salon (`409 key_rotation_required`) ;
+3. l'appareil d'un membre restant tire une nouvelle `ThreadKey`, la scelle pour chacun, signe l'ensemble et l'envoie ;
+4. l'écriture reprend sous la nouvelle version. Un message chiffré sous l'ancienne est refusé (`409 key_rotated`).
 
-Le modèle `ThreadKey` n'a d'ailleurs **pas de champ `version`**, contrairement à `WorkspaceKey`, `OrgKey`, `DMConversationKey` et `AiSessionKey` — la rotation n'a donc même pas de support de schéma ici.
+La clé précédente est chiffrée sous la nouvelle (maillon `skc1`), ce qui garde l'historique lisible aux membres, y
+compris aux nouveaux.
+
+Le passage à la v5 déclenche aussi une rotation, sans suspendre l'écriture (fiche [15](./15-e2ee-v5-post-quantique.md)).
+
+**Limites :**
+
+- un ancien membre qui a gardé une copie de l'ancienne clé peut toujours ouvrir ce qu'elle protégeait, s'il en obtient le
+  ciphertext ;
+- la rotation dépend d'un appareil en ligne : tant qu'aucun membre n'ouvre l'app, l'écriture reste suspendue.
+
+Code : [`keyRotationService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/keyRotation/keyRotationService.ts), [`keyRotation.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyRotation.ts).
