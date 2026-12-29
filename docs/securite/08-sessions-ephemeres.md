@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/composables/usePrivatMeet.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/usePrivatMeet.ts), [`synco_app/src/views/OrgSpace/views/PrivateMeetView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/PrivateMeetView.vue) |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (échange de clés `kx2`, E2EE v5) |
+| **Fichiers clés** | [`meetKeyAgreement.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/meetKeyAgreement.ts), [`kx2.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/kx2.ts), [`synco_app/src/composables/usePrivatMeet.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/usePrivatMeet.ts), [`synco_app/src/views/OrgSpace/views/PrivateMeetView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/PrivateMeetView.vue) |
 | **Modèles Prisma** | **aucun** — rien n'est jamais persisté |
 | **Statut** | ✅ **E2EE, zéro persistance** — le mode le plus confidentiel de Synco |
 
@@ -37,74 +37,80 @@ D'où le suffixe `-meet` (`MEET_PEER_SUFFIX`) appliqué à l'identifiant des ses
 
 ## 3. Clés de session — jetables et indépendantes de l'identité
 
-À chaque session, **une nouvelle paire RSA-OAEP 4096 bits est générée à la volée** :
+À chaque session, l'app qui invite tire une **paire ML-KEM-1024 neuve**. L'échange `kx2` en tire deux clés AES-256-GCM,
+une par sens. C'est le même échange que pour les appels (fiche [06](./06-appels-prives-p2p.md) §4).
 
-```ts
-const keyPair = await crypto.subtle.generateKey(
-    { name: "RSA-OAEP", modulusLength: 4096, publicExponent: 65537, hash: "SHA-256" },
-    ...
-);
-sessionPrivateKey.value = keyPair.privateKey;   // vit uniquement le temps de la session
-```
+- **Ces clés n'ont aucun rapport avec l'identité du compte.** Le PIN n'est pas requis pour une session éphémère.
+- Elles ne sont **jamais envoyées au serveur**.
+- La graine ML-KEM est effacée dès que les clés de session sont établies ; celles-ci disparaissent avec la session.
 
-Points essentiels :
+➡️ Conséquence : **forward secrecy réelle**. Compromettre plus tard les clés d'un compte ne donne aucune prise sur une
+session éphémère passée.
 
-- **Ces clés n'ont aucun rapport avec l'identité RSA à long terme de l'utilisateur** (`crypto.ts` / `privateKey`). Le PIN n'est même pas requis pour une session éphémère.
-- Elles ne sont **jamais envoyées au serveur**, sous aucune forme.
-- Elles disparaissent avec la session.
-
-➡️ Conséquence : **forward secrecy réelle**. Compromettre la clé RSA à long terme d'un utilisateur ne donne aucune prise sur une session éphémère passée.
-
-➡️ Revers de la médaille : **aucun rattachement à l'identité vérifiée**. La clé publique échangée n'est ni signée par la clé d'identité, ni comparée à un cache TOFU, ni exposée sous forme d'empreinte vérifiable. Le canal est confidentiel, mais son authentification repose entièrement sur le serveur de signalisation (qui garantit que le `peerId` correspond bien à l'`OrgMember.id` attendu) — voir §8.
+➡️ Revers de la médaille : l'échange **n'est pas signé par l'identité du compte**. Il est lié au secret de l'invitation,
+qui passe par le serveur (§4). Contre le serveur lui-même, seule la comparaison du code de vérification protège.
 
 ## 4. Poignée de main
 
 ```
-conn.on('open')  →  { type: 'E2EE_HANDSHAKE', publicKeyJWK }   (des deux côtés)
-                 →  peerPublicKeyJWK stockée
+invitation   →  secret aléatoire de 32 octets, transmis par le socket Synco au seul destinataire
+canal ouvert →  KX2_OFFER → KX2_ANSWER → KX2_FINISH, dérivation liée à ce secret
+             →  confirmation de clé des deux côtés, puis code de 12 chiffres
 ```
 
-Une seule étape, pas de confirmation en retour, pas d'horodatage anti-rejeu (contrairement aux appels P2P). Tant que `peerPublicKeyJWK` est nulle, `sendEncryptedMessage()` **refuse d'envoyer** — pas de repli en clair.
+- Seul le pair attendu est admis, et il doit connaître le secret : un autre membre de l'organisation ne peut pas prendre
+  sa place. Une invitation sans secret est refusée.
+- Le serveur voit passer ce secret. Un serveur malveillant pourrait donc s'interposer. Les deux codes seraient alors
+  différents : les comparer de vive voix le révèle.
+- Un échec ou un délai de plus de 20 secondes ferme la connexion. Rien ne part tant que l'échange n'est pas confirmé.
+
+### Face à une app ancienne
+
+Si l'app d'en face ne connaît pas `kx2`, l'app à jour répond avec l'ancien échange, en **RSA-OAEP 4096** éphémère,
+authentifié par le secret de l'invitation. Elle affiche « Protection réduite » et ne montre pas de code. Elle ne propose
+jamais cet ancien échange d'elle-même.
 
 ## 5. Messages texte
 
-Réutilise exactement `encryptForPeer()` / `decryptFromPeer()` de [`crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts) :
+Tout passe par un canal chiffré, `MEET2` :
 
 ```
-messageKey      = AES-GCM 256 aléatoire (une par message)
-ciphertext      = AES-GCM(messageKey, iv, texte)
-encryptedAesKey = RSA-OAEP(clePubliqueSessionDuPair, messageKey)
-→ conn.send({ type: 'ENCRYPTED_MESSAGE', ciphertext, encryptedAesKey, iv })
+conn.send({ type: 'MEET2', k: 'text', ct: AES-GCM(clé du sens, texte) })
+IV et données authentifiées = type du message et numéro d'ordre
 ```
 
-Pas de `selfEncryptedAesKey` ici : l'expéditeur conserve simplement le texte en clair dans son propre état local (`messages.value`), il n'a rien à relire depuis un stockage.
+Le numéro d'ordre n'est pas transmis, chaque côté le compte. Un message rejoué, supprimé, déplacé ou présenté sous un
+autre type ne se déchiffre donc pas.
+
+L'expéditeur garde le texte en clair dans son propre état local : il n'a rien à relire depuis un stockage.
 
 ## 6. Transfert de fichiers chiffré
 
-Utilise `encryptBufferForPeer()` / `decryptBufferFromPeer()` — mêmes primitives, mais sur `ArrayBuffer` brut plutôt que sur chaîne.
+Les fichiers passent par le même canal `MEET2`, en octets bruts.
 
 > **Pas de base64 ici** : les objets envoyés par une `DataConnection` PeerJS utilisent sa sérialisation binaire native (le même mécanisme qui découpe déjà les gros payloads). Encoder en base64 n'ajouterait que ~33 % de taille pour rien.
 
 ### Protocole en trois temps
 
-| Étape | Message | Contenu |
+| Étape | Message | Contenu, entièrement chiffré |
 |---|---|---|
-| 1 | `FILE_META` | `fileId` (UUID), nom, type, taille, `totalChunks`, `encryptedAesKey`, `iv` |
-| 2 | `FILE_CHUNK` × N | morceaux de **64 Ko** du ciphertext, indexés |
-| 3 | `FILE_RECEIVED` | accusé de réception **après déchiffrement réussi** |
+| 1 | `file-meta` | Identifiant, nom, type, taille, nombre de morceaux |
+| 2 | `file-chunk` × N | Morceaux de **64 Ko**, chacun avec l'identifiant et son index |
+| 3 | `file-received` | Accusé de réception, **après déchiffrement réussi** |
 
-Le découpage manuel en morceaux de 64 Ko n'est pas une contrainte cryptographique : **le fichier entier est chiffré en une seule opération AES-GCM**, puis le ciphertext est découpé. Le découpage existe uniquement pour afficher une progression réelle des deux côtés (PeerJS chunke en interne mais ne remonte aucun événement exploitable).
+**Chaque morceau est chiffré séparément**, dans l'ordre du canal. Il n'y a pas de clé par fichier. Le découpage sert aussi
+à afficher une progression réelle des deux côtés.
 
 ### Limites
 
 | Paramètre | Valeur | Raison |
 |---|---|---|
-| Taille max | **200 Mo** | Tout transite et reste en mémoire (chiffrement + tampon complet des deux côtés), pas de streaming |
-| Taille de morceau | 64 Ko | Granularité de la progression |
+| Taille max | **200 Mo** | Le fichier reçu est gardé en entier en mémoire |
+| Taille de morceau | 64 Ko | Granularité du chiffrement et de la progression |
 
 ### Accusé de réception distinct
 
-`confirmedReceived` (déclenché par `FILE_RECEIVED`) est **distinct** de `status: 'done'` : le premier signifie « le correspondant a reçu **et déchiffré** », le second seulement « j'ai fini d'envoyer tous les morceaux ». Cette distinction alimente `hasPendingFileTransfer`, qui **empêche de fermer la session** tant qu'un transfert n'est pas réellement terminé des deux côtés.
+`confirmedReceived` (déclenché par l'accusé de réception) est **distinct** de `status: 'done'` : le premier signifie « le correspondant a reçu **et déchiffré** », le second seulement « j'ai fini d'envoyer tous les morceaux ». Cette distinction alimente `hasPendingFileTransfer`, qui **empêche de fermer la session** tant qu'un transfert n'est pas réellement terminé des deux côtés.
 
 ## 7. Purge mémoire à la fermeture
 
@@ -135,8 +141,9 @@ L'objet `Peer` lui-même **n'est pas détruit** (c'est le point d'écoute pour t
 |---|---|---|
 | Direct | 🔒 vert (`bi-shield-lock-fill`) | « Chiffré de bout en bout, P2P » |
 | Relayé | ⚠️ jaune (`bi-shield-exclamation`) | « Chiffré — connexion relayée » |
+| App ancienne en face | ⚠️ jaune (`bi-shield-exclamation`) | « Protection réduite : l'app de votre correspondant n'est pas à jour » |
 
-L'utilisateur est donc informé si la connexion n'est pas strictement directe. C'est le seul module, avec les appels P2P, à exposer un statut de sécurité.
+Un clic sur le bouclier ouvre le détail, avec le code de vérification à lire de vive voix. L'utilisateur est aussi informé si la connexion n'est pas strictement directe.
 
 > Note : `PEER_CONFIG` étant STUN-only, le cas « relayé » ne devrait pas se produire via `turn.peerjs.com`. L'indicateur reste utile si la configuration ICE évolue.
 
@@ -157,6 +164,7 @@ L'état est au **niveau module** (pas par instance de composant) : une session �
 |---|---|
 | Contenu des messages | ❌ **Non** |
 | Contenu des fichiers | ❌ **Non** |
+| Secret de l'invitation | ✅ **Oui** (il ne suffit pas à lire la session, voir §4) |
 | Noms de fichiers, tailles | ❌ **Non** (ils transitent dans le canal P2P) |
 | Qu'une session a été initiée, entre qui et qui | ✅ **Oui** (`privateMeet:call` sur le socket) |
 | Quand elle a commencé | ✅ **Oui** |
@@ -168,10 +176,10 @@ L'état est au **niveau module** (pas par instance de composant) : une session �
 | | Session éphémère | DM classique |
 |---|---|---|
 | Persistance | ❌ Aucune | ✅ En base |
-| Clés | Éphémères, par session | Identité RSA à long terme |
+| Clés | Éphémères, par session | Clé de conversation (v5) ou clé par message (v4), scellée vers l'identité |
 | Forward secrecy | ✅ **Oui** | ❌ Non |
-| Vérification TOFU de la clé | ❌ **Non** | ✅ Oui |
-| Empreinte affichée | ❌ Non | ✅ Oui (au changement de clé) |
+| Clé rattachée à l'identité du compte | ❌ **Non** | ✅ Oui (TOFU) |
+| Vérification de vive voix | ✅ Code de 12 chiffres | ✅ Empreinte de la clé |
 | Transite par `synco_api` | ❌ Non | ✅ Oui |
 | Pièces jointes | En mémoire, 200 Mo max | Stockées, chiffrées, sans limite comparable |
 | Fonctionne derrière NAT symétrique | ❌ Non | ✅ Oui |
