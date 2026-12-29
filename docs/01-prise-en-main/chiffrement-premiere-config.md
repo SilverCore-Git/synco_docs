@@ -13,7 +13,8 @@ updated: 2026-12-29
 
 Vos messages sont chiffrés de bout en bout : seuls vous et vos interlocuteurs peuvent les lire, pas même Synco. Pour
 cela, chacun de vos appareils garde vos clés sous un verrou. Ce chapitre explique la première configuration,
-l'ouverture des messages à chaque lancement et la connexion d'un nouvel appareil.
+l'ouverture des messages à chaque lancement et la connexion d'un nouvel appareil. Pour savoir comment ce chiffrement
+fonctionne, voir [Comprendre le chiffrement de bout en bout](./comprendre-le-chiffrement.md).
 
 ## Protéger ses messages à la première connexion
 
@@ -70,7 +71,11 @@ Si elle a été désinstallée, ses clés sont effacées : connectez cet apparei
 
 ## Connecter un nouvel appareil
 
-Un nouvel appareil se connecte à partir d'un appareil déjà connecté à votre compte.
+Un nouvel appareil se connecte à partir d'un appareil déjà connecté à votre compte. Vos clés passent de l'un à l'autre
+sous cadenas : Synco les transporte sans pouvoir les lire.
+
+![Le nouvel appareil affiche un QR code, l'appareil déjà connecté le scanne. Les deux affichent le même code de confirmation, puis vos clés passent de l'un à l'autre, sous cadenas.](./captures/schema-nouvel-appareil-light.webp)
+![Le nouvel appareil affiche un QR code, l'appareil déjà connecté le scanne. Les deux affichent le même code de confirmation, puis vos clés passent de l'un à l'autre, sous cadenas.](./captures/schema-nouvel-appareil-dark.webp)
 
 1. Sur le nouvel appareil, connectez-vous à Synco. L'écran **Connecter cet appareil** affiche un QR code.
 2. Sur un appareil déjà connecté, ouvrez **Paramètres › Appareils**, choisissez **Ajouter un appareil** et scannez le
@@ -129,6 +134,7 @@ Les comptes déjà multi-appareil reçoivent, eux, une autre proposition : voir
 
 ## Voir aussi
 
+- [Comprendre le chiffrement de bout en bout](./comprendre-le-chiffrement.md)
 - [Passer au nouveau chiffrement](./nouveau-chiffrement.md)
 - [Appareils et sécurité](./appareils-et-securite.md)
 - [Compte et connexion](./compte-et-connexion.md)
