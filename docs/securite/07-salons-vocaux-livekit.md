@@ -120,7 +120,7 @@ Une route d'expulsion existe côté `synco_api`. Un mute forcé côté serveur n
 
 ⚠️ **Expulser quelqu'un d'un appel ne renouvelle pas la `ThreadKey`** : il reste membre du salon et garde la clé. Le
 **retirer du salon**, de l'espace ou de l'organisation l'évince aussi de l'appel et, si le serveur a activé la rotation
-(`E2EE_KEY_ROTATION=on`), demande une nouvelle clé. Voir fiche [03](./03-messages-de-salons-threads.md) §10.
+(`E2EE_KEY_ROTATION=on`), demande une nouvelle clé. Voir fiche [03](./03-messages-salons-threads.md) §10.
 
 ## 8. Persistance : aucun audio, une transcription facultative
 
