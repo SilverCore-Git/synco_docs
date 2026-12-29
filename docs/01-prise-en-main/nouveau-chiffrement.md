@@ -31,7 +31,10 @@ Les messages déjà envoyés gardent leur chiffrement d'origine : la mise à jou
 2. Déverrouillez vos messages.
 
 Un appareil préparé garde l'accès après la mise à jour. Les autres sont à reconnecter ; Synco vous les nomme avant de
-commencer.
+commencer. Vos anciens messages restent lisibles, et votre clé de récupération, si vous en avez une, est remplacée.
+
+![Après la mise à jour : rien à faire sur cet appareil ni sur un appareil préparé, un QR code à scanner pour un appareil oublié, des anciens messages toujours lisibles et une nouvelle clé de récupération.](./captures/schema-migration-light.webp)
+![Après la mise à jour : rien à faire sur cet appareil ni sur un appareil préparé, un QR code à scanner pour un appareil oublié, des anciens messages toujours lisibles et une nouvelle clé de récupération.](./captures/schema-migration-dark.webp)
 
 ## Mettre à jour son chiffrement
 
@@ -90,6 +93,7 @@ Si Synco vous a déjà montré une nouvelle clé de récupération, gardez-la : 
 
 ## Voir aussi
 
+- [Comprendre le chiffrement de bout en bout](./comprendre-le-chiffrement.md)
 - [Activer le chiffrement et ouvrir ses messages](./chiffrement-premiere-config.md)
 - [Appareils et sécurité](./appareils-et-securite.md)
 - [Sécurité : chiffrement post-quantique](../securite/15-e2ee-v5-post-quantique.md)
