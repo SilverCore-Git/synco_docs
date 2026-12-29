@@ -2,12 +2,15 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (E2EE v5) |
 | **Fichiers clés** | [`synco_app/src/services/AIService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.ts), [`synco_app/src/services/AiSessionKeyService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AiSessionKeyService.ts), [`synco_app/src/services/SearchSyncService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/SearchSyncService.ts), [`src/routes/aiSessionKey.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionKey.ts), [`src/services/aiChatSessionsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.ts), [`Synco_AI_Gateway/src/crypto.rs`](https://github.com/SilverCore-Git/Synco_AI_Gateway/blob/main/src/crypto.rs) |
 | **Modèles Prisma** | `AiChatSession`, `AiSessionKey`, `EncryptedSearchIndex` |
 | **Statut** | ⚠️ **Variable selon le fournisseur d'IA choisi** |
 
 ---
+
+> Cette fiche décrit l'IA qui tourne dans l'app, par une passerelle ou par le serveur. Le mode **runtime** a sa propre fiche :
+> [Le runtime Synco AI](./runtime-synco-ai.md).
 
 ## 1. Six fournisseurs, trois régimes de confidentialité
 
@@ -15,9 +18,9 @@
 
 | Fournisseur | Où tourne l'inférence | Contenu visible par `synco_api` | Contenu visible par un tiers | E2EE en base |
 |---|---|---|---|---|
-| **`local`** | Dans le navigateur (WebLLM) | ❌ Non | ❌ Non | ✅ Oui (enveloppe RSA auto-chiffrée) |
+| **`local`** | Dans le navigateur (WebLLM) | ❌ Non | ❌ Non | ✅ Oui (scellée pour soi-même) |
 | **`gateway`** | Votre Ollama, via la passerelle Rust auto-hébergée | ❌ **Non** | ❌ Non (si vous hébergez la passerelle) | ✅ Oui (`gcm1:` sous `AiSessionKey`) |
-| **`custom`** | Endpoint compatible OpenAI de votre choix | ❌ Non (boucle client) | ⚠️ Oui — l'endpoint configuré | ✅ Oui (enveloppe RSA auto-chiffrée) |
+| **`custom`** | Endpoint compatible OpenAI de votre choix | ❌ Non (boucle client) | ⚠️ Oui — l'endpoint configuré | ✅ Oui (scellée pour soi-même) |
 | **`openai`** | OpenAI | ✅ **Oui** | ✅ **Oui** (OpenAI) | ❌ **Non** |
 | **`mistral`** | Mistral AI | ✅ **Oui** | ✅ **Oui** (Mistral) | ❌ **Non** |
 | **`gemini`** | Google | ✅ **Oui** | ✅ **Oui** (Google) | ❌ **Non** |
@@ -40,14 +43,15 @@ C'est le mode conçu pour la confidentialité maximale avec une IA utile.
        │                                                       └──▶ synco_api
        │                                                            (persistance + exécution
        │                                                             des outils métier)
-       └── AiSessionKey (RSA-OAEP) ◀── synco_api
+       └── AiSessionKey (scellée)  ◀── synco_api
 ```
 
 ### La clé : `AiSessionKey`
 
-- **Une clé AES-256 par organisation**, distribuée à chaque membre scellée avec sa clé publique RSA-OAEP.
+- **Une clé AES-256 par organisation**, distribuée à chaque membre, scellée avec sa clé publique : `pq1` (ML-KEM-1024) pour un compte v5, RSA-OAEP sinon.
 - Forme calquée sur `OrgKey` : granularité `orgId + userId + version`.
-- **`synco_api` ne voit jamais la clé en clair** — il ne stocke que l'enveloppe RSA.
+- **`synco_api` ne voit jamais la clé en clair** — il ne stocke que le scellé.
+- **Elle n'est jamais renouvelée.** Le passage d'un compte à la v5 la rescelle, sans en changer la valeur : une ancienne copie scellée en RSA garde sa valeur.
 - Côté client, elle vit **en mémoire uniquement** (`Map` dans `AiSessionKeyService.ts`), jamais en `localStorage` — même convention que `privateKey`.
 
 Bootstrap : au premier usage du mode `gateway`, `GET /api/orgs/:orgId/ai/key` renvoie 404, le client génère une clé, se l'enveloppe à lui-même et la poste. Le partage à un nouveau membre se fait via `targetUserId` sur la même route (le client rescelle la clé pour la clé publique du destinataire).
@@ -114,20 +118,18 @@ Point important du modèle : **la passerelle n'a jamais d'accès direct à une b
 
 ## 3. Mode `local` / `custom` — enveloppe RSA auto-chiffrée (legacy)
 
-Pour les modes pilotés par le client, `syncSession()` chiffre tout l'historique avec `encryptForPeer()`, **en se scellant à soi-même** :
+Pour ces modes pilotés par le client, l'historique est chiffré dans l'app, pour son auteur seulement. Deux formats
+existent :
 
-```ts
-const encrypted = await encryptForPeer(
-    JSON.stringify(aiSessionMessages.value),
-    user.value.publicKey,      // destinataire = moi
-    user.value.publicKey       // self        = moi
-);
-payloadMessages = { isE2EE: true, ciphertext, encryptedAesKey, iv };
-```
+- **actuel** (`conv-gcm1-v1`) : chaque conversation a sa clé AES-256, scellée pour le compte ;
+- **ancien** : l'historique entier dans une enveloppe scellée à soi-même. Il reste lisible.
 
-Une session IA n'ayant qu'un seul lecteur légitime, s'auto-chiffrer suffit. ⚠️ **Conséquence : une session IA `local`/`custom` n'est lisible que par son auteur, et devient définitivement illisible après une réinitialisation de PIN** (nouvelle paire RSA — voir fiche [01](./01-fondations-cryptographiques.md) §2.5).
+Le scellé est en RSA-OAEP pour un compte antérieur à la v5, en ML-KEM (`pq1`) pour un compte v5. Au passage à la v5, ces
+clés sont rescellées vers la nouvelle identité. ⚠️ **Repartir de zéro sur un compte les rend définitivement illisibles**
+(voir fiche [01](./01-fondations-cryptographiques.md) §2.5).
 
-⚠️ Le chiffrement est conditionné à `if (user.value?.publicKey && privateKey.value)`, avec un `catch` qui laisse `payloadMessages` en clair en cas d'échec. **Repli silencieux possible.**
+**Pas de repli en clair.** Si le chiffrement échoue ou si le compte est verrouillé, l'app refuse d'enregistrer la
+conversation.
 
 ## 4. Affichage dégradé
 
@@ -163,7 +165,7 @@ POST → EncryptedSearchIndex { workspaceId, threadId, type, resourceId, encrypt
 GET /api/search-index/workspace/:spaceId
    → { indexes, threadKeys }
    │
-   ├─ déchiffrement de chaque ThreadKey avec la clé privée RSA
+   ├─ ouverture de chaque ThreadKey avec la clé privée du compte
    ├─ déchiffrement de chaque encryptedBlob avec la ThreadKey du salon correspondant
    └─ recherche textuelle / similarité cosinus, en mémoire, dans le navigateur
 ```
@@ -212,4 +214,4 @@ Le vecteur est chiffré avec le texte, donc le serveur ne peut pas faire de rech
 1. l'appelant est bien membre de l'organisation ;
 2. la fonctionnalité `ai` figure dans `Organization.features` (contrôle d'abonnement).
 
-Une couverture de tests dédiée existe : [`src/routes/aiSessionsE2ee.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionsE2ee.test.ts), [`src/services/aiChatSessionsService.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.test.ts), [`synco_app/src/assets/utils/crypto.aiSession.test.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.aiSession.test.ts), [`synco_app/src/services/AIService.loadSession.test.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.loadSession.test.ts). C'est le seul pan cryptographique du produit doté de tests automatisés à cette date.
+Une couverture de tests dédiée existe : [`src/routes/aiSessionsE2ee.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionsE2ee.test.ts), [`src/services/aiChatSessionsService.test.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.test.ts), [`synco_app/src/assets/utils/crypto.aiSession.test.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.aiSession.test.ts), [`synco_app/src/services/AIService.loadSession.test.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.loadSession.test.ts).
