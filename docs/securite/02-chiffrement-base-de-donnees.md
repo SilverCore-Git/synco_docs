@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — matériel de clés E2EE revu le 2026-12-29 |
 | **Fichiers clés** | [`src/lib/prisma.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/lib/prisma.ts), [`prisma/schema.prisma`](https://github.com/SilverCore-Git/synco_api/blob/main/prisma/schema.prisma) |
 | **Bibliothèque** | `prisma-field-encryption` (extension Prisma) |
 | **Clé** | `PRISMA_FIELD_ENCRYPTION_KEY` (variable d'environnement de `synco_api`) |
@@ -64,7 +64,7 @@ Pour tout ce qui n'est **pas** E2EE (tâches, agenda, profils, notifications), c
 
 > Note sur `UserPinSecret` : le schéma documente explicitement que ce chiffrement est de la **défense en profondeur**, pas la vraie propriété de sécurité. Un accès applicatif compromis qui déchiffre déjà `User.encryptedPrivateKey` déchiffre aussi cette ligne. La vraie barrière v3, c'est le verrou côté serveur de `POST /me/pin/unlock`.
 
-### Matériel de clés E2EE (enveloppes RSA)
+### Matériel de clés E2EE
 
 | Modèle | Champ chiffré |
 |---|---|
@@ -73,8 +73,14 @@ Pour tout ce qui n'est **pas** E2EE (tâches, agenda, profils, notifications), c
 | `WorkspaceKey` | `encryptedKey` |
 | `DMConversationKey` | `encryptedKey` |
 | `AiSessionKey` | `encryptedKey` |
+| `UserDevice` | `name`, `devicePublicKey`, `certificate`, `deviceEnvelope`, `pqPublicKey`, `pqCertificate` |
+| `AccountRecovery` | `recoveryEnvelope` |
+| `PinRecovery` | `oprfKey`, `envelope`, `pendingKey` |
 
-Ces champs contiennent déjà du chiffré RSA-OAEP — la couche base est ici purement défensive.
+Les clés et enveloppes sont déjà scellées par l'app, en ML-KEM (`pq1`), RSA-OAEP ou sous un secret de l'utilisateur : la
+couche base est ici purement défensive. Exception : `PinRecovery.oprfKey` est une clé du serveur, pas un scellé.
+
+`MessageKeyCertificate` (certificats des clés de messages v5) est public par nature et n'est pas chiffré.
 
 ### Organisation et structure
 
