@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-08 |
+| **Date** | 2026-12-08 — revu le 2026-12-29 (E2EE v5) |
 | **Public** | Administrateurs d'organisation et personnes chargées de la sécurité |
 | **Sources** | Spécification du runtime (`synco_ai_runtime/docs/plan/`, en particulier 00, 03, 10, 12, 14, 15), `docs/donnees-du-runtime.md`, résumés produit de `synco_api/vibe/features/SYNCOAI_*.md` |
 | **Statut** | Décrit la refonte Synco AI telle que spécifiée et livrée. La recette manuelle interne (dépôt `synco_docs`, `docs/_meta/dev/recette-syncoai-refonte.md`) valide ce qui ne peut être vérifié qu'à la main. |
@@ -41,6 +41,16 @@ Appareil (navigateur, mobile, bureau)
                                  ▼
                               worker : un processus isolé par conversation active
 ```
+
+### Clés du runtime et comptes v5
+
+Un runtime à jour a deux jeux de clés : les anciennes (ECDH et ECDSA P-256) et des clés post-quantiques, ML-KEM-1024 pour
+recevoir les délégations et ML-DSA-87 pour signer. Un administrateur certifie les nouvelles clés depuis l'app.
+
+- Un compte **v5** délègue en ML-KEM (`srd2`) et **refuse** un runtime qui n'a pas ses nouvelles clés.
+- Un compte **v4** peut encore déléguer en ECDH à un runtime non mis à jour.
+
+Voir la fiche [15](./15-e2ee-v5-post-quantique.md).
 
 ### 2.1 Les huit mesures obligatoires
 
