@@ -6,7 +6,7 @@ group: Parler
 audience: [membre]
 module: socle
 keywords: [appel, appel privé, appeler, appel vocal, appel vidéo, visio à deux, appel entrant, décrocher, refuser, appel manqué, P2P, pair-à-pair, connexion directe, connexion relayée, code de sécurité, vérifier l'appel, interception]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Appels privés
@@ -43,7 +43,7 @@ même que dans un salon vocal : micro, suppression de bruit, caméra, partage d'
 
 Le panneau **Sécurité de l'appel** explique la connexion et le chiffrement. Pour exclure toute interception :
 
-1. Ouvrez **Vérifier l'appel**.
+1. Cliquez sur **Vérifier le code de sécurité**. Synco affiche un code de 12 chiffres.
 2. Lisez votre code à voix haute à votre correspondant, et demandez-lui de lire le sien.
 3. Saisissez le code qu'il vous lit dans **Code lu par votre interlocuteur :**, puis confirmez.
 
@@ -51,7 +51,16 @@ Si les codes ne correspondent pas, Synco l'indique : **Ce code ne correspond pas
 Ne confirmez que si les deux codes sont réellement identiques. Une fois confirmé, Synco affiche **Code vérifié pour cet
 appel**. **Plus tard** referme le panneau sans vérifier.
 
-La vérification n'est possible qu'une fois l'échange de clés terminé, quelques secondes après le début de l'appel.
+La vérification n'est possible qu'une fois l'échange de clés terminé, quelques secondes après le début de l'appel. Le
+code change à chaque appel : comparez-le de nouveau la fois suivante.
+
+## « L'app de votre correspondant n'est pas à jour »
+
+Ce message du panneau **Sécurité de l'appel** signale que votre correspondant utilise une ancienne version de Synco.
+L'appel reste chiffré, mais avec un ancien échange de clés, qui ne résiste pas à un futur ordinateur quantique. Le code de
+sécurité n'est pas disponible : vous ne pouvez pas exclure une interception.
+
+Évitez les sujets sensibles pendant cet appel et demandez à votre correspondant de mettre Synco à jour.
 
 ## Connexion directe ou relayée ?
 
@@ -63,7 +72,7 @@ Le panneau **Sécurité de l'appel** indique la connexion actuelle :
   web, authentifié par le code de sécurité.
 
 Certains navigateurs ne permettent pas le second chiffrement de Synco : le panneau le signale. Vérifier le code exclut
-alors toute interception.
+alors toute interception. La résistance aux futurs ordinateurs quantiques n'est pas garantie pour un tel appel.
 
 ## Ce que les appels privés ne font pas
 
