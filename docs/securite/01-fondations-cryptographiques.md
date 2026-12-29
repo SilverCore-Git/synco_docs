@@ -185,7 +185,7 @@ Dans `ChatView.vue`, un changement de clé **de chiffrement** bloque l'envoi du 
 
 > Cette mesure vient de la remédiation d'un constat d'audit (« le serveur ne doit pas être une source d'identité de clé faisant autorité »).
 
-**Changement de clés prouvé.** Quand un compte renouvelle ses clés ou passe en v4 ou en v5, son ancienne clé de signature
+**Changement de clés prouvé.** Quand un compte renouvelle ses clés ou passe en v5, son ancienne clé de signature
 signe la nouvelle identité. L'appareil suit cette **chaîne de transitions** depuis la clé qu'il a épinglée. Le serveur
 transmet la chaîne mais ne peut pas la forger. Si elle est valide, la nouvelle clé est épinglée sans alerte, et les
 anciennes clés de signature restent acceptées pour ce qu'elles ont signé avant. Quelqu'un qui aurait volé l'ancienne clé

@@ -79,7 +79,7 @@ Un message en clair est affiché avec la mention **« Non chiffré »**, pour ne
 
 ## 4. Vérification de la clé du correspondant (TOFU)
 
-Avant chaque envoi, `ChatView.vue` compare la clé publique du destinataire à celle mise en cache localement (`checkKeyTrust`, cf. fiche [01](./01-fondations-cryptographiques.md) §3).
+Avant chaque envoi, `ChatView.vue` compare la clé publique du destinataire à celle mise en cache localement (`requireTrustedKey`, cf. fiche [01](./01-fondations-cryptographiques.md) §4).
 
 Si la clé a changé :
 
@@ -88,7 +88,7 @@ Si la clé a changé :
 3. l'empreinte SHA-256 complète est affichée dans un panneau dédié ;
 4. l'utilisateur doit confirmer explicitement avant tout nouvel envoi.
 
-Une exception : un changement **signé par l'ancienne clé** (passage en v4 ou en v5) est accepté sans alerte.
+Une exception : un changement **signé par l'ancienne clé** (renouvellement des clés, passage en v5) est accepté sans alerte.
 
 C'est la défense anti-interception la plus visible du produit.
 
