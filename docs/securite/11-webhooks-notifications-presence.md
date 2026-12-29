@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — revu le 2026-12-29 |
 | **Fichiers clés** | [`src/utils/webhookCrypto.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/webhookCrypto.ts), [`src/utils/webhookSecurity.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/utils/webhookSecurity.ts), [`src/middleware/webhookValidation.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/middleware/webhookValidation.ts), [`src/services/notificationService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/notificationService.ts), [`src/services/apnsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/apnsService.ts), [`src/services/presence.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/presence.ts) |
 | **Modèles Prisma** | `Webhook`, `WebhookMessage`, `WebhookAuditLog`, `Notification`, `NotificationToken` |
 | **Statut** | ❌ **Pas d'E2EE au sens Synco** — chiffrement serveur et intégrité de transport |
@@ -11,7 +11,7 @@
 
 ## 1. Webhooks : une frontière naturelle de l'E2EE
 
-Un webhook permet à un **outil extérieur** (CI, supervision, CRM…) de poster dans un salon Synco. Cet outil ne possède **par définition pas** de clé privée RSA Synco, ni de `ThreadKey`.
+Un webhook permet à un **outil extérieur** (CI, supervision, CRM…) de poster dans un salon Synco. Cet outil ne possède **par définition pas** de clé privée d'un compte Synco, ni de `ThreadKey`.
 
 ➡️ **Un message posté par webhook ne peut pas être E2EE dans le modèle Synco.** Le chiffrement mis en place ici est un chiffrement **de transport entre l'outil externe et `synco_api`**, décrit dans le schéma comme « E2EE » dans les commentaires, ce qui est une inexactitude de vocabulaire à corriger : le serveur déchiffre le contenu (`WebhookMessage.content` est annoté « Contenu déchiffré »).
 
@@ -48,6 +48,10 @@ generateECDHKeyPair()  → courbe prime256v1 (P-256)
                          clé privée   : DER base64
 deriveWebhookAESKeyFromECDH() → secret partagé → HKDF → AES-256-GCM
 ```
+
+> **Pas de version post-quantique.** L'E2EE v5 ne change pas les webhooks : ils restent en ECDH P-256. Leur migration est un
+> projet séparé, car elle demande de modifier aussi les outils externes. Un échange enregistré aujourd'hui pourrait être
+> ouvert par un futur ordinateur quantique.
 
 La clé privée du webhook est elle-même chiffrée au repos par `encryptPrivateKey()` avec `SYNCO_WEBHOOK_MASTER_KEY` (AES-256-GCM).
 
@@ -95,7 +99,7 @@ C'est la correction de l'audit `L2-cle-maitre-webhook-warn-au-lieu-fail`.
 
 `Message.isWebhook = true`, avec `webhookName`, `webhookAvatar`, `webhookCreatorId` et `embeds` (`Json`, **en clair**).
 
-⚠️ Conséquence importante pour la cohérence du modèle : **un salon E2EE qui reçoit des messages de webhook contient des messages que le serveur peut lire**, mêlés à des messages que le serveur ne peut pas lire. Rien dans l'interface ne les distingue de ce point de vue. **Activer un webhook sur un salon dégrade la propriété E2EE de ce salon** pour les messages concernés.
+⚠️ Conséquence importante pour la cohérence du modèle : **un salon E2EE qui reçoit des messages de webhook contient des messages que le serveur peut lire**, mêlés à des messages que le serveur ne peut pas lire. L'app affiche la mention **« Non chiffré »** sur chaque message de webhook. **Activer un webhook sur un salon dégrade la propriété E2EE de ce salon** pour les messages concernés.
 
 ## 6. Notifications push — la bonne décision
 
@@ -114,14 +118,16 @@ if (isMessage) {
 |---|---|
 | Titre | « Nouveau message de \<expéditeur\> » |
 | Corps | « Nouveau message dans \<espace\> » ou « Message privé » |
-| Image | `metadata.senderAvatar`, ou un avatar d'initiales généré par `ui-avatars.com` |
+| Image | `metadata.senderAvatar` |
 
 C'est cohérent avec l'E2EE : le serveur, même s'il le voulait, **ne pourrait pas** envoyer le contenu d'un message de salon (il ne l'a jamais en clair).
 
-### ⚠️ Deux fuites résiduelles vers des tiers
+### ⚠️ Fuite résiduelle vers des tiers
 
-1. **Le nom de l'expéditeur et le nom de l'espace partent en clair** chez Apple/Google. Techniquement inévitable pour une notification utile, mais c'est une fuite de graphe social vers un tiers.
-2. **L'avatar de repli est appelé sur `ui-avatars.com`**, un service tiers, avec **le nom de l'utilisateur dans l'URL**. Ce service reçoit donc les noms des expéditeurs Synco, et voit l'adresse IP des serveurs Apple/Google qui vont chercher l'image. Pour une plateforme se présentant comme souveraine, c'est un point à réexaminer — un générateur d'initiales local ou une image `data:` supprimerait cette dépendance.
+**Le nom de l'expéditeur et le nom de l'espace partent en clair** chez Apple/Google. Techniquement inévitable pour une
+notification utile, mais c'est une fuite de graphe social vers un tiers.
+
+L'avatar de repli ne passe plus par le service tiers `ui-avatars.com`, qui recevait le nom de l'expéditeur.
 
 ### Jetons de notification
 
