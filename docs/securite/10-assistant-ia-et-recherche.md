@@ -33,6 +33,11 @@
 
 ## 2. Le mode `gateway` — l'architecture E2EE complète
 
+> **Section historique.** Depuis novembre 2026, la passerelle est un simple relais vers Ollama, protégé par un ticket court.
+> Elle ne reçoit plus la clé de session, n'appelle plus les outils et ne lit plus les conversations enregistrées. Elle voit
+> toujours en clair ce qui lui est envoyé pour répondre. Les conversations sont chiffrées comme au §3. Le format décrit
+> ci-dessous n'est plus écrit : l'app le lit encore, pour les anciennes conversations.
+
 C'est le mode conçu pour la confidentialité maximale avec une IA utile.
 
 ```
