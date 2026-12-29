@@ -47,6 +47,7 @@ docs/
     presentation.md                 Démarrer — ce qu'est Synco, concepts, modules activables
     compte-et-connexion.md          Démarrer — connexion (via l'API, aucun écran Keycloak), connexion desktop, déconnexion, suppression de compte
     chiffrement-premiere-config.md  Démarrer — PIN, Synco Extension comme coffre, clé de récupération, passage en v4
+    nouveau-chiffrement.md          Démarrer — passer au chiffrement post-quantique (v5) : quand, effets, appareils, nouvelle clé de récupération
     organisations.md                Démarrer — choisir, créer, rejoindre par invitation (/invite/:code), quitter ; Spacebar
     interface.md                    Se repérer — Spacebar, barre des salons, barre des membres, barre du haut, onglets, menu contextuel, raccourcis
     accueil-organisation.md         Se repérer — cartes : notifications, tâches, prochains événements, espaces actifs, heures à venir
@@ -102,8 +103,8 @@ docs/
     sav-moderateurs                                                           SAV
     administration-instance                                                   Instance
 
-  ── SÉCURITÉ (rapport du 28/09/2026, conservé ; relu en étape 6) ──
-  securite/      README + chapitres 01 à 13, runtime-synco-ai
+  ── SÉCURITÉ (rapport du 28/09/2026, conservé ; relu en étape 6 ; revu le 29/12/2026 pour l'E2EE v5) ──
+  securite/      README + chapitres 01 à 13, runtime-synco-ai (14), 15-e2ee-v5-post-quantique
 
   _meta/         plan.md, conventions.md, dev/ (android-dev.md, recette-syncoai-refonte.md)
 ```
