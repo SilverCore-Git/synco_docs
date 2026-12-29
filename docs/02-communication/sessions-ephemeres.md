@@ -6,7 +6,7 @@ group: Écrire
 audience: [membre]
 module: socle
 keywords: [session éphémère, discussion éphémère, éphémère, sans trace, sans historique, P2P, pair-à-pair, connexion directe, conversation secrète, fichier en direct, code de vérification, connexion relayée]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Sessions éphémères
@@ -47,8 +47,9 @@ Pour un fichier, utilisez **Partager un fichier (chiffré, P2P)** ou déposez-le
 
 ## Comment la session est-elle protégée ?
 
-À l'ouverture, vos deux appareils génèrent chacun des clés jetables, propres à cette session. Chaque message et chaque
-fichier est chiffré pour votre correspondant seul ; sa clé privée ne quitte jamais son appareil.
+À l'ouverture, vos deux appareils établissent une clé jetable, propre à cette session et conçue pour résister aux futurs
+ordinateurs quantiques. Vos messages, vos fichiers et leurs noms sont chiffrés avec elle. Elle ne quitte jamais vos
+appareils et disparaît à la fin.
 
 L'en-tête de la session indique le type de connexion :
 
@@ -62,6 +63,12 @@ Le lien **en savoir plus** ouvre l'explication détaillée.
 
 La session affiche un **Code de vérification**. Lisez-le à voix haute avec votre correspondant, par un autre moyen
 (appel, en personne) : s'il est identique des deux côtés, personne, pas même le serveur, ne s'est interposé entre vous.
+
+### Votre correspondant a une ancienne version de Synco
+
+Le bouclier devient jaune et indique **Protection réduite : l'app de votre correspondant n'est pas à jour**. La session
+reste chiffrée, mais avec un ancien échange de clés, qui ne résiste pas à un futur ordinateur quantique, et sans code de
+vérification. Évitez les sujets sensibles et demandez à votre correspondant de mettre Synco à jour.
 
 ## Fermer la session
 
