@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
-| **Fichiers clés** | [`synco_app/src/composables/useSecurePeer.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useSecurePeer.ts), [`synco_app/src/assets/utils/peerConfig.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/peerConfig.ts), [`synco_app/src/components/peer/CallOverlay.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/components/peer/CallOverlay.vue) |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (échange de clés `kx2`, E2EE v5) |
+| **Fichiers clés** | [`synco_app/src/composables/useSecurePeer.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/composables/useSecurePeer.ts), [`callKeyAgreement.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/callKeyAgreement.ts), [`kx2.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/kx2.ts), [`frameCrypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/frameCrypto.ts), [`synco_app/src/assets/utils/peerConfig.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/peerConfig.ts), [`synco_app/src/components/peer/CallOverlay.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/components/peer/CallOverlay.vue) |
 | **Infrastructure** | Serveur de signalisation PeerJS (auto-hébergé), STUN Google |
-| **Statut** | ✅ **E2EE, double couche** — rien n'est stocké, rien ne transite par `synco_api` |
+| **Statut** | ✅ **E2EE, double couche** quand le navigateur permet le surchiffrement — le média n'est pas stocké et ne passe pas par `synco_api` |
 
 ---
 
@@ -42,106 +42,106 @@ C'est un arbitrage confidentialité > disponibilité. Il doit être connu du sup
 | Couche | Mécanisme | Qui la fournit | Portée |
 |---|---|---|---|
 | 1 | **DTLS-SRTP** | WebRTC, automatique, non désactivable | Chiffre le transport entre les deux pairs |
-| 2 | **Surchiffrement AES-GCM par trame** | Synco, via Insertable Streams | Chiffre le contenu *à l'intérieur* de SRTP |
-| 3 | **Canal de contrôle chiffré** | Canal `secure-control` | Signalisation de renégociation, raccrochage |
+| 2 | **Surchiffrement AES-GCM par trame** | Synco | Chiffre l'audio et la vidéo *à l'intérieur* de SRTP, avec une clé ML-KEM-1024 |
+| 3 | **Canal de contrôle** | Canal `secure-control` | Échange de clés, renégociation, raccrochage. Protégé par DTLS seulement |
 
-La couche 2 est celle qui fait la valeur ajoutée : même un pair intermédiaire ou un middlebox capable de terminer DTLS ne verrait que des trames AES-GCM opaques.
+La couche 2 fait la valeur ajoutée : un intermédiaire capable de terminer DTLS ne verrait que des trames AES-GCM. C'est
+aussi elle, et elle seule, qui garantit la résistance à un ordinateur quantique. Certains navigateurs utilisent ML-KEM
+dans DTLS, mais pas tous, et l'app ne peut pas le vérifier.
 
-## 4. Accord de clé : ECDH P-256 → HKDF → AES-GCM
+## 4. Accord de clé : ML-KEM-1024 éphémère (kx2)
 
-Une **paire ECDH éphémère** est générée à l'initialisation du `Peer` (`initPeer`), indépendante de l'identité RSA à long terme de l'utilisateur.
+L'appelant tire une **paire ML-KEM-1024 neuve à chaque appel**, sans lien avec l'identité du compte. L'échange se fait en
+trois messages sur `secure-control` :
 
 ```
-1. callId = 16 octets de crypto.getRandomValues, en hexadécimal  (generateCallId)
-2. Échange des clés publiques ECDH via le canal de données 'secure-control'
-3. sharedBits = ECDH(maClePriveeEphemere, clePubliquePairEphemere)   → 256 bits
-4. hkdfBase   = importKey(sharedBits, 'HKDF')
-5. sessionKey = HKDF-SHA256(
-        ikm  = hkdfBase,
-        salt = SHA-256(callId),
-        info = "SilverTeams-Call-E2EE-Key"
-   ) → AES-GCM 256
+1. appelant → appelé   KX2_OFFER    clé publique ML-KEM ; engagement sur un aléa nI
+2. appelé → appelant   KX2_ANSWER   chiffré ML-KEM ; aléa nR ; confirmation de clé
+3. appelant → appelé   KX2_FINISH   nI révélé ; confirmation de clé
+
+clé de session = HKDF-SHA256(secret ML-KEM, lié à tout l'échange)   → AES-GCM 256
 ```
 
-Le sel dérive du `callId`, déjà validé identique des deux côtés : il est donc **unique par appel** et connu des deux pairs **sans aller-retour supplémentaire**.
-
-> Le code documente pourquoi le chaînage se fait en trois étapes explicites : `deriveKey()` ne peut pas enchaîner ECDH → HKDF en un appel, son troisième paramètre décrivant l'algorithme de la clé *finale*, pas une seconde dérivation.
+- **L'engagement** interdit à un intermédiaire de chercher deux codes de vérification identiques : il est lié à ses
+  valeurs avant de connaître celles d'en face.
+- **La confirmation de clé** est nécessaire parce qu'un chiffré ML-KEM altéré ne lève pas d'erreur : il donne une autre
+  clé. « Chiffré » n'est affiché qu'après cette confirmation.
 
 ### Confidentialité persistante (forward secrecy)
 
-Les clés ECDH sont **éphémères, régénérées à chaque `initPeer()`** (donc à chaque session applicative). La compromission ultérieure de la clé RSA à long terme d'un utilisateur **ne permet pas** de déchiffrer un appel passé — d'autant qu'aucun flux n'est enregistré.
+La graine de la paire est effacée dès que la clé de session est établie. La compromission ultérieure des clés d'un compte
+**ne permet pas** de déchiffrer un appel passé.
 
-C'est le seul module de Synco offrant une véritable forward secrecy.
+### Face à une app ancienne
+
+Une app antérieure à cet échange demande l'ancien accord **ECDH P-256**. L'app à jour lui répond, l'affiche (« L'app de
+votre correspondant n'est pas à jour ») et désactive la vérification du code. Elle ne propose jamais cet ancien échange
+d'elle-même et le refuse dès qu'un message `kx2` a été reçu. Un intermédiaire peut donc provoquer ce repli, mais pas sans
+que l'avertissement s'affiche.
 
 ## 5. Protections du protocole de poignée de main
 
 | Attaque | Défense |
 |---|---|
-| **Rejeu** | Horodatage obligatoire, fenêtre de **30 secondes**. Un message sans `timestamp` est rejeté (pas seulement « le contrôle est sauté ») |
-| **Confusion de session / détournement** | `callId` obligatoire et comparé à celui de la session courante. Non-concordance = rejet |
-| **Blocage de la négociation** | Délai de garde de **10 secondes** (`KEY_EXCHANGE_TIMEOUT`) : au-delà, le statut passe à `encrypted: false, fingerprint: 'TIMEOUT'` |
-| **Trame envoyée avant la clé** | `if (!session.e2eeKey) return;` — la trame est **abandonnée**, jamais transmise en clair |
+| **Rejeu** | Horodatage obligatoire, fenêtre de **30 secondes**. Chaque message de l'échange n'est accepté qu'une fois |
+| **Confusion de session / détournement** | `callId` obligatoire et comparé à celui de la session courante ; il entre aussi dans la dérivation |
+| **Intermédiaire** | Engagement préalable et code de vérification (§7) |
+| **Chiffré altéré** | Confirmation de clé dans les deux sens |
+| **Blocage de la négociation** | Délai de garde de **10 secondes** (`KEY_EXCHANGE_TIMEOUT`). L'appel n'est alors pas chiffré par Synco, le son et la vidéo ne sont pas transmis, et le panneau de sécurité le dit |
+| **Trame envoyée avant la clé** | La trame est **abandonnée**, jamais transmise en clair |
 
-Le dernier point est important : le pipeline **préfère perdre des trames plutôt que d'en émettre une non chiffrée**. C'est un choix « fail-closed » correct.
+Le dernier point est important : le pipeline **préfère perdre des trames plutôt que d'en émettre une non chiffrée**. Il ne
+vaut que si le surchiffrement est disponible (§6).
 
 ## 6. Surchiffrement par trame — Insertable Streams
 
-```ts
-// Émission
-const iv = crypto.getRandomValues(new Uint8Array(12));
-const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, session.e2eeKey, data);
-chunk.data = [iv ‖ ciphertext].buffer;
-
-// Réception
-const iv = payload.slice(0, 12);
-const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, session.e2eeKey, payload.slice(12));
+```
+audio : IV (12 octets) ‖ AES-GCM(clé de session, trame)
+vidéo : en-tête VP8 ‖ IV (12 octets) ‖ AES-GCM(clé de session, reste ; en-tête authentifié)
 ```
 
-Chaque trame encodée porte **son propre IV de 96 bits** — pas de réutilisation d'IV possible.
+Chaque trame a son propre IV aléatoire. Deux API du navigateur permettent ce traitement : `createEncodedStreams` (Chrome)
+et `RTCRtpScriptTransform` (Firefox, Safari), avec le même format de trame.
 
-Activé par `encodedInsertableStreams: true` dans `PEER_CONFIG`, et par le drapeau `_e2eeSetup` posé sur chaque sender/receiver pour ne jamais brancher le transform deux fois (une renégociation rappelle `setupMediaEncryption`).
+La caméra et le partage d'écran, ajoutés en cours d'appel, sont surchiffrés aussi. L'en-tête VP8 (10 octets pour une image
+clé, 3 sinon) reste lisible, car le navigateur qui reçoit en a besoin : il révèle le type et les dimensions de l'image,
+et il est authentifié. Avec une app ancienne en face, la vidéo n'est protégée que par DTLS-SRTP.
 
 ### ⚠️ Dégradation si l'API n'est pas supportée
 
-```ts
-if (!('createEncodedStreams' in RTCRtpSender.prototype)) {
-    console.warn('[SECURE-PEER] Insertable Streams API non supportée. Le flux média ne sera pas doublement chiffré.');
-    return;
-}
-```
+Si le navigateur n'offre aucune des deux API, l'appel n'a que la protection DTLS-SRTP. Le panneau **Sécurité de l'appel**
+le dit : « Votre navigateur ne permet pas le second chiffrement de Synco ». Le code de vérification reste utile, car il
+couvre les empreintes DTLS.
 
-Sur un navigateur sans Insertable Streams (**Safari et Firefox notamment**, à la date de ce rapport), le surchiffrement est **silencieusement désactivé**. L'appel reste protégé par DTLS-SRTP, mais perd la couche 2.
-
-➡️ **Aucun avertissement n'est remonté à l'utilisateur** — seulement un `console.warn`. C'est une divergence entre la promesse affichée (« chiffré de bout en bout ») et la protection réellement en place selon le navigateur.
+> Essais réels au 2026-12-29 : Chrome, Firefox, Chrome sur Android (émulateur) et l'app de bureau Linux. Safari, iOS,
+> macOS et Windows n'ont pas été essayés.
 
 ## 7. Empreinte de vérification (SAS)
 
-```ts
-generateFingerprint(sessionKey, callId)
-  = SHA-256(callId ‖ octets bruts de la clé de session)
-       → 16 premiers caractères hexadécimaux, en majuscules
-```
+Le code compte **12 chiffres**. Il dépend de tout l'échange de clés et des **empreintes DTLS** des deux côtés. Les deux
+correspondants le lisent **de vive voix** : identique des deux côtés, personne ne s'est interposé, ni sur l'échange de
+clés, ni sur DTLS. Grâce à l'engagement (§4), un intermédiaire n'a qu'un essai, avec une chance sur 10¹².
 
-Affichée dans `CallOverlay.vue`. Les deux correspondants peuvent la comparer **de vive voix** : identique des deux côtés = pas d'intercepteur.
+`SecurityStatus` porte notamment :
+- `encrypted` — la clé partagée est établie et confirmée ;
+- `authenticated` — l'utilisateur a **manuellement confirmé** le code ;
+- `mediaE2EE` — les trames sont surchiffrées ;
+- `legacy` — app ancienne en face : pas de code, vérification impossible.
 
-`SecurityStatus` porte trois états :
-- `encrypted` — la clé partagée est établie ;
-- `authenticated` — l'utilisateur a **manuellement confirmé** l'empreinte ;
-- `fingerprint` — la chaîne à comparer (ou `'TIMEOUT'`).
-
-`authenticated` reste à `false` tant que personne n'a vérifié : l'interface distingue donc « chiffré » de « chiffré **et** authentifié ».
+`authenticated` reste à `false` tant que personne n'a vérifié. **Un appel non vérifié n'est pas protégé contre un serveur
+de signalisation malveillant** : la clé de l'appel n'est pas signée par l'identité du compte.
 
 ## 8. Renégociation manuelle
 
 PeerJS ne réagit jamais à l'événement `negotiationneeded` (son négociateur interne ne l'écoute pas). Une piste vidéo ajoutée en cours d'appel (activation de la caméra, partage d'écran) ne serait donc jamais réellement négociée.
 
-Synco renégocie lui-même via les messages `RENEGOTIATE_OFFER` / `RENEGOTIATE_ANSWER` **sur le canal `secure-control` déjà chiffré et authentifié** — la nouvelle offre SDP ne repasse pas par le serveur de signalisation.
+Synco renégocie lui-même via les messages `RENEGOTIATE_OFFER` / `RENEGOTIATE_ANSWER` **sur le canal `secure-control`**, protégé par DTLS — la nouvelle offre SDP ne repasse pas par le serveur de signalisation. Ces messages ne sont pas rechiffrés avec la clé de session. Leur authenticité est donc celle de DTLS, que le code du §7 permet de vérifier.
 
 ## 9. Fin d'appel et anti-blocage
 
 | Situation | Mécanisme |
 |---|---|
-| Raccrochage d'un appel établi | Message `HANGUP` sur le canal sécurisé |
+| Raccrochage d'un appel établi | Message `HANGUP` sur `secure-control` |
 | Annulation **avant** décrochage | Événement socket `call:cancelled` (PeerJS ne relaie rien dans ce cas) |
 | Personne ne décroche | `CALL_RING_TIMEOUT` = 30 s, puis abandon automatique et notification « appel manqué » |
 | Blip réseau | `peerReconnector` reprogramme une reconnexion (PeerJS ne se reconnecte pas seul) |
@@ -158,7 +158,7 @@ Bien que le média soit entièrement E2EE et jamais stocké :
 | Adresses IP des deux pairs | ✅ **Oui** (serveur de signalisation + candidats ICE) |
 | Existence d'une piste vidéo | ⚠️ Partiellement (SDP échangé lors de la négociation initiale) |
 
-Le serveur de signalisation PeerJS voit la **négociation SDP/ICE initiale en clair** — donc les adresses IP publiques et locales des deux participants. Seules les **renégociations ultérieures** passent par le canal chiffré.
+Le serveur de signalisation PeerJS voit la **négociation SDP/ICE initiale en clair** — donc les adresses IP publiques et locales des deux participants. Seules les **renégociations ultérieures** passent par `secure-control`.
 
 ## 11. Aucune persistance
 
