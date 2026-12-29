@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-09-28 — revu le 2026-12-29 (E2EE v5) |
-| **Fichiers clés** | [`synco_app/src/services/AIService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.ts), [`synco_app/src/services/AiSessionKeyService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AiSessionKeyService.ts), [`synco_app/src/services/SearchSyncService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/SearchSyncService.ts), [`src/routes/aiSessionKey.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionKey.ts), [`src/services/aiChatSessionsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.ts), [`Synco_AI_Gateway/src/crypto.rs`](https://github.com/SilverCore-Git/Synco_AI_Gateway/blob/main/src/crypto.rs) |
+| **Fichiers clés** | [`synco_app/src/services/AIService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.ts), [`synco_app/src/services/AiSessionKeyService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AiSessionKeyService.ts), [`synco_app/src/services/SearchSyncService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/SearchSyncService.ts), [`src/routes/aiSessionKey.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionKey.ts), [`src/services/aiChatSessionsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.ts) |
 | **Modèles Prisma** | `AiChatSession`, `AiSessionKey`, `EncryptedSearchIndex` |
 | **Statut** | ⚠️ **Variable selon le fournisseur d'IA choisi** |
 
@@ -19,7 +19,7 @@
 | Fournisseur | Où tourne l'inférence | Contenu visible par `synco_api` | Contenu visible par un tiers | E2EE en base |
 |---|---|---|---|---|
 | **`local`** | Dans le navigateur (WebLLM) | ❌ Non | ❌ Non | ✅ Oui (scellée pour soi-même) |
-| **`gateway`** | Votre Ollama, via la passerelle Rust auto-hébergée | ❌ **Non** | ❌ Non (si vous hébergez la passerelle) | ✅ Oui (`gcm1:` sous `AiSessionKey`) |
+| **`gateway`** | Votre Ollama, via la passerelle Rust auto-hébergée | ❌ **Non** | ❌ Non (si vous hébergez la passerelle) | ✅ Oui (comme au §3 ; avant novembre 2026, `gcm1:` sous `AiSessionKey`) |
 | **`custom`** | Endpoint compatible OpenAI de votre choix | ❌ Non (boucle client) | ⚠️ Oui — l'endpoint configuré | ✅ Oui (scellée pour soi-même) |
 | **`openai`** | OpenAI | ✅ **Oui** | ✅ **Oui** (OpenAI) | ❌ **Non** |
 | **`mistral`** | Mistral AI | ✅ **Oui** | ✅ **Oui** (Mistral) | ❌ **Non** |
