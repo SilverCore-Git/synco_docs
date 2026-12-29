@@ -6,7 +6,7 @@ group: Démarrer
 audience: [membre]
 module: socle
 keywords: [prise en main, démarrer, débuter, commencer, premiers pas, guide, sommaire]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Prise en main
@@ -20,6 +20,7 @@ Cette partie couvre ce que tout membre utilise, quels que soient les modules act
   se déconnecter, supprimer son compte.
 - [Activer le chiffrement et ouvrir ses messages](./chiffrement-premiere-config.md) : verrou de l'appareil, clé de
   récupération, nouvel appareil, accès de secours.
+- [Passer au nouveau chiffrement](./nouveau-chiffrement.md) : la mise à jour des clés, vos autres appareils, l'échéance.
 - [Organisations](./organisations.md) : choisir, créer et rejoindre une organisation.
 
 ## Se repérer

@@ -6,7 +6,7 @@ group: Mon compte
 audience: [membre]
 module: socle
 keywords: [appareils, sécurité, déconnecter un appareil, ajouter un appareil, verrou, passkey, Synco Extension, code PIN local, clé de récupération, code PIN de récupération, renouveler mes clés, appareil perdu, vol, empreinte, clé de sécurité modifiée, vérifier une clé]
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Appareils et sécurité
@@ -117,6 +117,9 @@ perdu était déverrouillé : il ne pourra plus lire ce qu'on vous enverra ensui
 Si vous avez un code PIN de récupération, Synco vous demande de le saisir pour qu'il reste valable avec les nouvelles
 clés. Sinon, choisissez **Ne pas le garder**.
 
+Si la ligne s'appelle **Mettre à jour mon chiffrement**, une nouvelle version du chiffrement est proposée à votre compte.
+Cliquez sur **Migrer** : voir [Passer au nouveau chiffrement](./nouveau-chiffrement.md).
+
 ## Vérifier l'empreinte de sa clé
 
 **Paramètres › Sécurité** affiche aussi la **Preuve de chiffrement : empreinte de ma clé publique**. Un correspondant
@@ -143,6 +146,8 @@ le code reçu par e-mail.
 ## Voir aussi
 
 - [Activer le chiffrement et ouvrir ses messages](./chiffrement-premiere-config.md)
+- [Passer au nouveau chiffrement](./nouveau-chiffrement.md)
 - [Compte et connexion](./compte-et-connexion.md)
 - [Sécurité : chiffrement multi-appareil](../securite/13-e2ee-v4-multi-appareil.md)
+- [Sécurité : chiffrement post-quantique](../securite/15-e2ee-v5-post-quantique.md)
 - [Sécurité : périmètre et limites](../securite/12-perimetre-limites-modele-de-menace.md)

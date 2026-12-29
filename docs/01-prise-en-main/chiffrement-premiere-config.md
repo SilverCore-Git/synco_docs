@@ -6,7 +6,7 @@ group: Démarrer
 audience: [membre]
 module: socle
 keywords: [chiffrement, E2EE, bout en bout, PIN, code PIN, clé de récupération, passkey, empreinte, Synco Extension, coffre, QR code, nouvel appareil, déverrouiller, ouvrir mes messages, v4, multi-appareil, repartir de zéro]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Activer le chiffrement et ouvrir ses messages
@@ -124,8 +124,13 @@ propose **Nouveau : chiffrement multi-appareil** : vos messages sur tous vos app
 > **Attention :** après la mise à niveau, les anciennes versions de l'application ne pourront plus ouvrir ce compte.
 > Mettez à jour Synco sur tous vos appareils.
 
+Les comptes déjà multi-appareil reçoivent, eux, une autre proposition : voir
+[Passer au nouveau chiffrement](./nouveau-chiffrement.md).
+
 ## Voir aussi
 
+- [Passer au nouveau chiffrement](./nouveau-chiffrement.md)
 - [Appareils et sécurité](./appareils-et-securite.md)
 - [Compte et connexion](./compte-et-connexion.md)
 - [Sécurité : chiffrement multi-appareil](../securite/13-e2ee-v4-multi-appareil.md)
+- [Sécurité : chiffrement post-quantique](../securite/15-e2ee-v5-post-quantique.md)
