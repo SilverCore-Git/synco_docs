@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 |
+| **Date** | 2026-09-28 — revu le 2026-12-29 (E2EE v5) |
 | **Fichiers clés** | [`synco_app/src/views/OrgSpace/views/ChatView.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/views/OrgSpace/views/ChatView.vue), [`synco_app/src/assets/utils/dmCrypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/dmCrypto.ts), [`src/routes/dmKeys.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/dmKeys.ts), [`src/websocket/routes/dm.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/websocket/routes/dm.ts) |
 | **Modèles Prisma** | `DMMessage`, `DMConversationKey`, `DMMessageReaction` |
 | **Statut** | ✅ **E2EE** sur le corps des messages et les pièces jointes |
@@ -11,16 +11,19 @@
 
 ## 1. Deux mécanismes distincts dans le même module
 
-Les messages privés utilisent **deux systèmes de clés différents**, ce qui est contre-intuitif mais délibéré :
+Les messages privés utilisent deux systèmes de clés. Le premier dépend de la version du compte qui envoie :
 
-| Contenu | Mécanisme | Clé |
+| Contenu | Compte v4 ou antérieur | Compte v5 |
 |---|---|---|
-| **Corps du message** | Enveloppe hybride **par message** | Clé AES jetable, scellée RSA à chaque envoi |
-| **Pièces jointes** | Clé de conversation **persistante** | `DMConversationKey` (AES-256, versionnée) |
+| **Corps du message** | Une clé AES jetable **par message** (`d2`, `d3` pour un texte de l'IA) | **Clé de conversation** (`d4`, `d5` pour un texte de l'IA) |
+| **Pièces jointes** | Clé de conversation `DMConversationKey` | Clé de conversation `DMConversationKey` |
 
-Le premier donne une granularité maximale (chaque message a sa propre clé) ; le second évite de re-négocier une clé de chiffrement de fichier à chaque envoi.
+La v5 abandonne la clé par message : deux scellés ML-KEM de plus de 2 000 caractères par message auraient été trop
+lourds. La clé de conversation est versionnée, et chaque message cite sa version.
 
 ## 2. Corps du message — enveloppe hybride par message
+
+Cette section décrit les messages `d2` et `d3`. Ils restent lisibles, y compris par un compte passé en v5.
 
 `encryptForPeer()` ([`crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts)) :
 
@@ -41,33 +44,38 @@ const keyToUse = (msg.senderId === user.value?.id)
     : msg.encryptedAesKey;        // je suis le destinataire
 ```
 
+Le message est aussi signé par la clé ECDSA P-256 de l'expéditeur.
+
+### Messages d'un compte v5
+
+Le texte est chiffré en AES-256-GCM avec la clé de conversation, puis signé en ML-DSA-44 par l'appareil. La signature
+couvre l'expéditeur, le destinataire, l'identifiant du message et sa révision. Un message dont la signature ne se vérifie
+pas n'est pas affiché. Détail : fiche [15](./15-e2ee-v5-post-quantique.md).
+
+> Tant que le correspondant n'a pas migré, sa copie de la clé de conversation est scellée en **RSA**. La conversation
+> entière n'est alors pas mieux protégée qu'en v4 contre un ordinateur quantique.
+
 ### Correspondance des champs en base
 
 | Champ `DMMessage` | Contenu réel |
 |---|---|
 | `content` | ciphertext AES-GCM, base64 |
 | `nonce` | ⚠️ **l'IV AES-GCM** (contrairement aux messages de salon, où l'IV est dans `iv`) |
-| `encryptedAesKey` | clé AES scellée pour le destinataire |
-| `selfEncryptedAesKey` | clé AES scellée pour l'expéditeur |
+| `encryptedAesKey` | clé AES scellée pour le destinataire (vide en v5) |
+| `selfEncryptedAesKey` | clé AES scellée pour l'expéditeur (vide en v5) |
 | `isE2EE` | drapeau booléen |
 
 > Incohérence de nommage entre `Message` (IV dans `iv`, `nonce` inutilisé) et `DMMessage` (IV dans `nonce`, pas de champ `iv`). Sans impact sur la sécurité, mais piège lors de toute reprise du code.
 
 ## 3. ⚠️ Le drapeau `isE2EE` et le repli en clair
 
-Contrairement aux salons, où l'envoi est **bloqué** sans clé, les DM portent un booléen `isE2EE` et le client applique :
+Un `DMMessage` avec `isE2EE = false` transporte du **texte en clair**, protégé uniquement par la couche de chiffrement en
+base. Il s'agit de messages antérieurs à l'E2EE.
 
-```ts
-if (!msg.isE2EE || !keyToUse || !msg.nonce) {
-    return { ...msg, content: msg.content };   // affiché tel quel, en clair
-}
-```
+**L'app n'envoie plus de message en clair.** Si le compte est verrouillé, si le correspondant n'a pas de clé ou si le
+chiffrement échoue, l'envoi est refusé.
 
-Un `DMMessage` avec `isE2EE = false` transporte donc du **texte en clair**, protégé uniquement par la couche de chiffrement en base.
-
-Dans le chemin nominal actuel, `useEncryption` est vrai dès que la clé publique du destinataire et la clé privée locale sont disponibles, et un échec de chiffrement **annule l'envoi** (`toast "Erreur lors du chiffrement"`, message retiré) plutôt que d'envoyer en clair. Le repli concerne donc essentiellement les **messages historiques** antérieurs à l'E2EE et les correspondants n'ayant jamais initialisé leur paire de clés.
-
-➡️ Le code n'affiche **aucun indicateur visuel** distinguant un DM E2EE d'un DM en clair dans le fil. C'est une amélioration à considérer.
+Un message en clair est affiché avec la mention **« Non chiffré »**, pour ne pas être confondu avec un message protégé.
 
 ## 4. Vérification de la clé du correspondant (TOFU)
 
@@ -77,8 +85,10 @@ Si la clé a changé :
 
 1. l'envoi est **interrompu** ;
 2. le texte est restitué dans la zone de saisie (rien n'est perdu) ;
-3. l'empreinte SHA-256 tronquée est affichée dans un panneau dédié ;
+3. l'empreinte SHA-256 complète est affichée dans un panneau dédié ;
 4. l'utilisateur doit confirmer explicitement avant tout nouvel envoi.
+
+Une exception : un changement **signé par l'ancienne clé** (passage en v4 ou en v5) est accepté sans alerte.
 
 C'est la défense anti-interception la plus visible du produit.
 
@@ -88,10 +98,10 @@ C'est la défense anti-interception la plus visible du produit.
 
 ```
 GET /api/dm/:peerId/key
-  ├─ 200 → { encryptedKey, version } → RSA-OAEP → CryptoKey AES-GCM (mise en cache)
+  ├─ 200 → { encryptedKey, version } → pq1 ou RSA-OAEP → CryptoKey AES-GCM (mise en cache)
   └─ 404 → aucune clé encore : le client en génère une (v1),
            la scelle pour lui-même ET pour le correspondant,
-           puis POST /api/dm/:peerId/key { encryptedKeyForMe, encryptedKeyForPeer }
+           signe l'enveloppe, puis POST /api/dm/:peerId/key { encryptedKeyForMe, encryptedKeyForPeer, … }
 ```
 
 Particularités :
@@ -134,10 +144,18 @@ Une invitation vocale est donc **entièrement lisible par le serveur** (il sait 
 | Taille / type MIME des fichiers | ✅ **Oui** | ❌ Non |
 | Références/mentions extraites | ✅ **Oui** | partiellement |
 
-## 8. Absence de rotation
+## 8. Rotation
 
-`DMConversationKey` possède un champ `version` et une contrainte `@@unique([userOneId, userTwoId, ownerId, version])`, mais **aucun code ne produit jamais de version > 1**. Il n'existe pas de route de rotation, ni de déclencheur de rotation.
+La clé de conversation est renouvelée **une fois les deux participants passés en v5**, quand la migration est ouverte.
+Le serveur la signale à l'app, qui tire la nouvelle clé, la scelle en ML-KEM pour les deux et la signe
+(`POST /api/dm/:peerId/key/rotate`). La clé précédente est chiffrée sous la nouvelle (maillon `skc1`) : les anciens
+fichiers et messages restent lisibles.
 
-Conséquence : une clé de conversation DM, une fois établie, est **permanente**. Si elle fuite un jour, tout l'historique **et tout l'avenir** des pièces jointes de cette conversation sont compromis. Pas de confidentialité persistante (*forward secrecy*) — voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
+**Limites :**
 
-Les corps de messages, eux, bénéficient d'une clé jetable par message : la compromission d'une clé de message n'expose que ce message. En revanche, la compromission de la **clé privée RSA** de l'utilisateur ouvre rétroactivement tout son historique.
+- Il n'y a pas d'autre déclencheur. Entre deux comptes v4, la clé de conversation est permanente.
+- Pas de confidentialité persistante (*forward secrecy*) : une clé de conversation qui fuit ouvre tout ce qu'elle a
+  protégé, et les versions précédentes par les maillons — voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
+- Pour les messages `d2` et `d3`, la fuite d'une clé de message n'expose que ce message. En v5, elle expose les messages de
+  la conversation sous cette version. C'est le prix du passage à la clé de conversation.
+- La compromission des **clés privées d'un compte** ouvre rétroactivement tout son historique, dans les deux cas.
