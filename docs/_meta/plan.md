@@ -46,6 +46,7 @@ docs/
     index.md
     presentation.md                 Démarrer — ce qu'est Synco, concepts, modules activables
     compte-et-connexion.md          Démarrer — connexion (via l'API, aucun écran Keycloak), connexion desktop, déconnexion, suppression de compte
+    comprendre-le-chiffrement.md    Démarrer — le chiffrement en schémas : message, clé de salon, départ d'un membre, accès aux clés, ce que Synco voit
     chiffrement-premiere-config.md  Démarrer — PIN, Synco Extension comme coffre, clé de récupération, passage en v4
     nouveau-chiffrement.md          Démarrer — passer au chiffrement post-quantique (v5) : quand, effets, appareils, nouvelle clé de récupération
     organisations.md                Démarrer — choisir, créer, rejoindre par invitation (/invite/:code), quitter ; Spacebar

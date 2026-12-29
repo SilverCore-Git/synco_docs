@@ -20,6 +20,7 @@ Cette partie couvre ce que tout membre utilise, quels que soient les modules act
   se déconnecter, supprimer son compte.
 - [Activer le chiffrement et ouvrir ses messages](./chiffrement-premiere-config.md) : verrou de l'appareil, clé de
   récupération, nouvel appareil, accès de secours.
+- [Comprendre le chiffrement de bout en bout](./comprendre-le-chiffrement.md) : qui peut lire quoi, expliqué en schémas.
 - [Passer au nouveau chiffrement](./nouveau-chiffrement.md) : la mise à jour des clés, vos autres appareils, l'échéance.
 - [Organisations](./organisations.md) : choisir, créer et rejoindre une organisation.
 
