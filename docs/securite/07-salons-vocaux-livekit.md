@@ -17,7 +17,7 @@ Ce serveur est donc, par construction, **sur le chemin du média** — d'où la 
 
 ## 2. La clé E2EE = la `ThreadKey` du salon
 
-C'est l'élégance de la conception : **aucun nouveau secret n'est introduit**. La clé de chiffrement média du salon vocal est **exactement la même clé AES-256** qui chiffre déjà les messages texte de ce Thread.
+C'est l'élégance de la conception : **aucun nouveau secret n'est introduit**. La clé de chiffrement média du salon vocal est **dérivée de la clé AES-256** qui chiffre déjà les messages texte de ce Thread.
 
 ```
 GET /api/livekit/token?threadId=…

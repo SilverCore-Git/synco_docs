@@ -163,7 +163,7 @@ Contrairement à la migration PIN `legacy → v3` (§2.5, qui refuse un compte d
 
 Le maillon faible théorique de tout E2EE avec annuaire de clés centralisé : le serveur distribue les clés publiques, donc un serveur malveillant peut substituer la sienne et monter une attaque de l'intercepteur.
 
-Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasins cloisonnés et indépendants** — un changement sur l'un n'affecte jamais l'autre :
+Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasins cloisonnés et indépendants** — un changement sur l'un n'affecte pas l'autre, sauf changement de clés prouvé (voir plus bas) :
 
 | | Clé de **chiffrement** (RSA ou ML-KEM) | Clé de **signature** (EC ou ML-DSA) |
 |---|---|---|
