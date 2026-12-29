@@ -8,6 +8,10 @@
 
 ---
 
+> **Cette fiche décrit la v4.** L'architecture par appareils reste celle de la v5, mais ses algorithmes changent : les
+> mentions de RSA, ECDSA et ECDH ne valent que pour un compte resté en v4. L'état actuel est dans
+> [15 — E2EE v5, chiffrement post-quantique](./15-e2ee-v5-post-quantique.md).
+
 ## 1. Idée directrice
 
 Un PIN de 4 chiffres ne peut pas être la seule protection d'un secret que le serveur peut tester hors ligne : 13 bits d'entropie, aucune fonction de dérivation n'y change quoi que ce soit.
