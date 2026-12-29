@@ -6,7 +6,7 @@ group: Aide
 audience: [membre]
 module: socle
 keywords: [dépannage, problème, erreur, bug, connexion perdue, hors ligne, reconnexion, serveur injoignable, trop de requêtes, limite de débit, version trop ancienne, mettre à jour, banni, bannissement, compte banni, organisation bannie, module désactivé, messages illisibles, ne marche pas]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Dépannage
@@ -44,6 +44,15 @@ Ce bandeau signale que votre version de Synco est trop ancienne pour afficher ce
 ils apparaissent en texte simple. Cliquez sur **Recharger l'app** dans le navigateur, ou mettez à jour l'application
 de bureau ou mobile (voir [Applications web, bureau et mobile](./applications.md)). La croix ferme le bandeau sans
 rien changer.
+
+### Ma version n'est plus acceptée
+
+Si l'écran **Mettez Synco à jour** occupe toute la fenêtre, votre version est trop ancienne pour le serveur. Synco affiche votre version et la version requise, et ne
+s'ouvre pas avant la mise à jour :
+
+- **dans un navigateur**, cliquez sur **Recharger la page** ;
+- **dans l'application de bureau**, cliquez sur **Mettre à jour**, puis sur **Réessayer** si l'installation échoue ;
+- **sur mobile**, installez la dernière version, puis rouvrez l'application.
 
 ## « Votre compte a été banni »
 

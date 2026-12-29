@@ -6,7 +6,7 @@ group: Aide
 audience: [membre]
 module: socle
 keywords: [application, app, bureau, desktop, Windows, macOS, Mac, Linux, AppImage, MSI, DMG, Android, APK, mobile, téléphone, navigateur, web, mise à jour, version, installer, télécharger]
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # Applications web, bureau et mobile
@@ -60,6 +60,9 @@ Si l'installation échoue, Synco affiche **La mise à jour a échoué** : vérif
 Dans un navigateur, recharger la page charge la dernière version publiée par votre organisation. Si la version
 affichée est trop ancienne, Synco l'indique par un bandeau **Mettez Synco à jour** : certains messages de l'agent
 s'affichent alors en texte simple. Cliquez sur **Recharger l'app**.
+
+Sur toutes les applications, une version trop ancienne peut aussi être refusée : Synco affiche alors un écran **Mettez
+Synco à jour** qu'on ne peut pas fermer (voir [Dépannage](./depannage.md#ma-version-n-est-plus-acceptee)).
 
 ## Connaître sa version
 
