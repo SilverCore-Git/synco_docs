@@ -2,16 +2,21 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 — complété le 2026-10-05 (identité de signature, enveloppes signées — audit FC4 §2) |
+| **Date** | 2026-09-28 — complété le 2026-10-05 (identité de signature, enveloppes signées — audit FC4 §2), revu le 2026-12-29 |
 | **Fichiers clés** | [`synco_app/src/assets/utils/crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts), [`synco_app/src/App.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/App.vue), [`synco_app/src/assets/utils/keyTrust.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyTrust.ts), [`synco_app/src/assets/utils/keyPinning.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyPinning.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts), [`src/services/pinSecurityService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/pinSecurityService.ts), [`src/routes/users.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/users.ts) |
 | **Modèles Prisma** | `User` (dont `publicSignKey`/`encryptedSignPrivateKey`/`signKeyIv`), `UserPinSecret`, et les colonnes `creatorId`/`commitment`/`signature` de `ThreadKey`/`WorkspaceKey`/`DMConversationKey`/`AiSessionKey` |
 | **Statut E2EE** | ✅ Fondation E2EE — la clé privée n'est **jamais** disponible en clair côté serveur. Depuis le 05/10, l'**origine** des clés symétriques distribuées est elle-même authentifiable (voir §6), pas seulement leur confidentialité. |
 
 ---
 
+> **Trois architectures de compte coexistent.** Cette fiche décrit les fondations posées avant la v4 (PIN `legacy`, `v2`,
+> `v3`) et les mécanismes de confiance qui valent pour tous les comptes (§4 à §6). Un compte **v4** protège ses clés par
+> ses appareils et une clé de récupération, plus par le PIN : fiche [13](./13-e2ee-v4-multi-appareil.md). Un compte **v5**
+> remplace en plus RSA par ML-KEM-1024 et ECDSA par ML-DSA : fiche [15](./15-e2ee-v5-post-quantique.md).
+
 ## 1. L'identité cryptographique de chiffrement (RSA-OAEP)
 
-Tout l'E2EE de Synco repose sur **une paire de clés RSA par utilisateur**, générée dans le navigateur au tout premier déverrouillage. C'est la paire qui **chiffre** — pour la paire qui **signe** (identité de l'émetteur d'une clé, pas confidentialité), voir §3.
+Avant la v5, l'E2EE d'un compte repose sur **une paire de clés RSA**, générée dans le navigateur au tout premier déverrouillage. C'est la paire qui **chiffre** — pour la paire qui **signe** (identité de l'émetteur d'une clé, pas confidentialité), voir §3.
 
 ```
 crypto.subtle.generateKey({
@@ -27,11 +32,14 @@ crypto.subtle.generateKey({
 
 Détail important : après le chiffrement, la clé privée est **réimportée en version non extractible** (`extractable = false`) avant d'être placée dans l'état applicatif (`privateKey` ref). Même une injection JavaScript dans la page ne peut donc pas exporter la clé privée en clair — elle peut seulement l'utiliser pour déchiffrer tant que la session est déverrouillée.
 
-La clé privée **ne vit qu'en mémoire vive**, dans un `ref` Vue au niveau module. Elle n'est jamais écrite dans `localStorage`, `sessionStorage` ni IndexedDB. Un rechargement de page = re-saisie du PIN.
+La clé privée **ne vit qu'en mémoire vive**, dans un `ref` Vue au niveau module. Elle n'est jamais écrite dans `localStorage`, `sessionStorage` ni IndexedDB. Un rechargement de page oblige à déverrouiller de nouveau.
 
 `lockSecurity()` remet simplement `privateKey.value = null` : verrouiller revient à oublier la clé.
 
 ## 2. Le code PIN — trois générations coexistantes
+
+Cette section concerne les comptes antérieurs à la v4. À partir de la v4, le PIN est un verrou local : le serveur n'en
+reçoit aucun vérificateur.
 
 Le préfixe de `User.pinSalt` identifie le schéma utilisé par le compte. Les trois coexistent en production pour ne verrouiller aucun compte existant.
 
@@ -49,9 +57,10 @@ Le préfixe de `User.pinSalt` identifie le schéma utilisé par le compte. Les t
 - `masterKey = PBKDF2-SHA256(pin, salt, 600 000 itérations)` — recommandation OWASP 2023.
 - Toujours entièrement côté client, mais l'espace de recherche et le coût de dérivation rendent la force brute hors ligne bien plus coûteuse.
 
-### 2.3 Schéma `v3:` — **le schéma cible actuel**
+### 2.3 Schéma `v3:`
 
-C'est le schéma utilisé pour **toute nouvelle création et toute réinitialisation** de PIN. Il revient à 4 chiffres pour l'ergonomie, en déplaçant la barrière anti-force-brute du client vers le serveur.
+Remplacé par la v4 (fiche 13) : un vol de la base et du `wrapSecret` permettait encore d'essayer les 10 000 PIN hors ligne.
+Il revient à 4 chiffres pour l'ergonomie, en déplaçant la barrière anti-force-brute du client vers le serveur.
 
 ```
 unlockKey  = PBKDF2-SHA256(pin, rawSalt, 210 000 itérations, 256 bits)
@@ -91,11 +100,23 @@ Dans le pire cas atteignable, tester les 10 000 PIN à 24 h par tentative dépas
 
 ### 2.5 Réinitialisation du PIN — perte de données irréversible
 
-`setupFirstTimeSecurityV3()` génère une **nouvelle paire RSA**. Réinitialiser son PIN ne « redéverrouille » donc pas l'ancien contenu : la nouvelle clé privée ne peut pas déchiffrer les `ThreadKey`, `WorkspaceKey`, `DMConversationKey` ou `AiSessionKey` scellées pour l'ancienne clé publique.
+Pour un compte `legacy`, `v2` ou `v3`, réinitialiser le PIN crée une **nouvelle paire de clés**. La nouvelle clé privée
+n'ouvre pas les `ThreadKey`, `WorkspaceKey`, `DMConversationKey` ou `AiSessionKey` scellées pour l'ancienne : l'historique
+est perdu, sauf ce qu'un autre membre peut resceller vers la nouvelle clé.
 
-**Conséquence directe : un PIN oublié = perte définitive de tout l'historique chiffré de bout en bout**, tant qu'un autre membre ne redistribue pas les clés concernées vers la nouvelle clé publique. Il n'existe **aucun mécanisme de séquestre (key escrow), aucune clé de récupération d'organisation, aucun code de secours**. C'est une propriété de sécurité voulue, mais c'est aussi le principal risque opérationnel du produit — voir fiche [12](./12-perimetre-limites-modele-de-menace.md).
+**À partir de la v4, un PIN oublié ne fait plus perdre l'historique** tant qu'il reste un autre moyen d'ouvrir le compte :
+
+- un autre appareil déjà relié ;
+- la **clé de récupération**, montrée une seule fois à l'utilisateur ;
+- le **code PIN de récupération**, facultatif.
+
+Sans aucun des trois, il faut repartir de zéro. Synco ne détient **aucun séquestre** et ne peut pas restaurer un compte.
+Une organisation n'a pas non plus de clé de récupération pour ses membres. Voir fiche
+[12](./12-perimetre-limites-modele-de-menace.md).
 
 ## 3. L'identité cryptographique de signature (ECDSA P-256) — audit FC4 §2
+
+Un compte v5 signe avec ML-DSA-87 à la place d'ECDSA P-256. Le rôle de cette identité est le même.
 
 [`synco_app/src/assets/utils/crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts)
 
@@ -144,24 +165,31 @@ Le maillon faible théorique de tout E2EE avec annuaire de clés centralisé : l
 
 Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasins cloisonnés et indépendants** — un changement sur l'un n'affecte jamais l'autre :
 
-| | Clé de **chiffrement** (RSA) | Clé de **signature** (EC) |
+| | Clé de **chiffrement** (RSA ou ML-KEM) | Clé de **signature** (EC ou ML-DSA) |
 |---|---|---|
 | Fonction | `requireTrustedKey()` / `resolveRecipientKey()` | `requireTrustedSignKey()` |
 | Préfixe IndexedDB | `trusted-pubkey:` | `trusted-signkey:` |
-| Canonicalisation | `canonicalRsaJwk()` (RFC 7638, `{e, kty, n}`) | `canonicalEcJwk()` (`{crv, kty, x, y}`) |
+| Canonicalisation | `canonicalEncryptionJwk()` (RFC 7638) | `canonicalSignJwk()` |
 | Sur rencontre inédite | épingle (TOFU) | épingle (TOFU) |
 | Sur clé différente | `UntrustedKeyError('changed')` + alerte (`keyTrustAlerts`, `KeyTrustAlerts.vue`) — rattrapable après vérification d'empreinte hors bande | `UntrustedKeyError('changed')` — **refus sans rattrapage dédié** (voir limite au §6.4) |
+| Changement signé par l'ancienne identité | accepté sans alerte (voir ci-dessous) | accepté sans alerte |
 | Sert à | sceller une clé symétrique *pour* cet utilisateur | vérifier qu'une enveloppe (§6) a bien été signée *par* cet utilisateur |
 
 Propriétés communes aux deux :
 
-- `computeKeyFingerprint()` produit une empreinte SHA-256 tronquée à 16 caractères hexadécimaux, destinée à la **comparaison hors bande** (de vive voix, par un autre canal) ;
+- `computeKeyFingerprint()` produit l'empreinte SHA-256 **complète** de la clé, affichée par groupes de 4 caractères et destinée à la **comparaison hors bande** (de vive voix, par un autre canal) ;
 - `trustKey()` permet de re-faire confiance explicitement à une clé de chiffrement changée, après confirmation humaine (pas d'équivalent encore pour la clé de signature — §6.4) ;
 - `lookupCreatorSignKey(creatorId)` résout la clé de signature publique d'un créateur depuis l'annuaire des membres déjà chargé (`openedOrg.value.members`) — aucune requête réseau dédiée ; renvoie `null` si l'annuaire n'a pas encore été chargé localement, traité comme « non vérifiable » plutôt que comme une alerte (voir §6.3).
 
 Dans `ChatView.vue`, un changement de clé **de chiffrement** bloque l'envoi du message et ouvre un panneau de vérification d'empreinte : l'utilisateur doit confirmer avant que quoi que ce soit ne parte.
 
 > Cette mesure vient de la remédiation d'un constat d'audit (« le serveur ne doit pas être une source d'identité de clé faisant autorité »).
+
+**Changement de clés prouvé.** Quand un compte renouvelle ses clés ou passe en v4 ou en v5, son ancienne clé de signature
+signe la nouvelle identité. L'appareil suit cette **chaîne de transitions** depuis la clé qu'il a épinglée. Le serveur
+transmet la chaîne mais ne peut pas la forger. Si elle est valide, la nouvelle clé est épinglée sans alerte, et les
+anciennes clés de signature restent acceptées pour ce qu'elles ont signé avant. Quelqu'un qui aurait volé l'ancienne clé
+privée pourrait donc produire un changement accepté en silence.
 
 **Limite connue, commune aux deux magasins :** le cache est par appareil. Sur un nouvel appareil, toutes les clés sont « nouvelles » — première connexion = confiance implicite. C'est exactement la limite que l'enveloppe signée du §6 réduit (sans l'éliminer) pour les clés *symétriques* : elle ne change rien au TOFU sur les identités elles-mêmes.
 
@@ -186,19 +214,19 @@ keyCommitment(clé, ctx, version) = SHA-256("synco-key-commit-v1|" ‖ ctx ‖ "
 
 ### 6.1 Le principe
 
-Quand un membre crée ou redistribue une copie d'une clé symétrique, il **signe** `(contexte, version, engagement)` avec sa propre clé de signature (§3), en plus de sceller la clé en RSA-OAEP pour chaque destinataire (inchangé). Le destinataire vérifie cette signature contre la clé de signature **épinglée** (§4) du créateur *avant* de faire confiance à la clé — y compris lors de la **toute première** rencontre avec ce `(contexte, version)`, ce que le `pinOrCheckKey()` du §5 ne peut pas faire seul.
+Quand un membre crée ou redistribue une copie d'une clé symétrique, il **signe** `(contexte, version, engagement)` avec sa propre clé de signature (§3), en plus de sceller la clé pour chaque destinataire (RSA-OAEP ou `pq1`). Le destinataire vérifie cette signature contre la clé de signature **épinglée** (§4) du créateur *avant* de faire confiance à la clé — y compris lors de la **toute première** rencontre avec ce `(contexte, version)`, ce que le `pinOrCheckKey()` du §5 ne peut pas faire seul.
 
 ```
 KeyEnvelope = { v: 1, ctx, version, creatorId, commitment, signature }
 
-signature = ECDSA-P256-SHA256(
+signature = ECDSA-P256-SHA256 ou ML-DSA-87 (compte v5) (
     privateSignKey_du_créateur,
     "synco-key-envelope-v1|" ‖ ctx ‖ "|" ‖ version ‖ "|" ‖ commitment
 )
 commitment = keyCommitment(clé_brute, ctx, version)      // même fonction que le §5
 ```
 
-Une seule signature couvre **tout un lot** de scellés RSA différents (un par destinataire) : le `commitment` ne dépend que de la valeur de la clé, du contexte et de la version — jamais du scellé RSA d'un destinataire en particulier, qui diffère pourtant pour chacun.
+Une seule signature couvre **tout un lot** de scellés différents (un par destinataire) : le `commitment` ne dépend que de la valeur de la clé, du contexte et de la version — jamais du scellé d'un destinataire en particulier, qui diffère pourtant pour chacun.
 
 ### 6.2 Vérification côté réception
 
@@ -212,7 +240,7 @@ Une seule signature couvre **tout un lot** de scellés RSA différents (un par d
 4. verifyKeyEnvelope() :
      a. recalcule keyCommitment() sur la clé RÉELLEMENT déchiffrée (pas sur une valeur déclarée)
         et la compare à `commitment` → sinon KeyEnvelopeError('commitment-mismatch').
-     b. vérifie la signature ECDSA avec la clé de signature de confiance
+     b. vérifie la signature avec la clé de signature de confiance
         → sinon KeyEnvelopeError('bad-signature').
 5. Seulement alors : pinOrCheckKey() (§5), comme avant.
 ```
@@ -221,13 +249,16 @@ Points d'ancrage câblés : `workspaceCrypto.ts` (`WorkspaceKey`), `dmCrypto.ts`
 
 ### 6.3 Politique de tolérance — un seul cas est toléré
 
+Ces règles valent pour une clé de version 1. Une clé **issue d'une rotation** doit avoir une enveloppe valide : son absence
+est refusée.
+
 | Cas | Comportement | Pourquoi |
 |---|---|---|
 | Enveloppe entièrement absente | Accepté (comme avant le 05/10) | Compte émetteur pas encore migré (§3.3), ou donnée créée avant le 05/10 |
 | Créateur non résolvable localement (annuaire pas chargé) | Accepté, avertissement en console | Limitation opérationnelle (timing de chargement), pas un signal d'attaque |
 | `commitment` incohérent avec la clé réellement reçue | **Refusé** | La clé a été substituée après signature, ou l'enveloppe ne lui correspond pas |
 | Signature invalide pour la clé de signature de confiance | **Refusé** | L'enveloppe n'a pas été produite par le créateur annoncé |
-| Identité de signature du créateur **changée** depuis le premier épinglage | **Refusé** | Signal plus grave qu'une enveloppe absente : quelqu'un d'autre signe désormais au nom de ce `creatorId` |
+| Identité de signature du créateur **changée** sans chaîne de transitions valide | **Refusé** | Signal plus grave qu'une enveloppe absente : quelqu'un d'autre signe désormais au nom de ce `creatorId` |
 
 Une enveloppe **présente mais invalide** est donc traitée plus sévèrement qu'une enveloppe **absente** — c'est le choix de conception central de ce mécanisme : l'absence est un défaut de déploiement progressif, l'invalidité est une attaque potentielle.
 
@@ -242,10 +273,12 @@ Une enveloppe **présente mais invalide** est donc traitée plus sévèrement qu
 - **Pas d'alerte dédiée pour une identité de signature changée**, contrairement au changement de clé de chiffrement (panneau de vérification d'empreinte dans `ChatView.vue`) : l'erreur remonte comme une erreur générique. À construire si ce cas se présente en pratique.
 - **Pas de protection contre un rejeu de version antérieure.** `pinOrCheckKey()` épingle par `(ctx, version)` — deux versions différentes ont deux engagements distincts. Un serveur qui reservirait une ancienne version, valablement signée à l'époque, à la place de la dernière n'est pas détecté par ce mécanisme (limite déjà présente en §5, non aggravée ni corrigée par §6).
 - **`synco_api` ne valide jamais la signature.** Les colonnes `creatorId`/`commitment`/`signature` sont de simples passe-plats, acceptés et servis tels quels (bornés en taille) — toute la vérification cryptographique est côté client, par construction (le serveur n'est pas l'ancre de confiance).
-- **La toute première `ThreadKey` d'un salon neuf n'est pas signée.** Son identifiant n'est attribué par le serveur qu'à la création, donc inconnu au moment de signer `thread:<id>` côté client. Toute redistribution ultérieure à ce même salon (nouveau membre, `distribute-thread-keys`) l'est.
+- **Les salons créés avant décembre 2026 ont une première `ThreadKey` non signée.** Depuis, l'app choisit elle-même l'identifiant du salon et signe sa clé dès la création.
 - **Les invités par lien d'invitation ne portent aucune enveloppe.** Le flux `ThreadInvites.ts` reste inchangé par cet audit.
 
 ## 7. Chaîne de confiance complète
+
+Schéma d'un compte `v3`. Pour un compte v4 ou v5, la clé de compte (AK) remplace `masterKey`.
 
 ```
                        PIN (4 chiffres, v3)
@@ -278,11 +311,11 @@ Une enveloppe **présente mais invalide** est donc traitée plus sévèrement qu
     recherche
 ```
 
-Les messages privés (DM) sont le seul flux qui **n'utilise pas de clé intermédiaire persistante** pour son contenu : chaque message porte sa propre clé AES scellée directement par RSA. Voir fiche [04](./04-messages-prives-dm.md). L'enveloppe signée (§6) ne s'applique qu'aux quatre clés intermédiaires de gauche, pas à ce cas.
+Les messages privés d'un compte antérieur à la v5 **n'utilisent pas de clé intermédiaire** pour leur contenu : chaque message porte sa propre clé AES scellée directement par RSA. L'enveloppe signée (§6) ne s'applique pas à ce cas. Ceux d'un compte v5 utilisent la `DMConversationKey`. Voir fiche [04](./04-messages-prives-dm.md).
 
 ## 8. Ce que cette fondation ne protège pas
 
-- **Un appareil compromis pendant une session déverrouillée.** Les deux clés privées (chiffrement et signature) sont en RAM et utilisables ; le PIN ne protège qu'au repos.
+- **Un appareil compromis pendant une session déverrouillée.** Les deux clés privées (chiffrement et signature) sont en mémoire et utilisables ; le verrouillage ne protège qu'au repos.
 - **Le premier contact avec une identité** (de chiffrement §4, ou de signature §3/§4), sur un appareil neuf — pas de cache TOFU encore constitué. L'enveloppe signée (§6) authentifie l'**origine** d'une clé symétrique une fois les identités en présence déjà de confiance ; elle ne fait pas de Synco un système « zero trust » dès la première rencontre.
 - **L'autorisation d'un créateur légitime mais malveillant.** Un membre qui a réellement le droit de distribuer une clé pour un contexte (admin d'espace, participant d'un DM, détenteur `ORG_AI`...) peut la signer valablement tout en y plaçant un secret compromis par ailleurs — l'enveloppe prouve l'auteur, pas ses intentions.
 - **Les métadonnées.** Le serveur connaît qui parle à qui, quand, dans quel salon, avec combien de pièces jointes de quelle taille — et, depuis le 05/10, qui a créé/distribué chaque copie de clé (`creatorId` en base, non chiffré).
