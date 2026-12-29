@@ -8,6 +8,7 @@
     "captures": "node scripts/captures.mjs",
     "pack": "node scripts/pack.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\"",
+    "schemas": "node scripts/schemas.mjs",
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",

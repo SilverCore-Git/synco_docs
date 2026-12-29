@@ -313,6 +313,23 @@
   display: block;
 }
 
+/* Schémas dessinés (captures/schemas, bun run schemas) : un aplat, sans cadre ni ombre. Sur téléphone, ils vont d'un bord
+   à l'autre de l'écran pour que leur texte reste lisible. */
+.vp-doc img[src*="/schema-"] {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .vp-doc img[src*="/schema-"] {
+    width: calc(100% + 48px);
+    max-width: none;
+    margin-left: -24px;
+    border-radius: 0;
+  }
+}
+
 /* « > **Attention :** … » : un bloc plein, pas un filet à gauche */
 .vp-doc blockquote {
   border-left: 0;

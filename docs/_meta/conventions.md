@@ -95,6 +95,16 @@ chapitre au plus, jamais pour un simple bouton.
   et revoit leurs légendes.
 - Texte alternatif : ce que montre l'écran, en une phrase.
 
+## Schémas (site seulement)
+
+Un schéma aide à comprendre un mécanisme qu'aucun écran ne montre. Les règles des captures s'appliquent (deux thèmes,
+site seulement), avec ces différences :
+
+- **Dessinés par du code** : `captures/schemas/*.mjs`, produits par `bun run schemas [id…]`. Le nom commence par `schema-`.
+- **Le vert est réservé** aux clés et à ce qu'elles rendent lisible.
+- **Texte de 20 px au moins** dans le dessin (640 de large), pour rester lisible sur téléphone.
+- **La page dit tout ce que dit le schéma.** Le texte alternatif le résume.
+
 ## Liens et ancres
 
 - Liens relatifs, avec l'extension : `[Organisations](../01-prise-en-main/organisations.md)`. `bun run check` vérifie
