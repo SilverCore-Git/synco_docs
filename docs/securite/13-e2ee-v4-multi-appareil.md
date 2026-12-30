@@ -81,7 +81,7 @@ Connexion Keycloak → l'app récupère le `DeviceEnvelope` de son `deviceId` �
 2. **Sans clé de récupération** : voir §6 (récupération par PIN, plus faible et explicitement présentée comme telle). En dernier recours, réinitialisation avec perte de l'historique (comportement actuel).
 
 ### 4.5 Retirer un appareil perdu
-Un appareil connecté demande une confirmation, génère une **nouvelle AK**, réenveloppe l'identité et la clé de récupération, produit une enveloppe pour la clé publique de **chaque appareil restant** et envoie le tout en une seule transaction (le serveur vérifie que l'ensemble des appareils actifs est exactement couvert). L'appareil retiré perd son enveloppe et ne peut plus rien obtenir de neuf. Un appareil volé avec son coffre déverrouillé connaît encore l'identité : voir §7 pour la rotation d'identité, hors périmètre de la première version.
+Un appareil connecté demande une confirmation, puis renouvelle **toujours l'identité** avec la clé de compte (§15) : nouvelles paires, nouvelle AK, nouvelle clé de récupération, une enveloppe et un certificat neufs pour **chaque appareil restant**, en une seule transaction (le serveur vérifie que l'ensemble des appareils actifs est exactement couvert). Le certificat de l'appareil retiré, signé par l'ancienne identité, ne vaut plus rien : le serveur ne peut pas le remettre dans la liste pour lui faire parvenir les clés suivantes. Les autres appareils se déverrouillent de nouveau. Compte v4, migration v5 ouverte : le retrait fait passer le compte en v5.
 
 ## 5. Modèle serveur (esquisse)
 
@@ -257,7 +257,7 @@ x        = "synco-e4-pinrec|<userId>|<PIN>"
 sortieA  = OPRF(cléA, x)     synco_api       (clé par utilisateur, PinRecovery.oprfKey)
 sortieB  = OPRF(cléB, x)     synco_keyguard  (clé par utilisateur, scellée par KEYGUARD_MASTER_KEY)
 K        = HKDF(sortieA ‖ sortieB, sel = "synco-e4-pinrec|<userId>")
-enveloppe = AES-GCM(K_wrap, AK)  stockée par synco_api ;  jeton = HKDF(…, "verify"), SHA-256(jeton) chez chaque acteur
+enveloppe = AES-GCM(K_wrap, AK)  stockée par synco_api ;  un jeton de réussite PAR ACTEUR, dérivé de K, SHA-256(jeton) chez lui
 ```
 
 OPRF de la RFC 9497 sur P-256 (`@noble/curves` 2.4.0, côté app, API et keyguard). Le client aveugle `x` : un acteur ne voit qu'un point aléatoire et renvoie son évaluation ; il ne peut ni retrouver le PIN, ni le tester sans l'autre clé.
@@ -268,13 +268,15 @@ OPRF de la RFC 9497 sur P-256 (`@noble/curves` 2.4.0, côté app, API et keyguar
 |---|---|
 | Base de synco_api seule (cléA, enveloppe) | Aucune force brute : il manque cléB. Chaque essai en ligne passe par le keyguard (10 au plus). |
 | synco_keyguard seul (cléB, clé maîtresse) | Aucune force brute : ni enveloppe ni cléA. |
-| Session Keycloak volée, ou synco_api malveillant qui rejoue des jetons | 10 essais chez chaque acteur, puis blocage ; chaque essai est notifié par e-mail. |
+| Session Keycloak volée | 10 essais chez chaque acteur, puis blocage ; chaque essai est notifié par e-mail. |
+| synco_api malveillant | 10 essais au keyguard, puis blocage. Le jeton de réussite que reçoit synco_api ne vaut pas pour le keyguard : chaque acteur a le sien, il ne peut donc pas remettre le compteur de l'autre à zéro. |
 | **Les deux** acteurs compromis | Force brute des 10 000 PIN en quelques secondes : limite assumée, annoncée dans l'interface. |
 
-- **Essais** : chaque évaluation est comptée (atomiquement) par chaque acteur ; 10 au plus, puis HTTP 423. Le compteur revient à zéro sur preuve de réussite (le jeton, que seul qui connaît K peut produire) ou par une réactivation depuis un appareil connecté.
+- **Essais** : chaque évaluation est comptée (atomiquement) par chaque acteur ; 10 au plus, puis HTTP 423. Le compteur revient à zéro sur preuve de réussite (le jeton propre à cet acteur, que seul qui connaît K peut produire) ou par une réactivation depuis un appareil connecté.
 - **Activation** : clé OPRF neuve chez chaque acteur, gardée en attente jusqu'à sa validation (10 min) : une activation ne peut pas servir d'oracle sur la clé active. Le keyguard est validé avant synco_api.
+- **Comptes activés avant décembre 2026** : leurs deux acteurs partageaient le même jeton. Il est remplacé à la prochaine saisie correcte du code. Jusque-là, un ancien jeton déjà intercepté par synco_api reste rejouable : saisir ou réactiver le code ferme ce cas.
 - **Rotation d'AK** (retrait d'appareil) : l'app redemande le code de récupération, vérifie qu'il ouvre l'enveloppe actuelle (elle doit contenir l'AK actuelle) et scelle chaque nouvelle AK sous la même K (`pinRecoveryEnvelope`). Sans code, synco_api supprime la récupération par PIN et l'app la désactive au keyguard. La réinitialisation de dernier recours la supprime aussi.
-- **Isolement** : l'app appelle le keyguard directement (`VITE_KEYGUARD_URL`) avec le jeton Keycloak ; synco_api ne lui parle jamais. Le keyguard vérifie le jeton lui-même (JWKS), n'a aucune dépendance vers synco_api, tourne dans un conteneur sans privilège, en lecture seule, avec son propre volume SQLite.
+- **Isolement** : l'app appelle le keyguard directement (`VITE_KEYGUARD_URL`) avec un jeton Keycloak obtenu pour lui seul ; synco_api ne lui parle jamais. Le keyguard vérifie le jeton lui-même (JWKS), n'a aucune dépendance vers synco_api, tourne dans un conteneur sans privilège, en lecture seule, avec son propre volume SQLite.
 
 ### 14.3 Fichiers
 
@@ -291,7 +293,7 @@ OPRF de la RFC 9497 sur P-256 (`@noble/curves` 2.4.0, côté app, API et keyguar
 - **Déni de service** : une session volée peut réactiver (et donc remplacer) ou désactiver la récupération par PIN ; elle n'obtient rien, et l'utilisateur est prévenu par e-mail.
 - **Évaluations non vérifiables** (OPRF simple, pas VOPRF) : un acteur qui répondrait faux ne ferait qu'empêcher la récupération.
 - **Sauvegardes** : les volumes de synco_api et du keyguard ne doivent jamais être sauvegardés ensemble, et `KEYGUARD_MASTER_KEY` ne doit vivre dans aucune des deux bases.
-- **Audience Keycloak** : à restreindre (`KEYCLOAK_AUDIENCE`) quand un mapper dédié existera ; la sécurité ne repose pas dessus (plafond d'essais).
+- **Audience Keycloak** : le keyguard n'accepte que les jetons émis pour lui (`KEYCLOAK_AUDIENCE`, obligatoire en production). Sans cela, synco_api, qui reçoit le jeton ordinaire de l'app, pourrait s'adresser au keyguard au nom de l'utilisateur et consommer ses essais. Une période de transition peut accepter les anciennes apps ; la protection n'est complète qu'une fois terminée. Le plafond de 10 essais s'applique dans tous les cas.
 - **À valider en conditions réelles** : déploiement du keyguard derrière le proxy TLS, CORS, parcours complet dans l'app (activation, récupération sur un appareil neuf, retrait avec conservation).
 
 ## 15. Rotation d'identité — état de P7
@@ -322,9 +324,9 @@ OPRF de la RFC 9497 sur P-256 (`@noble/curves` 2.4.0, côté app, API et keyguar
 
 ### 16.1 Rôle et référence
 
-**Synco Extension** (Chrome, Firefox) fournit un troisième coffre web, de type `extension`, pour les navigateurs où la passkey PRF n'est pas disponible (Firefox et Chrome sous Linux, gestionnaires de passkeys sans PRF). DK y est gardée dans le stockage de l'extension, hors de l'origine de la page ; chaque ouverture passe par un accord de l'utilisateur (« Autoriser ») dans une fenêtre de l'extension, jamais dans la page. Depuis le format 2 de l'extension, il n'y a plus de PIN : un enregistrement de l'ancien format 1 demande son PIN une dernière fois, dans la fenêtre de l'extension, puis est réécrit sans PIN.
+**Synco Extension** (Chrome, Firefox) fournit un troisième coffre web, de type `extension`, pour les navigateurs où la passkey PRF n'est pas disponible (Firefox et Chrome sous Linux, gestionnaires de passkeys sans PRF). DK y est gardée dans le stockage de l'extension, hors de l'origine de la page ; chaque ouverture passe par un accord de l'utilisateur (« Autoriser ») dans une fenêtre de l'extension, jamais dans la page, **sauf s'il a coché « Toujours autoriser »** : l'extension ouvre alors le coffre sans fenêtre. Depuis le format 2 de l'extension, il n'y a plus de PIN : un enregistrement de l'ancien format 1 demande son PIN une dernière fois, dans la fenêtre de l'extension, puis est réécrit sans PIN.
 
-Ce coffre remplace le PIN local, pas la passkey : il protège contre un script hostile dans la page (lecture de l'enregistrement, ouverture silencieuse), **pas** contre le vol du disque ou une copie du profil du navigateur, ni contre une personne qui utilise la session ouverte : contre ces risques, seule une passkey matérielle protège.
+Ce coffre remplace le PIN local, pas la passkey : il protège contre un script hostile dans la page (lecture de l'enregistrement ; ouverture silencieuse, seulement si « Toujours autoriser » n'est pas coché), **pas** contre le vol du disque ou une copie du profil du navigateur, ni contre une personne qui utilise la session ouverte : contre ces risques, seule une passkey matérielle protège.
 
 Le contrat (protocole 1, opérations, codes d'erreur, stockage, modèle de menace M1 à M19, limites) est la spécification publique de l'extension : [`synco_extension/doc/16-coffre-extension.md`](https://github.com/SilverCore-Git/synco_extension/blob/main/doc/16-coffre-extension.md) (en local : `../../../synco_extension/doc/16-coffre-extension.md`). Cette section ne décrit que l'intégration côté application.
 
@@ -359,6 +361,7 @@ Le contrat (protocole 1, opérations, codes d'erreur, stockage, modèle de menac
 ### 16.6 Limites côté application
 
 - **La détection n'est pas une preuve d'identité** (M7) : un script de la page ou une autre extension peut répondre `ready` et fournir une DK qu'il connaît. Elle n'affaiblit aucun autre contrôle de l'application.
+- **« Toujours autoriser »** supprime la fenêtre : un script injecté dans la page peut alors obtenir DK sans que rien ne s'affiche. Le choix se retire dans les réglages de l'extension.
 - **Un clic suffit** (spec de l'extension, M2 et M12b) : un script injecté dans la page peut ouvrir une fenêtre de l'extension, et l'utilisateur, habitué à autoriser à chaque ouverture, peut l'accepter ; une personne devant la session ouverte peut aussi autoriser. Le PIN n'y changeait rien (il se tapait de la même façon) ; le verrouillage de session du système protège un ordinateur laissé seul, une passkey protège contre le vol.
 - **Annuler côté page** envoie `cancel`, qui referme la fenêtre de l'extension. Une extension plus ancienne répond `bad-request` : sa fenêtre se ferme alors d'elle-même au bout de 2 minutes. Dans tous les cas la page cesse d'attendre et efface toute réponse tardive.
 - **Plus de PIN d'extension à changer** : le réglage n'en propose pas. Le PIN d'un enregistrement au format 1 disparaît à sa première ouverture.

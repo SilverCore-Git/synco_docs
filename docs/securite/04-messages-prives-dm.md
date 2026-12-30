@@ -104,6 +104,11 @@ GET /api/dm/:peerId/key
            signe l'enveloppe, puis POST /api/dm/:peerId/key { encryptedKeyForMe, encryptedKeyForPeer, … }
 ```
 
+Une clé dont l'origine n'est pas prouvée sert à lire, pas à écrire (fiche [01](./01-fondations-cryptographiques.md), §6.3).
+Un appareil qui la connaissait déjà la signe après coup (`POST /api/dm/:peerId/key/envelope`). Sinon, l'un des deux
+participants peut créer une nouvelle clé (`POST /api/dm/:peerId/key/rotate`, `manual: true`). S'il ne peut plus ouvrir
+l'ancienne, l'autre garde sa copie, donc son historique.
+
 Particularités :
 
 - **Pas d'entité « conversation » en base.** La paire `(userOneId, userTwoId)` est triée lexicographiquement (`sortedPair`) pour que la recherche soit symétrique quel que soit l'initiateur.

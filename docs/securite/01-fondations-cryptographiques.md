@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 — complété le 2026-10-05 (identité de signature, enveloppes signées — audit FC4 §2), revu le 2026-12-29 |
+| **Date** | 2026-09-28 — complété le 2026-10-05 (identité de signature, enveloppes signées — audit FC4 §2), revu le 2026-12-30 |
 | **Fichiers clés** | [`synco_app/src/assets/utils/crypto.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/crypto.ts), [`synco_app/src/App.vue`](https://github.com/SilverCore-Git/synco_app/blob/main/src/App.vue), [`synco_app/src/assets/utils/keyTrust.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyTrust.ts), [`synco_app/src/assets/utils/keyPinning.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyPinning.ts), [`synco_app/src/assets/utils/keyEnvelope.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyEnvelope.ts), [`src/services/pinSecurityService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/pinSecurityService.ts), [`src/routes/users.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/users.ts) |
 | **Modèles Prisma** | `User` (dont `publicSignKey`/`encryptedSignPrivateKey`/`signKeyIv`), `UserPinSecret`, et les colonnes `creatorId`/`commitment`/`signature` de `ThreadKey`/`WorkspaceKey`/`DMConversationKey`/`AiSessionKey` |
 | **Statut E2EE** | ✅ Fondation E2EE — la clé privée n'est **jamais** disponible en clair côté serveur. Depuis le 05/10, l'**origine** des clés symétriques distribuées est elle-même authentifiable (voir §6), pas seulement leur confidentialité. |
@@ -163,7 +163,7 @@ Contrairement à la migration PIN `legacy → v3` (§2.5, qui refuse un compte d
 
 Le maillon faible théorique de tout E2EE avec annuaire de clés centralisé : le serveur distribue les clés publiques, donc un serveur malveillant peut substituer la sienne et monter une attaque de l'intercepteur.
 
-Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasins cloisonnés et indépendants** — un changement sur l'un n'affecte pas l'autre, sauf changement de clés prouvé (voir plus bas) :
+Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasins cloisonnés**, complétés par un **lien** entre les deux clés d'un même contact (`identity-binding:`) :
 
 | | Clé de **chiffrement** (RSA ou ML-KEM) | Clé de **signature** (EC ou ML-DSA) |
 |---|---|---|
@@ -171,24 +171,34 @@ Synco répond par un **TOFU local**, dédoublé depuis le 05/10 en **deux magasi
 | Préfixe IndexedDB | `trusted-pubkey:` | `trusted-signkey:` |
 | Canonicalisation | `canonicalEncryptionJwk()` (RFC 7638) | `canonicalSignJwk()` |
 | Sur rencontre inédite | épingle (TOFU) | épingle (TOFU) |
-| Sur clé différente | `UntrustedKeyError('changed')` + alerte (`keyTrustAlerts`, `KeyTrustAlerts.vue`) — rattrapable après vérification d'empreinte hors bande | `UntrustedKeyError('changed')` — **refus sans rattrapage dédié** (voir limite au §6.4) |
+| Sur clé différente | `UntrustedKeyError('changed')` + alerte (`keyTrustAlerts`, `KeyTrustAlerts.vue`) — rattrapable après comparaison du code de sécurité | `UntrustedKeyError('changed')` — même alerte, même rattrapage : les deux clés sont validées ensemble |
 | Changement signé par l'ancienne identité | accepté sans alerte (voir ci-dessous) | accepté sans alerte |
 | Sert à | sceller une clé symétrique *pour* cet utilisateur | vérifier qu'une enveloppe (§6) a bien été signée *par* cet utilisateur |
 
 Propriétés communes aux deux :
 
-- `computeKeyFingerprint()` produit l'empreinte SHA-256 **complète** de la clé, affichée par groupes de 4 caractères et destinée à la **comparaison hors bande** (de vive voix, par un autre canal) ;
-- `trustKey()` permet de re-faire confiance explicitement à une clé de chiffrement changée, après confirmation humaine (pas d'équivalent encore pour la clé de signature — §6.4) ;
+- `identityCode()` produit le **code de sécurité** : le SHA-256 des deux clés publiques des deux personnes, affiché en seize groupes de 4 caractères. Il est identique des deux côtés et se compare **de vive voix**. Avant de l'afficher, l'app vérifie que les clés publiques servies pour soi-même correspondent bien à ses clés privées ;
+- `trustVerifiedIdentity()` épingle ensemble les deux clés d'un contact, après cette comparaison ;
 - `lookupCreatorSignKey(creatorId)` résout la clé de signature publique d'un créateur depuis l'annuaire des membres déjà chargé (`openedOrg.value.members`) — aucune requête réseau dédiée ; renvoie `null` si l'annuaire n'a pas encore été chargé localement, traité comme « non vérifiable » plutôt que comme une alerte (voir §6.3).
 
-Dans `ChatView.vue`, un changement de clé **de chiffrement** bloque l'envoi du message et ouvre un panneau de vérification d'empreinte : l'utilisateur doit confirmer avant que quoi que ce soit ne parte.
+Une clé changée sans preuve bloque l'envoi d'un message privé et tout partage de clé vers ce contact. La conversation concernée affiche une ligne (`KeyChangeNotice.vue`) ; l'utilisateur compare le code puis valide. Aucune fenêtre ne s'ouvre d'elle-même tant qu'il n'écrit pas à ce contact.
 
 > Cette mesure vient de la remédiation d'un constat d'audit (« le serveur ne doit pas être une source d'identité de clé faisant autorité »).
 
 **Changement de clés prouvé.** Quand un compte renouvelle ses clés ou passe en v5, son ancienne clé de signature
-signe la nouvelle identité. L'appareil suit cette **chaîne de transitions** depuis la clé qu'il a épinglée. Le serveur
-transmet la chaîne mais ne peut pas la forger. Si elle est valide, la nouvelle clé est épinglée sans alerte, et les
-anciennes clés de signature restent acceptées pour ce qu'elles ont signé avant. Quelqu'un qui aurait volé l'ancienne clé
+signe la nouvelle identité. L'appareil suit cette **chaîne de transitions** depuis la clé de signature qu'il a épinglée. Le
+serveur transmet la chaîne mais ne peut pas la forger **à partir de cette clé**. Cela suppose deux choses :
+
+- l'appareil connaissait déjà la clé de signature du contact : sans elle, rien ne se vérifie et l'alerte s'affiche ;
+- il a noté les **deux** clés du contact ensemble, au premier contact ou après comparaison du code. Sinon, rien ne prouve
+  que la clé qui a signé la chaîne appartient au même contact, et une vérification est demandée.
+
+Une clé seulement notée à l'ouverture de l'organisation compte aussi : si une autre la remplace sans chaîne valide, c'est un
+changement, pas un premier contact. Si la chaîne est valide, la nouvelle clé est acceptée sans alerte.
+
+La nouvelle identité signe en retour la liste de ses **anciennes clés de signature**. Un appareil neuf, qui ne connaît que
+la clé actuelle, peut ainsi reconnaître une clé de salon signée avant le renouvellement. Une « ancienne clé » absente de
+cette liste signée ne permet que de lire. Quelqu'un qui aurait volé l'ancienne clé
 privée pourrait donc produire un changement accepté en silence.
 
 **Limite connue, commune aux deux magasins :** le cache est par appareil. Sur un nouvel appareil, toutes les clés sont « nouvelles » — première connexion = confiance implicite. C'est exactement la limite que l'enveloppe signée du §6 réduit (sans l'éliminer) pour les clés *symétriques* : elle ne change rien au TOFU sur les identités elles-mêmes.
@@ -230,49 +240,53 @@ Une seule signature couvre **tout un lot** de scellés différents (un par desti
 
 ### 6.2 Vérification côté réception
 
-`verifyKeyEnvelopeIfPresent(cléBrute, ctx, version, { creatorId, commitment, signature })`, appelée **avant** `pinOrCheckKey()` sur les cinq points d'ancrage (même ordre partout) :
+`acceptServedCurrentKey()` ([`keyVersions.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyVersions.ts)) est le passage unique d'une clé courante de salon, d'espace ou de message privé :
 
 ```
-1. Si creatorId/commitment/signature absents  → on ne fait rien (voir §6.3), comportement identique à avant le 05/10.
-2. lookupCreatorSignKey(creatorId)             → clé publique de signature du créateur, depuis l'annuaire local.
-   Introuvable localement                      → on ne fait rien non plus (§6.3) — limitation opérationnelle, pas un refus.
-3. requireTrustedSignKey(creatorId, cléTrouvée) → TOFU (§4) : première fois → épingle ; différente de l'épingle → UntrustedKeyError, LA CLÉ N'EST PAS UTILISÉE.
-4. verifyKeyEnvelope() :
+1. version < plus haute version déjà acceptée ici → KeyEnvelopeError('rolled-back') : pas de retour en arrière.
+2. Enveloppe vérifiée :
      a. recalcule keyCommitment() sur la clé RÉELLEMENT déchiffrée (pas sur une valeur déclarée)
-        et la compare à `commitment` → sinon KeyEnvelopeError('commitment-mismatch').
-     b. vérifie la signature avec la clé de signature de confiance
-        → sinon KeyEnvelopeError('bad-signature').
-5. Seulement alors : pinOrCheckKey() (§5), comme avant.
+        et la compare à `commitment` ;
+     b. vérifie la signature avec les clés de signature connues du créateur (épinglée, ou reconnue par elle, §4).
+   → « prouvée », « non prouvée » ou refusée, selon la version (§6.3).
+3. pinOrCheckKey() (§5) : une clé différente de celle épinglée est refusée dans tous les cas.
+4. Clé prouvée : épinglée, version notée, lecture et écriture.
+   Clé non prouvée : lecture seule, rien n'est épinglé.
 ```
 
-Points d'ancrage câblés : `workspaceCrypto.ts` (`WorkspaceKey`), `dmCrypto.ts` (`DMConversationKey`), `fileKeys.ts` (`ThreadKey`, pièces jointes), `useLiveKit.ts` (même `ThreadKey`, clé média du salon vocal), `AiSessionKeyService.ts` (`AiSessionKey`).
+Les clés de l'IA (`AiSessionKeyService.ts`, `aiRuntime/defaults.ts`) gardent une règle plus ancienne, `verifyKeyEnvelopeIfPresent()` : une enveloppe absente, ou d'un créateur introuvable, y est acceptée ; une enveloppe fausse est refusée.
 
-### 6.3 Politique de tolérance — un seul cas est toléré
+### 6.3 Que vaut une clé dont l'origine n'est pas prouvée ?
 
-Ces règles valent pour une clé de version 1. Une clé **issue d'une rotation** doit avoir une enveloppe valide : son absence
-est refusée.
-
-| Cas | Comportement | Pourquoi |
+| Cas | Version 1 | Version 2 et suivantes |
 |---|---|---|
-| Enveloppe entièrement absente | Accepté (comme avant le 05/10) | Compte émetteur pas encore migré (§3.3), ou donnée créée avant le 05/10 |
-| Créateur non résolvable localement (annuaire pas chargé) | Accepté, avertissement en console | Limitation opérationnelle (timing de chargement), pas un signal d'attaque |
-| `commitment` incohérent avec la clé réellement reçue | **Refusé** | La clé a été substituée après signature, ou l'enveloppe ne lui correspond pas |
-| Signature invalide pour la clé de signature de confiance | **Refusé** | L'enveloppe n'a pas été produite par le créateur annoncé |
-| Identité de signature du créateur **changée** sans chaîne de transitions valide | **Refusé** | Signal plus grave qu'une enveloppe absente : quelqu'un d'autre signe désormais au nom de ce `creatorId` |
+| Enveloppe valide, d'une clé de confiance | Lecture et écriture | Lecture et écriture |
+| Enveloppe signée par une ancienne clé non reconnue | Lecture seule | Lecture seule |
+| Enveloppe absente, fausse, ou créateur inconnu | Lecture seule | **Refusée** |
+| Clé différente de celle épinglée | **Refusée** | **Refusée** |
+| Version plus ancienne que la dernière acceptée | **Refusée** | **Refusée** |
 
-Une enveloppe **présente mais invalide** est donc traitée plus sévèrement qu'une enveloppe **absente** — c'est le choix de conception central de ce mécanisme : l'absence est un défaut de déploiement progressif, l'invalidité est une attaque potentielle.
+Une enveloppe fausse en version 1 vaut une enveloppe absente : le serveur pourrait de toute façon la retirer.
+
+**Les anciennes conversations ne se bloquent pas.** Un appareil qui utilisait déjà exactement cette clé en version 1
+continue d'écrire. Il **signe** alors l'enveloppe manquante, et le serveur la pose sur les copies des autres
+([`keyAttestation.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/keyAttestation.ts)) : un
+appareil neuf passe ainsi en écriture. Si plus aucun appareil ne peut la confirmer, une nouvelle clé peut être créée, dans
+un salon par une personne qui le gère, dans une conversation privée par l'un des deux participants. Il n'y a pas
+d'équivalent pour une clé d'espace.
 
 ### 6.4 Ce que §6 corrige, et ce qu'il ne corrige pas
 
-**Corrige :** un serveur (ou toute partie en capacité d'écrire dans `ThreadKey`/`WorkspaceKey`/`DMConversationKey`/`AiSessionKey`) ne peut plus planter une clé arbitraire au tout premier contact d'un `(contexte, version)` sans la signature privée d'un créateur légitime, que le serveur ne détient jamais.
+**Corrige :** un serveur (ou toute partie en capacité d'écrire dans `ThreadKey`/`WorkspaceKey`/`DMConversationKey`/`AiSessionKey`) ne peut pas faire **écrire** un appareil avec une clé arbitraire de salon, d'espace ou de message privé sans la signature privée d'un membre dont l'appareil connaît l'identité. Il peut encore faire **lire** sous une clé de version 1 non prouvée : l'interface indique alors la lecture seule.
 
 **Ne corrige pas (limites assumées, à relire avec la fiche [12](./12-perimetre-limites-modele-de-menace.md)) :**
 
 - **Authenticité ≠ autorisation.** La signature prouve que `creatorId` a bien produit cette clé, pas qu'il avait le droit de la distribuer dans ce contexte précis — cette autorisation reste vérifiée côté serveur (rangs de rôle, appartenance à l'espace/salon), jamais recalculée côté client à partir de l'enveloppe.
 - **La toute première rencontre avec une identité de signature reste du TOFU** (§4) : l'enveloppe déplace la confiance « quelle clé croire » vers « quelle identité croire », elle ne l'élimine pas.
-- **Pas d'alerte dédiée pour une identité de signature changée**, contrairement au changement de clé de chiffrement (panneau de vérification d'empreinte dans `ChatView.vue`) : l'erreur remonte comme une erreur générique. À construire si ce cas se présente en pratique.
-- **Pas de protection contre un rejeu de version antérieure.** `pinOrCheckKey()` épingle par `(ctx, version)` — deux versions différentes ont deux engagements distincts. Un serveur qui reservirait une ancienne version, valablement signée à l'époque, à la place de la dernière n'est pas détecté par ce mécanisme (limite déjà présente en §5, non aggravée ni corrigée par §6).
-- **`synco_api` ne valide jamais la signature.** Les colonnes `creatorId`/`commitment`/`signature` sont de simples passe-plats, acceptés et servis tels quels (bornés en taille) — toute la vérification cryptographique est côté client, par construction (le serveur n'est pas l'ancre de confiance).
+- **Un appareil neuf ne détecte pas un retour à une version antérieure** : il n'a encore noté aucune version. Un appareil qui a déjà accepté une version refuse les plus anciennes.
+- **Un membre ajouté par le serveur** reçoit la clé s'il figure dans la liste des membres affichée. L'app annonce ce nouvel accès dans le salon (« a reçu l'accès aux messages de ce salon ») : l'ajout devient visible, il n'est pas empêché.
+- **Le contrôle de `synco_api` n'est pas une garantie.** L'API vérifie la signature d'une enveloppe posée après coup, pour écarter les erreurs ; seule la vérification faite par l'app compte, car le serveur n'est pas l'ancre de confiance.
+- **Une ancienne clé non prouvée peut resservir pour un fichier.** Modifier un fichier resté sous une version 1 non prouvée, après la création d'une nouvelle clé, le rescelle sous l'ancienne.
 - **Les salons créés avant décembre 2026 ont une première `ThreadKey` non signée.** Depuis, l'app choisit elle-même l'identifiant du salon et signe sa clé dès la création.
 - **Les invités par lien d'invitation ne portent aucune enveloppe.** Le flux `ThreadInvites.ts` reste inchangé par cet audit.
 

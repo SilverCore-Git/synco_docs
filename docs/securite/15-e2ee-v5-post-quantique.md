@@ -67,10 +67,16 @@ Une clé ML-KEM ou ML-DSA vient d'une petite graine aléatoire. Les graines du c
 
 Un `CryptoKey` RSA non extractible protégeait la clé privée d'une injection de code dans la page. WebCrypto n'offre pas
 l'équivalent partout pour ML-KEM. Synco place donc les graines dans un **Worker de clé**, un fil d'exécution séparé de la
-page. La page peut lui demander d'ouvrir un scellé ou de signer ; aucune réponse ne contient une graine.
+page. La page peut lui demander d'ouvrir un scellé ou de signer ; aucune réponse ne contient une graine en clair.
 
-Une injection de code dans la page peut toujours **utiliser** les clés tant que la session est ouverte. Elle ne peut pas
-emporter les graines du compte. Deux graines passent brièvement par la page puis sont effacées : celle de l'appareil, le
+Une graine chargée ne ressort que scellée, et seulement lors d'un renouvellement de l'identité, où elle rejoint l'archive
+des anciennes clés. Le Worker exige alors une preuve : l'appelant doit savoir ouvrir, avec la clé de compte actuelle, tout
+ce qui va sortir. Un script qui choisirait lui-même la clé de sortie n'obtient rien.
+
+**Limite.** Une injection de code dans la page peut toujours **utiliser** les clés tant que la session est ouverte :
+ouvrir des scellés, signer, y compris faire certifier une clé de messages à elle. Elle peut aussi attendre que
+l'utilisateur confirme une opération sensible, moment où la clé de compte passe par la page. Le Worker l'empêche d'emporter
+les graines par une simple demande ; il ne remplace pas la protection contre l'injection. Deux graines passent brièvement par la page puis sont effacées : celle de l'appareil, le
 temps d'ouvrir la clé de compte, et celle d'un appel ou d'une session éphémère.
 
 Code : [`kemKeyCore.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/kemKeyCore.ts), [`kemKey.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/assets/utils/kemKey.ts).
@@ -131,7 +137,8 @@ Le serveur ne crée jamais la clé : il demande la rotation, et l'appareil d'un 
 scelle pour chaque membre et signe l'ensemble. La clé précédente est chiffrée sous la nouvelle (maillon `skc1`), ce qui
 garde l'historique lisible. Au passage à la v5, les demandes sont étalées : 20 récentes au plus par organisation.
 
-La clé d'une conversation privée est renouvelée quand les deux participants sont en v5.
+La clé d'une conversation privée est renouvelée quand les deux participants sont en v5. L'un des deux peut aussi demander
+une nouvelle clé quand son appareil ne peut pas prouver l'origine de l'actuelle, ou ne peut plus l'ouvrir.
 
 Un renouvellement protège **la suite**, pas le passé : une ancienne clé déjà copiée ouvre toujours ce qu'elle protégeait.
 
