@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-09-28 — revu le 2026-12-29 (E2EE v5) |
+| **Date** | 2026-09-28 — revu le 2026-12-30 (E2EE v5) |
 | **Fichiers clés** | [`synco_app/src/services/AIService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AIService.ts), [`synco_app/src/services/AiSessionKeyService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/AiSessionKeyService.ts), [`synco_app/src/services/SearchSyncService.ts`](https://github.com/SilverCore-Git/synco_app/blob/main/src/services/SearchSyncService.ts), [`src/routes/aiSessionKey.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/routes/aiSessionKey.ts), [`src/services/aiChatSessionsService.ts`](https://github.com/SilverCore-Git/synco_api/blob/main/src/services/aiChatSessionsService.ts) |
 | **Modèles Prisma** | `AiChatSession`, `AiSessionKey`, `EncryptedSearchIndex` |
 | **Statut** | ⚠️ **Variable selon le fournisseur d'IA choisi** |
@@ -126,8 +126,10 @@ Point important du modèle : **la passerelle n'a jamais d'accès direct à une b
 Pour ces modes pilotés par le client, l'historique est chiffré dans l'app, pour son auteur seulement. Deux formats
 existent :
 
-- **actuel** (`conv-gcm1-v1`) : chaque conversation a sa clé AES-256, scellée pour le compte ;
-- **ancien** : l'historique entier dans une enveloppe scellée à soi-même. Il reste lisible.
+- **enveloppe pour soi**, pour une conversation restée dans l'app : l'historique entier est chiffré avec une clé AES-256
+  neuve à chaque enregistrement, scellée pour le compte ;
+- **clé de conversation** (`conv-gcm1-v1`), pour une conversation passée par le [runtime](./runtime-synco-ai.md), même
+  revenue en local : elle a sa propre clé AES-256, scellée pour le compte.
 
 Le scellé est en RSA-OAEP pour un compte antérieur à la v5, en ML-KEM (`pq1`) pour un compte v5. Au passage à la v5, ces
 clés sont rescellées vers la nouvelle identité. ⚠️ **Repartir de zéro sur un compte les rend définitivement illisibles**
