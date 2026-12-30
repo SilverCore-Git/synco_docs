@@ -5,8 +5,8 @@ order: 13
 group: Aide
 audience: [membre]
 module: socle
-keywords: [dépannage, problème, erreur, bug, connexion perdue, hors ligne, reconnexion, serveur injoignable, trop de requêtes, limite de débit, version trop ancienne, mettre à jour, banni, bannissement, compte banni, organisation bannie, module désactivé, messages illisibles, ne marche pas]
-updated: 2026-12-29
+keywords: [dépannage, problème, erreur, bug, connexion perdue, hors ligne, reconnexion, serveur injoignable, trop de requêtes, limite de débit, version trop ancienne, mettre à jour, banni, bannissement, compte banni, organisation bannie, module désactivé, messages illisibles, message non envoyé, lecture seule, mode développeur, ne marche pas]
+updated: 2026-12-30
 ---
 
 # Dépannage
@@ -90,6 +90,32 @@ Vos messages sont chiffrés : ils ne s'affichent que si vos clés sont ouvertes 
 - **Nouvel appareil** : connectez-le depuis un appareil déjà connecté, ou avec un accès de secours.
 
 Le détail est dans [Activer le chiffrement et ouvrir ses messages](./chiffrement-premiere-config.md).
+
+## Messages et fichiers illisibles
+
+Vos messages et vos fichiers sont chiffrés de bout en bout. Quand un appareil ne peut pas en ouvrir un, Synco affiche une
+carte à sa place et dit pourquoi. Le contenu n'est pas perdu : souvent, il s'ouvre sur un autre de vos appareils.
+
+- **« Ce message n'est pas lisible ici »** : cet appareil n'a pas la clé qui a servi à le chiffrer. Ouvrez la conversation
+  sur un appareil que vous utilisiez déjà. Si vous avez choisi **Repartir de zéro**, les anciens messages restent
+  illisibles pour vous.
+- **« Ce message n'a pas pu être déchiffré »** : rechargez Synco. Si un seul message est touché, demandez à son auteur de
+  le renvoyer.
+- **« Message masqué »** : Synco n'a pas pu vérifier qui l'a écrit, et ne l'affiche donc pas. Demandez à la personne par un
+  autre moyen si elle vous a écrit.
+- **« Cette conversation reste fermée »** : la clé reçue n'est pas celle attendue, ou son origine n'est pas prouvée. Ne
+  forcez rien : prévenez un administrateur du salon, ou votre contact.
+- **« Lecture seule pour le moment »** : cet appareil attend la confirmation de la clé. Elle arrive quand un membre qui
+  utilise déjà la conversation l'ouvre avec une version à jour de Synco. Le bouton **Créer une nouvelle clé**, s'il
+  s'affiche, permet de ne pas attendre.
+- **« Message non envoyé »** : le chiffrement a échoué, rien n'est parti. Déverrouillez vos messages si Synco le demande,
+  puis réessayez.
+
+### Obtenir les détails techniques
+
+Activez **Mode développeur** dans **Paramètres › Apparence**. Les erreurs de chiffrement montrent alors leur type, la
+version de la clé et les identifiants utiles. **Copier les détails** les copie pour un ticket : ils ne contiennent ni clé
+ni contenu de message.
 
 ## Je ne reçois pas de notifications
 
