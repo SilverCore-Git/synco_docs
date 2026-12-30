@@ -60,8 +60,13 @@ Si les codes diffèrent, refusez la connexion sur le nouvel appareil. Le détail
 Cliquez sur **Déconnecter** à côté de l'appareil, puis confirmez. Il est retiré de votre compte et ses clés sont
 effacées. Vous ne pouvez pas déconnecter votre seul appareil.
 
-Si l'appareil a été perdu ou volé alors qu'il était déverrouillé, cochez aussi **Renouveler aussi mes clés** : il ne
-pourra plus lire ce qu'on vous enverra ensuite.
+Vos clés de chiffrement sont renouvelées en même temps : l'appareil retiré ne pourra plus lire ce qu'on vous enverra ensuite.
+
+- Synco affiche une **nouvelle clé de récupération** si vous en aviez une : l'ancienne ne fonctionne plus.
+- Si vous avez un code PIN de récupération, Synco vous le demande pour le garder.
+- Vos autres appareils vous demandent de vous déverrouiller à nouveau.
+
+Appareil perdu ou volé ? Changez aussi votre mot de passe.
 
 ## Changer le verrou de cet appareil
 
@@ -122,20 +127,18 @@ Cliquez sur **Migrer** : voir [Passer au nouveau chiffrement](./nouveau-chiffrem
 
 ## Vérifier l'empreinte de sa clé
 
-**Paramètres › Sécurité** affiche aussi la **Preuve de chiffrement : empreinte de ma clé publique**. Un correspondant
-peut la comparer avec celle qu'il voit pour s'assurer que personne ne s'est glissé entre vous. **Copier l'empreinte**
-la copie.
+**Paramètres › Sécurité** affiche aussi la **Preuve de chiffrement : empreinte de ma clé publique**. **Copier
+l'empreinte** la copie.
 
-## Que faire face à une alerte « Clé de sécurité modifiée » ?
+Pour vérifier un échange avec quelqu'un, utilisez plutôt le **Code de sécurité** de votre conversation privée, identique
+des deux côtés : voir
+[Vérifier le code de sécurité](../02-communication/messages-prives.md#verifier-le-code-de-securite-d-une-conversation).
 
-Synco affiche **Clé de sécurité modifiée** quand la clé d'un correspondant a changé depuis votre dernier échange
-chiffré. Tant que vous ne l'avez pas vérifiée, aucune clé de salon, d'espace ou de conversation ne lui est transmise.
+## Que sont les « Contacts à vérifier » ?
 
-Cela peut signifier que cette personne a réinitialisé son code PIN, ou qu'un tiers tente d'intercepter vos échanges.
-
-1. Comparez le code affiché avec cette personne par un autre moyen : appel ou en personne.
-2. Si les codes sont identiques, cliquez sur **J'ai vérifié, faire confiance**.
-3. Sinon, cliquez sur **Plus tard** : rien ne lui est transmis tant que vous n'avez pas fait confiance à sa clé.
+**Paramètres › Sécurité** liste sous **Contacts à vérifier** les personnes dont la clé a changé sans que Synco puisse le
+confirmer. Rien ne leur est transmis tant que vous n'avez pas comparé leur code. Cliquez sur **Vérifier**, puis suivez
+[La clé de mon correspondant a changé](../02-communication/messages-prives.md#la-cle-de-mon-correspondant-a-change).
 
 ## Repartir de zéro
 

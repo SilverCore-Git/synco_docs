@@ -57,20 +57,38 @@ En haut de la conversation :
 
 ## Vérifier le code de sécurité d'une conversation
 
-Le bouton **Vérifier la clé de chiffrement de bout en bout.**, en haut de la conversation, ouvre le **Code de
-sécurité** : l'empreinte de la clé de votre correspondant.
+Le bouton **Code de sécurité**, en haut de la conversation, affiche un code de seize groupes. Vous et votre correspondant
+voyez **le même**, si vos deux applications sont à jour.
 
-Comparez ce code avec lui par un autre moyen (appel, en personne) : s'il est identique des deux côtés, vos messages
-sont chiffrés uniquement entre vous deux.
+1. Ouvrez tous les deux le **Code de sécurité** de votre conversation.
+2. Lisez-le de vive voix, par téléphone ou en personne. Ne le comparez pas par message : c'est justement ce qu'il vérifie.
+3. S'il est identique, cliquez sur **Codes identiques**. S'il est différent, ne validez pas.
+
+Un code identique prouve que personne ne s'est glissé entre vous. Le vérifier est facultatif : faites-le pour les échanges
+sensibles, ou quand Synco vous signale un changement.
 
 ### La clé de mon correspondant a changé
 
-Si la clé de votre correspondant a changé depuis votre dernière conversation chiffrée, le **Code de sécurité**
-l'indique. Cela peut signifier qu'il a réinstallé l'application, ou qu'un tiers intercepte vos messages.
+Une ligne **« … a changé de clé »** apparaît dans vos conversations communes quand Synco ne peut pas confirmer lui-même le
+changement. Le plus souvent, la personne est repartie de zéro. Plus rarement, un tiers tente d'intercepter vos messages.
 
-1. Vérifiez le nouveau code avec lui par un autre moyen.
-2. S'il correspond, cliquez sur **Faire confiance à cette clé** : Synco affiche **Nouvelle clé de sécurité
-   approuvée.**
+1. Cliquez sur **Vérifier**.
+2. Comparez le code de vive voix avec la personne.
+3. S'il est identique, cliquez sur **Codes identiques**. Vos échanges reprennent et ses messages masqués s'affichent.
+
+En attendant, vos messages privés ne partent pas vers elle et aucune clé ne lui est transmise. Les autres membres du salon
+continuent d'échanger normalement. La croix masque la ligne jusqu'à la prochaine ouverture de Synco ; la personne reste
+listée dans **Paramètres › Sécurité**, **Contacts à vérifier**.
+
+Un simple renouvellement de clés, ou le passage au nouveau chiffrement, n'affiche en général rien : Synco le vérifie seul.
+
+### Je ne peux que lire cette conversation
+
+**« Lecture seule pour le moment »** signifie que cet appareil attend une confirmation de la clé de la conversation. Elle
+arrive quand votre correspondant, ou un autre de vos appareils, ouvre la conversation avec une version à jour de Synco.
+
+Pour ne pas attendre, cliquez sur **Créer une nouvelle clé**. Vos anciens messages restent lisibles, sauf si vous êtes
+reparti de zéro : ceux que vous ne pouviez plus lire le restent.
 
 ## Ce que les messages privés ne font pas
 

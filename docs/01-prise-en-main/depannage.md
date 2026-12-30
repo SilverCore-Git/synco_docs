@@ -101,8 +101,9 @@ carte à sa place et dit pourquoi. Le contenu n'est pas perdu : souvent, il s'ou
   illisibles pour vous.
 - **« Ce message n'a pas pu être déchiffré »** : rechargez Synco. Si un seul message est touché, demandez à son auteur de
   le renvoyer.
-- **« Message masqué »** : Synco n'a pas pu vérifier qui l'a écrit, et ne l'affiche donc pas. Demandez à la personne par un
-  autre moyen si elle vous a écrit.
+- **« Message masqué »** : Synco n'a pas pu vérifier qui l'a écrit, et ne l'affiche donc pas. Si une ligne indique que la
+  personne **a changé de clé**, cliquez sur **Vérifier** et comparez le code avec elle : ses messages s'affichent ensuite.
+  Voir [La clé de mon correspondant a changé](../02-communication/messages-prives.md#la-cle-de-mon-correspondant-a-change).
 - **« Cette conversation reste fermée »** : la clé reçue n'est pas celle attendue, ou son origine n'est pas prouvée. Ne
   forcez rien : prévenez un administrateur du salon, ou votre contact.
 - **« Lecture seule pour le moment »** : cet appareil attend la confirmation de la clé. Elle arrive quand un membre qui
