@@ -292,40 +292,54 @@ d'équivalent pour une clé d'espace.
 
 ## 7. Chaîne de confiance complète
 
-Schéma d'un compte `v3`. Pour un compte v4 ou v5, la clé de compte (AK) remplace `masterKey`.
+Cette section décrit un compte **v4**. Les différences des comptes v3 et v5 sont à la fin. Dans les schémas, le vert
+montre une clé ou ce qu'elle permet de lire.
 
-```
-                       PIN (4 chiffres, v3)
-                            │
-                  PBKDF2 210k ─┴─→ unlockKey ──HMAC──→ verifier ──→ serveur
-                            │                                         │
-                            │              wrapSecret ←───────────────┘
-                            │                   │            (libéré si verifier OK,
-                            └───── HKDF ────────┘             sous verrou exponentiel)
-                                    │
-                                 masterKey (AES-GCM 256)
-                            ┌───────┴───────┐
-                            ▼               ▼
-      déchiffre User.encryptedPrivateKey   déchiffre User.encryptedSignPrivateKey
-                            │               │
-            Clé privée RSA-4096          Clé privée EC P-256
-         (chiffrement, non extractible)  (signature, non extractible — §3)
-                            │               │
-                            │               └──signe──▶ KeyEnvelope { ctx, version, commitment, signature } (§6)
-                            │                                     │
-        ┌───────────────┬───┴─────────┬───────────────┬──────────┤  vérifié par le destinataire contre
-        ▼               ▼             ▼               ▼          │  la clé de signature épinglée (§4)
-    ThreadKey     WorkspaceKey  DMConversationKey  AiSessionKey  │  du creatorId annoncé
-    (salons)      (fichiers)    (fichiers DM)      (IA gateway)  │
-        │               │             │               │          ▼
-        │               │             │               │   pinOrCheckKey() (§5) — engagement par (ctx, version)
-        ▼               ▼             ▼               ▼
-    messages,       fichiers      fichiers DM     sessions IA
-    index de       chiffrés                                        clé LiveKit = ThreadKey (audio/vidéo du salon)
-    recherche
-```
+### Comment s'ouvrent mes clés ?
 
-Les messages privés d'un compte antérieur à la v5 **n'utilisent pas de clé intermédiaire** pour leur contenu : chaque message porte sa propre clé AES scellée directement par RSA. L'enveloppe signée (§6) ne s'applique pas à ce cas. Ceux d'un compte v5 utilisent la `DMConversationKey`. Voir fiche [04](./04-messages-prives-dm.md).
+![Un appareil déjà connecté, la clé de récupération ou le code PIN de récupération ouvrent la clé de compte. Elle ouvre la clé de chiffrement et la clé de signature. Les serveurs de Synco gardent ces trois clés enfermées.](./captures/schema-ouvrir-mes-cles-light.webp)
+![Un appareil déjà connecté, la clé de récupération ou le code PIN de récupération ouvrent la clé de compte. Elle ouvre la clé de chiffrement et la clé de signature. Les serveurs de Synco gardent ces trois clés enfermées.](./captures/schema-ouvrir-mes-cles-dark.webp)
+
+1. **Un seul accès suffit** : un appareil déjà connecté, avec son verrou ; la clé de récupération de 56 caractères ; ou le
+   code PIN de récupération, si vous l'avez activé.
+2. Cet accès ouvre la **clé de compte** (AK), une clé AES-256 tirée au hasard.
+3. La clé de compte ouvre vos deux **clés d'identité** : la clé de chiffrement (RSA-OAEP 4096, §1) et la clé de signature
+   (ECDSA P-256, §3).
+
+Les serveurs de Synco gardent ces trois clés **enfermées** : une copie de la clé de compte par accès, et les deux clés
+d'identité chiffrées par la clé de compte. Le code PIN de récupération est l'accès le plus faible : il dépend de deux
+services séparés, et qui prendrait le contrôle des deux pourrait essayer les 10 000 codes (fiche
+[13](./13-e2ee-v4-multi-appareil.md), §14).
+
+### Que permettent mes clés ?
+
+![La clé de chiffrement ouvre les clés de salon, d'espace, de messages privés et de discussion IA, gardées enfermées par les serveurs de Synco. Elles rendent les contenus lisibles sur votre appareil. La clé de signature prouve ce qui vient de vous.](./captures/schema-ce-que-mes-cles-ouvrent-light.webp)
+![La clé de chiffrement ouvre les clés de salon, d'espace, de messages privés et de discussion IA, gardées enfermées par les serveurs de Synco. Elles rendent les contenus lisibles sur votre appareil. La clé de signature prouve ce qui vient de vous.](./captures/schema-ce-que-mes-cles-ouvrent-dark.webp)
+
+**La clé de chiffrement ouvre les clés qui vous sont destinées.** Les serveurs de Synco les gardent scellées pour vous.
+Votre appareil les ouvre, puis lit les contenus :
+
+| Clé | Ce qu'elle ouvre |
+|---|---|
+| Clé de salon (`ThreadKey`), une par salon | Messages, fichiers et index de recherche du salon. La clé du son et de la vidéo du salon vocal en est dérivée |
+| Clé d'espace (`WorkspaceKey`), une par espace | Fichiers de l'espace |
+| Clés de messages privés | Une clé différente pour chaque message, et une clé de conversation (`DMConversationKey`) pour les fichiers. Voir fiche [04](./04-messages-prives-dm.md) |
+| Clé de discussion IA, propre à chaque discussion | Vos échanges avec l'IA, dans les modes chiffrés de bout en bout seulement. Selon le mode, elle est gardée ou remplacée à chaque enregistrement. La clé d'organisation (`AiSessionKey`) ne sert plus qu'aux titres et aux anciennes discussions. Voir fiche [10](./10-assistant-ia-et-recherche.md) |
+
+**La clé de signature prouve ce qui vient de vous :**
+
+- vos **messages** ;
+- vos **appareils** : elle certifie chacun d'eux ;
+- les **clés que vous créez** pour les autres. Leur appareil vérifie l'enveloppe signée (§6) avec votre clé de signature,
+  qu'il a notée (§4). Il note aussi la clé reçue et refuse qu'une autre la remplace sous la même version (§5).
+
+### Qu'est-ce qui change pour un compte v3 ou v5 ?
+
+- **Compte v3 :** ni clé de compte, ni appareils, ni clé de récupération. Le PIN de 4 chiffres, combiné à un secret que le
+  serveur libère si le PIN est bon, donne la clé qui ouvre les deux clés d'identité (§2.3). La suite est identique.
+- **Compte v5 :** même organisation, avec des clés post-quantiques (ML-KEM-1024 et ML-DSA-87). Chaque appareil signe les
+  messages avec sa propre clé, certifiée par le compte. Les messages privés utilisent la clé de conversation, sans clé par
+  message. La v5 n'est active que si le serveur l'a ouverte (fiche [15](./15-e2ee-v5-post-quantique.md)).
 
 ## 8. Ce que cette fondation ne protège pas
 

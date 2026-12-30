@@ -58,6 +58,7 @@ try {
     const shot = await cmd('browsingContext.captureScreenshot', { context });
     const webp = await ev(`new Promise((ok, ko) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); ok(c.toDataURL('image/webp', 0.92).split(',')[1]); }; i.onerror = ko; i.src = 'data:image/png;base64,${shot.data}'; })`);
     const out = path.join(ROOT, 'docs', s.dir, 'captures', `${s.id}-${theme}.webp`);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, Buffer.from(webp, 'base64'));
     console.log(`✓ ${path.relative(ROOT, out)} (${Math.round(fs.statSync(out).size / 1024)} Ko)`);
   }

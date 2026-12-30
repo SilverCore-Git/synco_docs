@@ -34,12 +34,12 @@ export default [
       p.rect(24, 24, 592, 132, p.c.card), p.key(52, 60, { scale: 2.2 }), p.text(224, 82, 'Vos clés', { weight: 650, title: true, size: 26 }),
       p.text(224, 116, 'Elles ouvrent vos messages.', { fill: p.c.soft }),
       ...[
-        ['Un appareil', 'déjà connecté', 'avec son verrou', (m) => p.laptop(m - 62, 254, 88, 58) + p.phone(m + 36, 254, 42, 74)],
-        ['La clé de', 'récupération', '56 caractères', (m) => p.rect(m - 34, 246, 68, 82, p.c.ink, 8) + [0, 1, 2, 3].map((l) => p.rect(m - 22, 260 + l * 15, l === 3 ? 26 : 44, 6, p.c.card, 3)).join('')],
-        ['Le code PIN de', 'récupération', 'si vous l’activez', (m) => p.rect(m - 62, 264, 124, 48, p.c.ink, 12) + [0, 1, 2, 3].map((d) => `<circle cx="${m - 36 + d * 24}" cy="288" r="7" fill="${p.c.card}"/>`).join('')],
+        ['Un appareil', 'déjà connecté', 'avec son verrou', p.devices],
+        ['La clé de', 'récupération', '56 caractères', p.recoveryKey],
+        ['Le code PIN de', 'récupération', 'si vous l’activez', p.recoveryPin],
       ].flatMap(([a, b, s, icon], k) => {
         const x = 24 + k * 203, m = x + 93;
-        return [p.arrow(m, 220, m, 164), p.rect(x, 228, 186, 234, p.c.card), icon(m), p.text(m, 368, a, { ...M, weight: 650 }), p.text(m, 394, b, { ...M, weight: 650 }), p.text(m, 434, s, { ...M, fill: p.c.soft })];
+        return [p.arrow(m, 220, m, 164), p.rect(x, 228, 186, 234, p.c.card), icon(m, 246), p.text(m, 368, a, { ...M, weight: 650 }), p.text(m, 394, b, { ...M, weight: 650 }), p.text(m, 434, s, { ...M, fill: p.c.soft })];
       }),
       p.rect(24, 486, 592, 100, p.c.shut), p.lock(54, 512, { scale: 1.3 }),
       p.text(116, 530, 'Aucun des trois ?', { weight: 650 }), p.text(116, 560, 'Personne ne peut rouvrir, pas même Synco.'),

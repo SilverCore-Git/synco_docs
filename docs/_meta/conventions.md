@@ -102,6 +102,7 @@ site seulement), avec ces différences :
 
 - **Dessinés par du code** : `captures/schemas/*.mjs`, produits par `bun run schemas [id…]`. Le nom commence par `schema-`.
 - **Le vert est réservé** aux clés et à ce qu'elles rendent lisible.
+- **Un objet, un dessin** : les éléments communs (serveur, cadenas, formes de clé) sont dans `captures/schemas/dessin.mjs`.
 - **Texte de 20 px au moins** dans le dessin (640 de large), pour rester lisible sur téléphone.
 - **La page dit tout ce que dit le schéma.** Le texte alternatif le résume.
 
